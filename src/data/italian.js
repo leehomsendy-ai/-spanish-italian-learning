@@ -12,6 +12,7 @@
 
 import { itTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
+import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 const italian = {
@@ -530,7 +531,7 @@ italian.dialogues.push(...itTimeDialogues);
 // 主題：反身動詞（雲端硬碟《學會A1-A2作業簿》第 5 課，見 italian-riflessivi.js）
 italian.verbs = [...(italian.verbs || []), ...itReflexiveVerbs];
 italian.dialogues.push(itReflexiveDialogue);
-italian.readings.push(itReflexiveReading);
+italian.readings.push(itReflexiveReading, itReflexiveReadingA2);
 italian.exercises.push(...itReflexiveExercises);
 
 // 主題：天氣（見 weather.js；句子部分取自課堂筆記）

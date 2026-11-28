@@ -15,13 +15,13 @@ const CONFIG = {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
     dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1'],
-    readings: ['es-r6'],
+    readings: ['es-r6', 'es-r7', 'es-r8'],
     calendar: ['weather'],
   },
   it: {
     data: italian,
     dialogues: ['it-w1'],
-    readings: ['it-r7'],
+    readings: ['it-r7', 'it-r6', 'it-r8'],
     calendar: ['weather'],
   },
 };

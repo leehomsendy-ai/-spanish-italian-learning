@@ -25,6 +25,7 @@
 import { travelDialogues, travelExercises, verbs } from './spanish-a1-travel.js';
 import { esTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
+import { esReflexiveReadings } from './reflexive-readings.js';
 
 const spanish = {
   meta: {
@@ -654,6 +655,9 @@ spanish.dialogues.push(...esTimeDialogues);
 spanish.dialogues.push(weatherDialogues.es);
 spanish.readings.push(weatherReadings.es);
 spanish.exercises.push(...weatherExercises.es);
+
+// 主題短文：反身動詞（見 reflexive-readings.js）
+spanish.readings.push(...esReflexiveReadings);
 spanish.exercises.push(...travelExercises);
 spanish.verbs = verbs;
 
