@@ -5,7 +5,7 @@ import spanish from '../src/data/spanish.js';
 import italian from '../src/data/italian.js';
 import topicVocab from '../src/data/topic-vocab.js';
 import { CAL_RULES, WORDS } from '../src/data/calendar.js';
-import { speechText } from '../src/speechText.js';
+import { rowSpeech, speechText } from '../src/speechText.js';
 
 const lang = process.argv[2] || 'es';
 
@@ -17,6 +17,7 @@ const CONFIG = {
     dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1'],
     readings: ['es-r6', 'es-r7', 'es-r8'],
     calendar: ['weather'],
+    verbs: ['es-v4'],
   },
   it: {
     data: italian,
@@ -61,6 +62,12 @@ for (const id of cfg.readings) {
   const r = cfg.data.readings.find((x) => x.id === id);
   add(r.text.replace(TOKEN, '$1'), 'F');
   for (const m of r.text.matchAll(TOKEN)) add(m[1], 'F');
+}
+
+// 動詞表：每一列（與畫面上 🔊 念的內容相同）
+for (const id of cfg.verbs || []) {
+  const v = cfg.data.verbs.find((x) => x.id === id);
+  for (const t of v.tables) for (const row of t.rows) add(rowSpeech(t.headers, row), 'F');
 }
 
 // 數字日期頁的類別（單字＋實用句型）
