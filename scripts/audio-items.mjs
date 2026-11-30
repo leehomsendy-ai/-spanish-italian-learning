@@ -21,9 +21,10 @@ const CONFIG = {
   },
   it: {
     data: italian,
-    dialogues: ['it-w1'],
+    dialogues: ['it-w1', 'it-d8'],
     readings: ['it-r7', 'it-r6', 'it-r8'],
     calendar: ['weather'],
+    verbs: ['it-v1', 'it-v2'],
   },
 };
 

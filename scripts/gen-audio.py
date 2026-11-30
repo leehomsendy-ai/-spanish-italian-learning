@@ -124,6 +124,13 @@ for it in data['items']:
         if best < 0.8: low.append((round(best, 2), it['text']))
     manifest[f"{lang}|{it['text']}"] = f'audio/{lang}/{name}'
 
+# 清掉這個語言已不再使用的舊音檔（文字改過後留下的）
+current = {f"{lang}|{it['text']}" for it in data['items']}
+for key in [k for k in manifest if k.startswith(f'{lang}|') and k not in current]:
+    old = os.path.join('public', manifest.pop(key))
+    if os.path.exists(old) and old not in {os.path.join('public', v) for v in manifest.values()}:
+        os.remove(old)
+
 # 整段對話音檔：每句之間停 0.6 秒
 for d in data['dialogues']:
     dest = os.path.join(out_dir, f"dialogue-{d['id']}.mp3")

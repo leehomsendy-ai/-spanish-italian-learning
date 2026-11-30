@@ -6,6 +6,7 @@ export function speechText(s) {
   return s
     .replace(/(\p{L}+)o\/a\b/gu, (_, w) => `${w}o, ${w}a`)
     .replace(/\s[/—]\s/g, ', ')
+    .replace(/\s*／\s*/g, ', ')
     .replace(/_{2,}/g, ' ')
     .replace(/[()…]/g, ' ')
     .replace(/\s+([,.?!])/g, '$1')
@@ -24,4 +25,8 @@ const HAS_CJK = /[\u3400-\u9fff]/;
 
 /** 動詞表一列要念的文字：第一欄＋人稱變化／例句欄，略過中文說明與「—」 */
 export const rowSpeech = (headers, row) =>
-  row.filter((c, ci) => (ci === 0 || SPOKEN_HEADER.test(headers[ci])) && c !== '—' && !HAS_CJK.test(c)).join(', ');
+  row
+    .filter((c, ci) => ci === 0 || SPOKEN_HEADER.test(headers[ci]))
+    .map((c) => c.replace(/[（(][^）)]*[\u3400-\u9fff][^）)]*[）)]/g, '').trim()) // 去掉括號裡的中文說明
+    .filter((c) => c && c !== '—' && !HAS_CJK.test(c))
+    .join(', ');

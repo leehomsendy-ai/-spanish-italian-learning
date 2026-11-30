@@ -13,6 +13,7 @@
 import { itTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
+import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 const italian = {
@@ -538,5 +539,10 @@ italian.exercises.push(...itReflexiveExercises);
 italian.dialogues.push(weatherDialogues.it);
 italian.readings.push(weatherReadings.it);
 italian.exercises.push(...weatherExercises.it);
+
+// 主題：sapere vs conoscere（講義 Due ruote per l'Italia、課本 L9、作業 10c；見 italian-sapere-conoscere.js）
+italian.verbs = [...(italian.verbs || []), ...sapereConoscereVerbs];
+italian.dialogues.push(dueRuoteDialogue);
+italian.exercises.push(...sapereConoscereExercises);
 
 export default italian;
