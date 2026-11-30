@@ -17,14 +17,14 @@ const CONFIG = {
     dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1'],
     readings: ['es-r6', 'es-r7', 'es-r8'],
     calendar: ['weather'],
-    verbs: ['es-v4'],
+    verbs: ['es-v4', 'es-v5'],
   },
   it: {
     data: italian,
     dialogues: ['it-w1', 'it-d8'],
     readings: ['it-r7', 'it-r6', 'it-r8'],
     calendar: ['weather'],
-    verbs: ['it-v1', 'it-v2'],
+    verbs: ['it-v1', 'it-v2', 'it-v3'],
   },
 };
 
@@ -68,7 +68,7 @@ for (const id of cfg.readings) {
 // 動詞表：每一列（與畫面上 🔊 念的內容相同）
 for (const id of cfg.verbs || []) {
   const v = cfg.data.verbs.find((x) => x.id === id);
-  for (const t of v.tables) for (const row of t.rows) add(rowSpeech(t.headers, row), 'F');
+  for (const t of v.tables) if (t.speak !== false) for (const row of t.rows) add(rowSpeech(t.headers, row), 'F');
 }
 
 // 數字日期頁的類別（單字＋實用句型）

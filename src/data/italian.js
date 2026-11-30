@@ -14,6 +14,7 @@ import { itTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
+import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 const italian = {
@@ -544,5 +545,9 @@ italian.exercises.push(...weatherExercises.it);
 italian.verbs = [...(italian.verbs || []), ...sapereConoscereVerbs];
 italian.dialogues.push(dueRuoteDialogue);
 italian.exercises.push(...sapereConoscereExercises);
+
+// 動詞表：直陳式現在時（作業簿第 4 課；見 verb-tables-extra.js）
+italian.verbs = [...italianPresentVerbs, ...(italian.verbs || [])];
+italian.exercises.push(...italianPresentExercises);
 
 export default italian;

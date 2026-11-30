@@ -53,7 +53,7 @@ export default function Verbs({ data, level, speech, rate }) {
                 {t.rows.map((row, ri) => {
                   const id = `${topic.id}-${ti}-${ri}`;
                   const active = speech.speakingId === id;
-                  const spoken = rowSpeech(t.headers, row);
+                  const spoken = t.speak === false ? '' : rowSpeech(t.headers, row);
                   return (
                     <tr key={ri} className={active ? 'bg-[var(--accent-soft)]' : ''}>
                       {row.map((cell, ci) => (
@@ -63,7 +63,7 @@ export default function Verbs({ data, level, speech, rate }) {
                             ci === 0 ? 'font-semibold text-[var(--accent)]' : ci === 1 ? 'text-[var(--muted)]' : ''
                           }`}
                         >
-                          {ci === 0 ? (
+                          {ci === 0 && spoken ? (
                             <span className="flex items-center gap-2">
                               <SpeakButton
                                 active={active}

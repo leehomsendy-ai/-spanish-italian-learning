@@ -27,6 +27,7 @@ import { esTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { esReflexiveReadings } from './reflexive-readings.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
+import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 
 const spanish = {
   meta: {
@@ -663,6 +664,10 @@ spanish.readings.push(...esReflexiveReadings);
 // 講義：Saber vs Conocer（見 spanish-saber-conocer.js）
 spanish.verbs = [...(spanish.verbs || []), ...saberConocerVerbs];
 spanish.exercises.push(...saberConocerExercises);
+
+// 動詞表：命令式（見 verb-tables-extra.js）
+spanish.verbs = [...(spanish.verbs || []), ...spanishImperativeVerbs];
+spanish.exercises.push(...imperativeExercises);
 spanish.exercises.push(...travelExercises);
 spanish.verbs = [...verbs, ...(spanish.verbs || [])];
 

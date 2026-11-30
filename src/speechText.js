@@ -20,7 +20,7 @@ export function speechText(s) {
 export const audioKey = (lang, text) => `${lang}|${speechText(text)}`;
 
 // 動詞表：哪些欄位要朗讀（依表頭判斷）——西／義文人稱變化、副動詞、例句、反身形式
-const SPOKEN_HEADER = /^(yo|tú|él|nosotros|vosotros|ellos|io|tu|lui|noi|voi|loro|副動詞|對話例句|例句|動詞變化|反身$)/;
+const SPOKEN_HEADER = /^(yo|tú|él|usted|nosotros|vosotros|ellos|io|tu|lui|noi|voi|loro|副動詞|對話例句|例句|動詞變化|反身$)/;
 const HAS_CJK = /[\u3400-\u9fff]/;
 
 /** 動詞表一列要念的文字：第一欄＋人稱變化／例句欄，略過中文說明與「—」 */

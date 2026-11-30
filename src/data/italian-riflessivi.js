@@ -5,6 +5,8 @@
  *   - 《學會A1-A2作業簿 2025年新版》第 5 課 I verbi riflessivi（5.1 變化表、5.2 填空與解答）
  *     以及第 4 課 4.5、第 6 課 6.2、第 7 課 7.4、第 8 課 8.3、第 15 課 15.1 裡的反身動詞句子
  *   - 「詹雅婷 - Appunti lezione」課堂筆記：Come ti chiami? / mi chiamo… / A che ora ti svegli?
+ *   - 另一個工作階段做的「義大利文反身動詞」頁面（Claude artifact）：補充 7 個動詞、台大開放課程 4 的記憶法、
+ *     聽有義思 Podcast 講義（Ep.05/08/11/23/25/27）的例句——這幾份資料我沒有直接讀過，依該頁面引用
  * 併入 italian.js：verbs、dialogues、readings、exercises。
  */
 
@@ -32,7 +34,7 @@ export const itReflexiveVerbs = [
           ['voi', 'vi', 'vi alzate', '你們起床'],
           ['loro', 'si', 'si alzano', '他們起床'],
         ],
-        note: '代名詞放在變位動詞「前面」：mi alzo。否定時 non 放在代名詞前面：Paolo non si trucca mai.',
+        note: '代名詞放在變位動詞「前面」：mi alzo。否定時 non 放在代名詞前面：Paolo non si trucca mai. 注意 lui/lei 和 loro 都是 si，要靠動詞字尾分辨單複數。台大講義的記憶法：chiamarsi 前三個人稱的字尾配中文韻母——mi chiamo（我 wǒ）、ti chiami（你 nǐ）、si chiama（他 tā）。',
       },
       {
         title: '講義 5.1：四個動詞的現在時變化',
@@ -59,6 +61,13 @@ export const itReflexiveVerbs = [
           ['divertirsi', '玩得開心', 'mi diverto', 'ti diverti', 'si diverte', 'ci divertiamo', 'vi divertite', 'si divertono'],
           ['addormentarsi', '睡著', 'mi addormento', 'ti addormenti', 'si addormenta', 'ci addormentiamo', 'vi addormentate', 'si addormentano'],
           ['sentirsi', '感覺（身體）', 'mi sento', 'ti senti', 'si sente', 'ci sentiamo', 'vi sentite', 'si sentono'],
+          ['lavarsi i denti', '刷牙', 'mi lavo i denti', 'ti lavi i denti', 'si lava i denti', 'ci laviamo i denti', 'vi lavate i denti', 'si lavano i denti'],
+          ['rilassarsi', '放鬆', 'mi rilasso', 'ti rilassi', 'si rilassa', 'ci rilassiamo', 'vi rilassate', 'si rilassano'],
+          ['sedersi', '坐下（不規則 sied-／sed-）', 'mi siedo', 'ti siedi', 'si siede', 'ci sediamo', 'vi sedete', 'si siedono'],
+          ['accomodarsi', '請坐、就座', 'mi accomodo', 'ti accomodi', 'si accomoda', 'ci accomodiamo', 'vi accomodate', 'si accomodano'],
+          ['fermarsi', '停留', 'mi fermo', 'ti fermi', 'si ferma', 'ci fermiamo', 'vi fermate', 'si fermano'],
+          ['iscriversi', '報名、註冊', 'mi iscrivo', 'ti iscrivi', 'si iscrive', 'ci iscriviamo', 'vi iscrivete', 'si iscrivono'],
+          ['presentarsi', '自我介紹', 'mi presento', 'ti presenti', 'si presenta', 'ci presentiamo', 'vi presentate', 'si presentano'],
         ],
         note: 'farsi la doccia 的 fare 是不規則動詞（faccio, fai, fa, facciamo, fate, fanno），la doccia 不變：si fanno la doccia。',
       },
@@ -82,6 +91,32 @@ export const itReflexiveVerbs = [
           ['將來時', '代名詞一樣放前面（講義 15.1）', 'Quando andrò in pensione, mi iscriverò in palestra.'],
           ['近過去時（A2）', '助動詞用 essere，過去分詞配合主詞陰陽性', 'Stamattina mi sono alzato / alzata alle sei.'],
         ],
+      },
+      {
+        title: '代名詞位置補充（聽有義思 Podcast 講義）',
+        headers: ['用法', '說明', '例句'],
+        rows: [
+          ['情態動詞＋原形', '代名詞黏在原形後（-si 換成 -ci），也可以放到情態動詞前面（Ep.05）', 'Possiamo incontrarci domani sera? = Ci possiamo incontrare domani sera?'],
+          ['互相（ci／vi／si）', '複數時可以表示「彼此」：vedersi = 彼此見面（Ep.05）', 'Ci vediamo alle nove in piazza.'],
+          ['正式命令（Lei）', 'si 放在動詞前面：醫生對病人說（Ep.27）', 'Si accomodi. Si stenda sul lettino.'],
+          ['朋友之間的命令（tu）', '代名詞黏在動詞後面（Ep.11；作業簿 8.4）', 'Divertiti! Vieni, accomodati sul divano.'],
+          ['近過去時', 'essere＋過去分詞；女生說 addormentata（Ep.23）', 'Mi sono addormentato appena mi sono seduto.'],
+          ['近過去時', '你何必破費呢？（Ep.08）', 'Perché ti sei disturbato?'],
+        ],
+      },
+      {
+        title: '用反身動詞說一天的作息',
+        headers: ['例句', '中文', '出處'],
+        rows: [
+          ['I bambini si svegliano alle sette e fanno colazione.', '孩子們 7 點起床吃早餐。', '作業簿 8.3'],
+          ['Mi alzo ogni giorno alle sette.', '我每天 7 點起床。', '作業簿 7.4'],
+          ['Nel fine settimana solitamente mi alzo molto tardi.', '週末我通常很晚起床。', '作業簿 6.2'],
+          ['A che ora ti svegli? – Alle cinque e cinquanta.', '你幾點起床？——5 點 50 分。', '上課筆記'],
+          ['Si alza ogni giorno alle sei e mezza, si fa la doccia e fa colazione.', 'Lucia 每天 6 點半起床、淋浴、吃早餐。', 'Podcast Ep.25'],
+          ['Quando i bambini vanno a letto, Lucia guarda la TV sul divano e si rilassa.', '孩子們上床後，Lucia 在沙發上看電視放鬆。', 'Podcast Ep.25'],
+          ['Poi si lava i denti e si mette il pigiama.', '然後她刷牙、換上睡衣。', 'Podcast Ep.25'],
+        ],
+        note: '換你說：把 si 換成 mi，動詞改成 io 的形式，例如 Mi alzo alle sette, mi faccio la doccia…',
       },
     ],
   },
