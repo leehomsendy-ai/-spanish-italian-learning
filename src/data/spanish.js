@@ -28,6 +28,7 @@ import { weatherDialogues, weatherExercises, weatherReadings } from './weather.j
 import { esReflexiveReadings } from './reflexive-readings.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
+import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
 
 const spanish = {
   meta: {
@@ -668,6 +669,10 @@ spanish.exercises.push(...saberConocerExercises);
 // 動詞表：命令式（見 verb-tables-extra.js）
 spanish.verbs = [...(spanish.verbs || []), ...spanishImperativeVerbs];
 spanish.exercises.push(...imperativeExercises);
+
+// 動詞表：反身動詞（見 spanish-reflexivos.js）
+spanish.verbs = [...(spanish.verbs || []), ...spanishReflexiveVerbs];
+spanish.exercises.push(...spanishReflexiveExercises);
 spanish.exercises.push(...travelExercises);
 spanish.verbs = [...verbs, ...(spanish.verbs || [])];
 
