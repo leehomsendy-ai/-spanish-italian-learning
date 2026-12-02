@@ -17,7 +17,7 @@ const CONFIG = {
     dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1'],
     readings: ['es-r6', 'es-r7', 'es-r8'],
     calendar: ['weather'],
-    verbs: ['es-v4', 'es-v5'],
+    verbs: ['es-v4', 'es-v5', 'es-v6'],
   },
   it: {
     data: italian,

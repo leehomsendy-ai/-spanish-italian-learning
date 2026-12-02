@@ -2,6 +2,7 @@
  * 動詞表補充
  *   it-v3：義大利文直陳式現在時（作業簿第 4 課 4.1～4.5 的動詞與解答＋常用不規則動詞）
  *   es-v5：西班牙文命令式（肯定、否定、代名詞位置；含講義「西文A1旅遊對話」的 usted 命令）
+ *   es-v6：命令式・旅遊生活常用句（問路、餐廳、飯店、購物、交通、緊急、朋友、家裡與教室）
  * 表格設 speak: false 時不顯示朗讀按鈕（例如只有字尾的表）。
  */
 
@@ -177,16 +178,122 @@ export const spanishImperativeVerbs = [
           ['反身動詞（vosotros）', '去掉 -d 再加 os', 'Sentaos. Levantaos.'],
         ],
       },
+    ],
+  },
+
+  {
+    id: 'es-v6',
+    level: 'A1',
+    source: '命令式・旅遊生活',
+    title: 'Frases con imperativo',
+    titleZh: '命令式・旅遊生活常用句',
+    intro:
+      '旅行和日常生活中最常聽到、最常用的命令句。對陌生人、店員、司機、醫生用 usted（禮貌）；對朋友、家人、小孩用 tú；對一群人用 ustedes（西班牙對朋友群用 vosotros）。加上 por favor 會更有禮貌。變化規則請看「命令式（祈使句）」動詞表。',
+    tables: [
       {
-        title: '旅行常用的命令句',
-        headers: ['例句', '中文'],
+        title: '問路 Preguntar el camino',
+        headers: ['例句', '中文', '人稱・原形'],
         rows: [
-          ['Perdone, ¿cómo voy a la estación?', '不好意思，車站怎麼走？'],
-          ['Siga todo recto y gire a la derecha.', '一直往前走，然後右轉。'],
-          ['Traiga unos churros, por favor.', '請來一些吉拿棒。'],
-          ['Pónganos dos cafés con leche.', '請給我們兩杯拿鐵。'],
-          ['Espere un momento, por favor.', '請稍等一下。'],
-          ['¡Pasadlo bien!', '你們玩得開心！'],
+          ['Perdone, ¿cómo voy a la estación?', '不好意思，車站怎麼走？', 'usted・perdonar（講義）'],
+          ['Siga todo recto hasta el semáforo.', '一直走到紅綠燈。', 'usted・seguir'],
+          ['Gire a la izquierda en la primera calle.', '在第一條街左轉。', 'usted・girar'],
+          ['Cruce la plaza y tome la segunda calle a la derecha.', '穿過廣場，走右邊第二條街。', 'usted・cruzar（z→c）、tomar'],
+          ['Coja el metro, línea uno, hasta Sol.', '搭地鐵一號線到 Sol 站。', 'usted・coger（g→j）'],
+          ['Mire, está allí, al lado del banco.', '您看，就在那邊，銀行旁邊。', 'usted・mirar'],
+          ['Repítalo más despacio, por favor.', '請再說一次，慢一點。', 'usted・repetir（e→i）＋lo'],
+        ],
+      },
+      {
+        title: '餐廳 En el restaurante',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['Tráiganos la carta, por favor.', '請給我們菜單。', 'usted・traer＋nos'],
+          ['Póngame un café con leche.', '給我一杯拿鐵。', 'usted・poner＋me'],
+          ['Pónganos dos cafés con leche y un té con limón.', '請給我們兩杯拿鐵和一杯檸檬茶。', 'usted・poner＋nos（講義）'],
+          ['Traiga unos churros, por favor.', '請來一些吉拿棒。', 'usted・traer（講義）'],
+          ['Recomiéndenos algo típico de aquí.', '推薦我們一些這裡的道地菜。', 'usted・recomendar（e→ie）＋nos'],
+          ['No le ponga cebolla, por favor.', '請不要加洋蔥。', 'usted・poner（否定）'],
+          ['Tráigame la cuenta, por favor.', '請給我帳單。', 'usted・traer＋me'],
+          ['Cóbrese, por favor.', '請收錢（我要結帳）。', 'usted・cobrarse'],
+        ],
+      },
+      {
+        title: '飯店 En el hotel',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['Espere un momento, por favor.', '請稍等一下。', 'usted・esperar'],
+          ['Rellene este formulario, por favor.', '請填這張表格。', 'usted・rellenar'],
+          ['Firme aquí.', '請在這裡簽名。', 'usted・firmar'],
+          ['Despiérteme a las siete, por favor.', '請七點叫我起床。', 'usted・despertar（e→ie）＋me'],
+          ['Súbanos las maletas a la habitación.', '請把我們的行李送到房間。', 'usted・subir＋nos'],
+          ['Llame a recepción si necesita algo.', '有需要請打給櫃台。', 'usted・llamar'],
+          ['No deje objetos de valor en la habitación.', '請勿把貴重物品留在房間。', 'usted・dejar（否定）'],
+        ],
+      },
+      {
+        title: '購物 De compras',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['Enséñeme esa chaqueta, por favor.', '請給我看那件外套。', 'usted・enseñar＋me'],
+          ['Déjeme ver.', '讓我看看。', 'usted・dejar＋me'],
+          ['Pruébese la talla M.', '您試試 M 號。', 'usted・probarse（o→ue）'],
+          ['Envuélvamelo para regalo, por favor.', '請幫我包成禮物。', 'usted・envolver（o→ue）＋me＋lo'],
+          ['Pague en caja, por favor.', '請到收銀台付款。', 'usted・pagar（g→gu）'],
+          ['Guarde el tique.', '請保留收據。', 'usted・guardar'],
+        ],
+      },
+      {
+        title: '交通 Transporte',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['Lléveme al aeropuerto, por favor.', '請載我到機場。', 'usted・llevar＋me'],
+          ['Pare aquí, por favor.', '請在這裡停車。', 'usted・parar'],
+          ['Abra el maletero, por favor.', '請打開後車廂。', 'usted・abrir'],
+          ['Baje en la próxima parada.', '在下一站下車。', 'usted・bajar'],
+          ['Valide el billete antes de subir.', '上車前請先打票。', 'usted・validar'],
+          ['No se olvide del equipaje.', '別忘了您的行李。', 'usted・olvidarse（否定）'],
+        ],
+      },
+      {
+        title: '緊急與健康 Emergencias y salud',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['¡Ayúdeme, por favor!', '請幫幫我！', 'usted・ayudar＋me'],
+          ['Llame a una ambulancia.', '請叫救護車。', 'usted・llamar'],
+          ['¡Llamen a la policía!', '快報警！（對在場的人）', 'ustedes・llamar'],
+          ['Tome esta pastilla cada ocho horas.', '這種藥每八小時吃一顆。', 'usted・tomar'],
+          ['Abra la boca y diga «a».', '張開嘴巴說「啊」。', 'usted・abrir、decir'],
+          ['No se preocupe, no es grave.', '別擔心，不嚴重。', 'usted・preocuparse（否定）'],
+          ['Tenga cuidado.', '請小心。', 'usted・tener'],
+        ],
+      },
+      {
+        title: '朋友之間 Entre amigos（tú）',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['¡Ven aquí!', '過來！', 'tú・venir'],
+          ['Mira esto.', '你看這個。', 'tú・mirar'],
+          ['Espérame en la puerta.', '在門口等我。', 'tú・esperar＋me'],
+          ['Dime la verdad.', '跟我說實話。', 'tú・decir＋me'],
+          ['Pásame la sal, por favor.', '把鹽遞給我。', 'tú・pasar＋me'],
+          ['Siéntate, por favor.', '請坐。', 'tú・sentarse'],
+          ['No te preocupes.', '別擔心。', 'tú・preocuparse（否定）'],
+          ['¡Diviértete!', '玩得開心！', 'tú・divertirse'],
+          ['¡Pasadlo bien!', '你們玩得開心！（講義）', 'vosotros・pasarlo bien'],
+        ],
+      },
+      {
+        title: '家裡與教室 En casa y en clase',
+        headers: ['例句', '中文', '人稱・原形'],
+        rows: [
+          ['Levántate, ¡ya son las ocho!', '起床，已經八點了！', 'tú・levantarse'],
+          ['Lávate las manos antes de comer.', '吃飯前洗手。', 'tú・lavarse'],
+          ['Cierra la ventana, por favor.', '把窗戶關上。', 'tú・cerrar（e→ie）'],
+          ['Apaga la luz.', '把燈關掉。', 'tú・apagar'],
+          ['Haz los deberes.', '去寫作業。', 'tú・hacer'],
+          ['No hagas ruido.', '別吵。', 'tú・hacer（否定）'],
+          ['Abrid los libros en la página diez.', '打開書翻到第十頁。（老師對全班）', 'vosotros・abrir'],
+          ['Escuchad y repetid.', '聽，然後跟著念。', 'vosotros・escuchar、repetir'],
         ],
       },
     ],
@@ -201,6 +308,13 @@ export const imperativeExercises = [
   { id: 'es-im5', level: 'A2', type: 'conjugation', sentence: 'Señores, ___ por aquí, por favor.', verb: 'venir，ustedes 命令', answers: ['vengan'], explain: 'vengo → venga（usted）→ vengan（ustedes）。' },
   { id: 'es-im6', level: 'A2', type: 'choice', prompt: '請（您）坐！', options: ['Siéntese.', 'Se siente.', 'Siéntase.'], answer: 0, explain: '肯定命令的代名詞黏在動詞後面：siente＋se，再補重音保留原本的重音位置：siéntese。Se siente 是現在式「他坐著／他覺得」。' },
   { id: 'es-im7', level: 'A2', type: 'choice', prompt: '「請您別擔心。」', options: ['No se preocupe.', 'No preocúpese.', 'Preocúpese no.'], answer: 0, explain: '否定命令的代名詞放在動詞前面：no se preocupe。' },
+  { id: 'es-im9', level: 'A1', type: 'choice', prompt: '對計程車司機說「請在這裡停車」：', options: ['Pare aquí, por favor.', 'Para aquí, por favor.', 'Parad aquí, por favor.'], answer: 0, explain: '對陌生人（司機）用 usted：parar → paro → pare。Para 是 tú，Parad 是 vosotros。' },
+  { id: 'es-im10', level: 'A1', type: 'conjugation', sentence: '___ la cuenta, por favor.（請給我帳單）', verb: 'traer＋me，usted 命令', answers: ['tráigame'], explain: 'traigo → traiga，再把 me 黏在後面，補重音：tráigame。' },
+  { id: 'es-im11', level: 'A1', type: 'conjugation', sentence: 'No le ___ cebolla, por favor.', verb: 'poner，usted 否定命令', answers: ['ponga'], explain: '否定命令代名詞放前面：no le ponga。pongo → ponga。' },
+  { id: 'es-im12', level: 'A1', type: 'conjugation', sentence: '___ la ventana, por favor, que hace frío.', verb: 'cerrar，tú 命令', answers: ['cierra'], explain: 'tú 肯定命令＝現在式 él 的形式：cierra（e→ie 變音）。' },
+  { id: 'es-im13', level: 'A1', type: 'choice', prompt: '朋友要出門玩，你說「玩得開心！」：', options: ['¡Diviértete!', '¡Diviértase!', '¡Te diviertes!'], answer: 0, explain: '對朋友用 tú：divierte＋te → ¡Diviértete!。¡Diviértase! 是對 usted。' },
+  { id: 'es-im14', level: 'A1', type: 'reorder', words: ['Siga', 'todo', 'recto', 'hasta', 'el', 'semáforo.'], zh: '一直走到紅綠燈。', explain: 'seguir → sigo → siga（usted）；todo recto = 一直往前。' },
+  { id: 'es-im15', level: 'A1', type: 'reorder', words: ['Lléveme', 'al', 'aeropuerto,', 'por', 'favor.'], zh: '請載我到機場。', explain: 'llevar → lleve＋me → lléveme；a＋el = al。' },
   { id: 'es-im8', level: 'A2', type: 'choice', prompt: 'ir（去）的 tú 命令是：', options: ['ve', 'va', 'ves', 'vaya'], answer: 0, explain: 'ir → ve（tú）、vaya（usted）、id（vosotros）、vayan（ustedes）。' },
 ];
 
