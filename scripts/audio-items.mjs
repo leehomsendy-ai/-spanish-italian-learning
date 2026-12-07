@@ -22,7 +22,7 @@ const CONFIG = {
   it: {
     data: italian,
     dialogues: ['it-w1', 'it-d8'],
-    readings: ['it-r7', 'it-r6', 'it-r8'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9'],
     calendar: ['weather'],
     verbs: ['it-v1', 'it-v2', 'it-v3'],
   },
@@ -63,6 +63,7 @@ for (const id of cfg.readings) {
   const r = cfg.data.readings.find((x) => x.id === id);
   add(r.text.replace(TOKEN, '$1'), 'F');
   for (const m of r.text.matchAll(TOKEN)) add(m[1], 'F');
+  for (const a of r.analysis || []) add(a.text, 'F'); // 逐句翻譯的每一句
 }
 
 // 動詞表：每一列（與畫面上 🔊 念的內容相同）

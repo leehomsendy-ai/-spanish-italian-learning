@@ -15,6 +15,7 @@ import { weatherDialogues, weatherExercises, weatherReadings } from './weather.j
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
+import { marinaExercises, marinaReading, marinaVerbTable } from './italian-marina.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 const italian = {
@@ -549,5 +550,14 @@ italian.exercises.push(...sapereConoscereExercises);
 // 動詞表：直陳式現在時（作業簿第 4 課；見 verb-tables-extra.js）
 italian.verbs = [...italianPresentVerbs, ...(italian.verbs || [])];
 italian.exercises.push(...italianPresentExercises);
+
+// 講義〈Marina si prepara〉與作業 14（見 italian-marina.js）
+italian.readings.push(marinaReading);
+italian.exercises.push(...marinaExercises);
+{
+  const rifl = italian.verbs.find((v) => v.id === 'it-v1');
+  const i = rifl.tables.findIndex((t) => t.title.startsWith('同一個動詞'));
+  rifl.tables.splice(i, 0, marinaVerbTable); // 放在「日常作息常用」之後、「反身 vs. 非反身」之前
+}
 
 export default italian;

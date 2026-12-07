@@ -70,6 +70,10 @@ export default function Readings({ data, level, speech, rate, setRate }) {
         <Article reading={reading} speech={speech} lang={lang} rate={rate} />
       </Card>
 
+      {reading.analysis && (
+        <Analysis key={`a-${reading.id}`} reading={reading} speech={speech} lang={lang} rate={rate} />
+      )}
+
       <Questions key={reading.id} questions={reading.questions} />
 
       <TopicVocab groups={topicVocab[reading.id]} idPrefix={reading.id} speech={speech} lang={lang} rate={rate} />
@@ -173,6 +177,72 @@ function VocabPopover({ word, info, rect, onSpeak }) {
         <dd>{info.zh}</dd>
       </dl>
     </div>
+  );
+}
+
+/** 逐句翻譯與解析＋文法重點（資料：reading.analysis、reading.grammar） */
+function Analysis({ reading, speech, lang, rate }) {
+  const [shown, setShown] = useState(false);
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex items-center justify-between gap-3 border-b border-[var(--border)] px-5 py-3">
+        <h3 className="font-bold">逐句翻譯與解析</h3>
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--muted)]">
+          <input type="checkbox" checked={shown} onChange={(e) => setShown(e.target.checked)} className="h-4 w-4 accent-[var(--accent)]" />
+          顯示全部翻譯
+        </label>
+      </div>
+      <ol className="divide-y divide-[var(--border)]">
+        {reading.analysis.map((a, i) => (
+          <AnalysisLine key={i} n={i + 1} item={a} id={`${reading.id}-an-${i}`} showAll={shown} speech={speech} lang={lang} rate={rate} />
+        ))}
+      </ol>
+      {reading.grammar && (
+        <div className="space-y-3 border-t border-[var(--border)] bg-[var(--surface-2)] px-5 py-4">
+          <h3 className="font-bold">文法重點</h3>
+          {reading.grammar.map((g) => (
+            <div key={g.title}>
+              <p className="text-sm font-semibold text-[var(--accent)]">{g.title}</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-sm leading-relaxed">
+                {g.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      )}
+    </Card>
+  );
+}
+
+function AnalysisLine({ n, item, id, showAll, speech, lang, rate }) {
+  const [open, setOpen] = useState(false);
+  const visible = showAll || open;
+  const active = speech.speakingId === id;
+  return (
+    <li className={`flex gap-3 px-5 py-3 ${active ? 'bg-[var(--accent-soft)]' : ''}`}>
+      <SpeakButton
+        active={active}
+        disabled={!speech.supported}
+        label={`朗讀：${item.text}`}
+        onClick={() => (active ? speech.stop() : speech.speak(id, item.text, lang, rate))}
+      />
+      <div className="min-w-0 flex-1">
+        <p className="leading-relaxed">
+          <span className="mr-1 text-xs font-semibold text-[var(--muted)]">{n}.</span>
+          {item.text}
+        </p>
+        <button
+          onClick={() => setOpen((o) => !o)}
+          className={`mt-1 w-full rounded-md text-left text-sm ${visible ? 'text-[var(--muted)]' : 'bg-[var(--surface)] px-2 py-1 text-xs text-[var(--muted)]'}`}
+          aria-expanded={visible}
+        >
+          {visible ? item.zh : '點擊顯示翻譯'}
+        </button>
+        {visible && item.note && <p className="mt-1 text-xs text-[var(--accent)]">💡 {item.note}</p>}
+      </div>
+    </li>
   );
 }
 
