@@ -70,7 +70,7 @@ export default function Dialogues({ data, level, speech, rate, setRate }) {
           </button>
         </div>
 
-        <DialogueTrack id={dialogue.id} title={dialogue.title} onPlay={speech.stop} />
+        <DialogueTrack id={dialogue.id} title={dialogue.title} onPlay={speech.stop} rate={rate} />
         {dialogue.note && (
           <p className="border-b border-[var(--border)] px-5 py-3 text-sm leading-relaxed text-[var(--muted)]">💡 {dialogue.note}</p>
         )}
@@ -202,13 +202,22 @@ function QA({ questions, speech, lang, rate }) {
 }
 
 /** 整段對話音檔：播放器＋下載 */
-function DialogueTrack({ id, title, onPlay }) {
+function DialogueTrack({ id, title, onPlay, rate = 1 }) {
   const src = dialogueAudioUrl(id);
   if (!src) return null;
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--border)] px-5 py-3">
       <span className="text-sm font-semibold text-[var(--accent)]">🎧 整段音檔</span>
-      <audio controls preload="none" src={src} onPlay={onPlay} className="h-9 min-w-0 max-w-full flex-1" />
+      <audio
+        controls
+        preload="none"
+        src={src}
+        onPlay={(e) => {
+          e.currentTarget.playbackRate = rate; // 跟著上方選的語速
+          e.currentTarget.preservesPitch = true;
+          onPlay();
+        }}
+        className="h-9 min-w-0 max-w-full flex-1" />
       <a href={src} download={`${title}.mp3`} className="text-sm text-[var(--accent)] hover:underline">
         ⬇ 下載 MP3
       </a>
@@ -240,7 +249,7 @@ function Monologue({ id, mono, speech, lang, rate }) {
           {playing ? '■ 停止' : '▶ 播放獨白'}
         </button>
       </div>
-      <DialogueTrack id={`${id}-mono`} title={`${mono.speaker}（獨白）`} onPlay={speech.stop} />
+      <DialogueTrack id={`${id}-mono`} title={`${mono.speaker}（獨白）`} onPlay={speech.stop} rate={rate} />
       <div className="flex justify-end bg-[var(--surface-2)] px-5 py-2">
         <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--muted)]">
           <input

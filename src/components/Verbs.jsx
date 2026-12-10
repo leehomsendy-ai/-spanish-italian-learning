@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { rowSpeech } from '../speechText.js';
-import { Card, EmptyState, LevelBadge, ScenarioGrid, SpeakButton, SpeechNotice, sortByLevel } from './ui.jsx';
+import { RateToggle, Card, EmptyState, LevelBadge, ScenarioGrid, SpeakButton, SpeechNotice, sortByLevel } from './ui.jsx';
 
 /** 動詞表：依資料中的 verbs 陣列顯示變化表，點動詞原型可朗讀整列 */
-export default function Verbs({ data, level, speech, rate }) {
+export default function Verbs({ data, level, speech, rate, setRate }) {
   const list = sortByLevel(data.verbs || []);
   const [activeId, setActiveId] = useState(() => (list.find((x) => x.level === level) || list[0])?.id);
   const lang = data.meta.speechLang;
@@ -33,6 +33,9 @@ export default function Verbs({ data, level, speech, rate }) {
         <h2 className="text-lg font-bold">{topic.title}</h2>
         <p className="text-sm text-[var(--muted)]">{topic.titleZh}</p>
         {topic.intro && <p className="mt-3 text-sm leading-relaxed">{topic.intro}</p>}
+        <div className="mt-3 border-t border-[var(--border)] pt-3">
+          <RateToggle rate={rate} onChange={setRate} />
+        </div>
       </Card>
 
       {topic.tables.map((t, ti) => (

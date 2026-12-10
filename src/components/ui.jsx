@@ -97,7 +97,8 @@ export function RateToggle({ rate, onChange }) {
         value={rate}
         onChange={onChange}
         options={[
-          { value: 0.7, label: '0.7x 慢速' },
+          { value: 0.5, label: '0.5x' },
+          { value: 0.7, label: '0.7x' },
           { value: 1, label: '1.0x 正常' },
         ]}
       />
