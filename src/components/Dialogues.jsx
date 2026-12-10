@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Card, EmptyState, LevelBadge, ScenarioGrid, sortByLevel, RateToggle, SpeakButton, SpeechNotice, TopicVocab } from './ui.jsx';
 import topicVocab from '../data/topic-vocab.js';
 import { dialogueAudioUrl } from '../hooks/useSpeech.js';
+import monologues from '../data/monologues.js';
 
 export default function Dialogues({ data, level, speech, rate, setRate }) {
   const list = sortByLevel(data.dialogues);
@@ -131,6 +132,10 @@ export default function Dialogues({ data, level, speech, rate, setRate }) {
         </ol>
       </Card>
 
+      {monologues[dialogue.id] && (
+        <Monologue key={`m-${dialogue.id}`} id={dialogue.id} mono={monologues[dialogue.id]} speech={speech} lang={lang} rate={rate} />
+      )}
+
       {dialogue.questions && (
         <QA key={dialogue.id} questions={dialogue.questions} speech={speech} lang={lang} rate={rate} />
       )}
@@ -208,5 +213,76 @@ function DialogueTrack({ id, title, onPlay }) {
         ⬇ 下載 MP3
       </a>
     </div>
+  );
+}
+
+/** 一人獨白版：同一個情境由一個角色用第一人稱說一遍 */
+function Monologue({ id, mono, speech, lang, rate }) {
+  const [showAll, setShowAll] = useState(false);
+  const [revealed, setRevealed] = useState({});
+  const ids = mono.lines.map((_, i) => `${id}-mono-${i}`);
+  const playing = speech.speakingId && ids.includes(speech.speakingId);
+  const playAll = () =>
+    playing ? speech.stop() : speech.speakSequence(mono.lines.map((l, i) => ({ id: ids[i], text: l.text })), lang, rate);
+
+  return (
+    <Card className="overflow-hidden">
+      <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
+        <div>
+          <h3 className="font-bold">🎤 一人獨白版</h3>
+          <p className="text-sm text-[var(--muted)]">由 {mono.speaker} 一個人用第一人稱把這個情境說一遍，練習連續敘述。</p>
+        </div>
+        <button
+          onClick={playAll}
+          disabled={!speech.supported}
+          className="rounded-lg border border-[var(--accent)] px-3.5 py-2 text-sm font-medium text-[var(--accent)] hover:bg-[var(--accent-soft)] disabled:opacity-40"
+        >
+          {playing ? '■ 停止' : '▶ 播放獨白'}
+        </button>
+      </div>
+      <DialogueTrack id={`${id}-mono`} title={`${mono.speaker}（獨白）`} onPlay={speech.stop} />
+      <div className="flex justify-end bg-[var(--surface-2)] px-5 py-2">
+        <label className="flex cursor-pointer items-center gap-2 text-sm text-[var(--muted)]">
+          <input
+            type="checkbox"
+            checked={showAll}
+            onChange={(e) => {
+              setShowAll(e.target.checked);
+              setRevealed({});
+            }}
+            className="h-4 w-4 accent-[var(--accent)]"
+          />
+          顯示全部翻譯
+        </label>
+      </div>
+      <ol className="divide-y divide-[var(--border)]">
+        {mono.lines.map((line, i) => {
+          const visible = showAll || revealed[i];
+          const active = speech.speakingId === ids[i];
+          return (
+            <li key={i} className={`flex gap-3 px-5 py-3 ${active ? 'bg-[var(--accent-soft)]' : ''}`}>
+              <SpeakButton
+                active={active}
+                disabled={!speech.supported}
+                label={`朗讀：${line.text}`}
+                onClick={() => (active ? speech.stop() : speech.speak(ids[i], line.text, lang, rate))}
+              />
+              <div className="min-w-0 flex-1">
+                <p className="text-[17px] leading-relaxed">{line.text}</p>
+                <button
+                  onClick={() => setRevealed((r) => ({ ...r, [i]: !r[i] }))}
+                  className={`mt-1 w-full rounded-md text-left text-sm ${
+                    visible ? 'text-[var(--muted)]' : 'bg-[var(--surface-2)] px-2 py-1 text-xs text-[var(--muted)]'
+                  }`}
+                  aria-expanded={visible}
+                >
+                  {visible ? line.zh : '點擊顯示翻譯'}
+                </button>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+    </Card>
   );
 }

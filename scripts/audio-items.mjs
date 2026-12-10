@@ -6,6 +6,7 @@ import italian from '../src/data/italian.js';
 import topicVocab from '../src/data/topic-vocab.js';
 import { CAL_RULES, WORDS } from '../src/data/calendar.js';
 import { rowSpeech, speechText } from '../src/speechText.js';
+import monologues from '../src/data/monologues.js';
 
 const lang = process.argv[2] || 'es';
 
@@ -55,6 +56,14 @@ for (const id of cfg.dialogues) {
   for (const q of d.questions || []) add(q.a, 'F');
   for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
   dialogues.push({ id, lines: seq });
+}
+
+// 一人獨白版：這個語言所有對話的獨白（每句＋整段音檔）
+for (const d of cfg.data.dialogues) {
+  const m = monologues[d.id];
+  if (!m) continue;
+  for (const l of m.lines) add(l.text, m.voice);
+  dialogues.push({ id: `${d.id}-mono`, lines: m.lines.map((l) => speechText(l.text)) });
 }
 
 // 短文：全文朗讀＋標示單字
