@@ -144,6 +144,12 @@ for d in data['dialogues']:
                 f.write(f"file '{os.path.abspath(p)}'\nfile '{sil}'\n")
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-ac', '1', '-ar', '22050', '-b:a', '48k', dest], check=True)
     manifest[f"dialogue|{d['id']}"] = f"audio/{lang}/dialogue-{d['id']}.mp3"
+    # 一人獨白另外做 0.7x、0.5x 慢速版（音高不變），方便下載離線聽
+    if d['id'].endswith('-mono'):
+        for speed in ('0.7', '0.5'):
+            slow = os.path.join(out_dir, f"dialogue-{d['id']}-{speed}x.mp3")
+            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', dest, '-af', f'atempo={speed}', '-ac', '1', '-ar', '22050', '-b:a', '48k', slow], check=True)
+            manifest[f"dialogue|{d['id']}@{speed}"] = f"audio/{lang}/dialogue-{d['id']}-{speed}x.mp3"
 
 with open(manifest_path, 'w', encoding='utf-8') as f:
     json.dump(dict(sorted(manifest.items())), f, ensure_ascii=False, indent=1)

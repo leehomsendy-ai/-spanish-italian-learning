@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Card, EmptyState, LevelBadge, ScenarioGrid, sortByLevel, RateToggle, SpeakButton, SpeechNotice, TopicVocab } from './ui.jsx';
 import topicVocab from '../data/topic-vocab.js';
 import { dialogueAudioUrl } from '../hooks/useSpeech.js';
@@ -201,14 +201,24 @@ function QA({ questions, speech, lang, rate }) {
   );
 }
 
-/** 整段對話音檔：播放器＋下載 */
+/** 整段對話音檔：播放器＋下載（播放器跟著選的語速；一人獨白另有 0.7x、0.5x 慢速檔可下載） */
 function DialogueTrack({ id, title, onPlay, rate = 1 }) {
   const src = dialogueAudioUrl(id);
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current) ref.current.playbackRate = rate; // 播放中切換語速也立即生效
+  }, [rate]);
   if (!src) return null;
+  const downloads = [
+    ['1.0x', src],
+    ['0.7x', dialogueAudioUrl(id, '0.7')],
+    ['0.5x', dialogueAudioUrl(id, '0.5')],
+  ].filter(([, url]) => url);
   return (
     <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-[var(--border)] px-5 py-3">
       <span className="text-sm font-semibold text-[var(--accent)]">🎧 整段音檔</span>
       <audio
+        ref={ref}
         controls
         preload="none"
         src={src}
@@ -217,10 +227,16 @@ function DialogueTrack({ id, title, onPlay, rate = 1 }) {
           e.currentTarget.preservesPitch = true;
           onPlay();
         }}
-        className="h-9 min-w-0 max-w-full flex-1" />
-      <a href={src} download={`${title}.mp3`} className="text-sm text-[var(--accent)] hover:underline">
-        ⬇ 下載 MP3
-      </a>
+        className="h-9 min-w-0 max-w-full flex-1"
+      />
+      <span className="flex flex-wrap items-center gap-x-2 text-sm">
+        <span className="text-[var(--muted)]">⬇ 下載 MP3</span>
+        {downloads.map(([label, url]) => (
+          <a key={label} href={url} download={`${title}（${label}）.mp3`} className="text-[var(--accent)] hover:underline">
+            {label}
+          </a>
+        ))}
+      </span>
     </div>
   );
 }

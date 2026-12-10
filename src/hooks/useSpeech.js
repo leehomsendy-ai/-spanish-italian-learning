@@ -14,9 +14,9 @@ export function audioUrl(text, lang) {
   return path ? AUDIO_BASE + path : null;
 }
 
-/** 整段對話的音檔網址 */
-export function dialogueAudioUrl(id) {
-  const path = manifest[`dialogue|${id}`];
+/** 整段對話的音檔網址；speed 給 '0.7'、'0.5' 時回傳慢速版（只有一人獨白有） */
+export function dialogueAudioUrl(id, speed) {
+  const path = manifest[speed ? `dialogue|${id}@${speed}` : `dialogue|${id}`];
   return path ? AUDIO_BASE + path : null;
 }
 
