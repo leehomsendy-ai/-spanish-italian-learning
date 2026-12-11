@@ -15,7 +15,7 @@ const ZH_DAYS = ['星期一', '星期二', '星期三', '星期四', '星期五'
 const ZH_MONTHS = ['一月', '二月', '三月', '四月', '五月', '六月', '七月', '八月', '九月', '十月', '十一月', '十二月'];
 const ZH_SEASONS = ['春天', '夏天', '秋天', '冬天'];
 
-const ZH_WEATHER = ['☀️ 出太陽', '🥵 很熱', '🥶 很冷', '🌬️ 颳風', '😊 天氣好', '🌧️ 天氣不好', '☔ 下雨', '❄️ 下雪', '☁️ 陰天／多雲', '🌫️ 起霧', '⛈️ 雷雨', '🍃 涼爽', '🌀 颱風'];
+const ZH_WEATHER = ['☀️ 出太陽', '🥵 很熱', '🥶 很冷', '🌬️ 颳風', '😊 天氣好', '🌧️ 天氣不好', '☔ 下雨', '❄️ 下雪', '☁️ 陰天／多雲', '🌫️ 起霧', '⛈️ 雷雨', '🍃 涼爽', '🌀 颱風', '🌤️ 晴朗'];
 
 const zip = (words, zh) => words.map((w, i) => (typeof w === 'string' ? { w, zh: zh[i] } : { ...w, zh: zh[i] }));
 
@@ -39,7 +39,8 @@ export const WORDS = {
       [
         'Hace sol.', 'Hace calor.', 'Hace frío.', 'Hace viento.', 'Hace buen tiempo.', 'Hace mal tiempo.',
         { w: 'Llueve.', alt: ['Está lloviendo.'] }, { w: 'Nieva.', alt: ['Está nevando.'] },
-        'Está nublado.', 'Hay niebla.', 'Hay tormenta.', 'Hace fresco.', 'Hay un tifón.',
+        'Está nublado.', 'Hay niebla.', 'Hay tormenta.', 'Hace fresco.', { w: 'Hay un tifón.', alt: ['Hay tifón.'] },
+        'Está soleado.',
       ],
       ZH_WEATHER,
     ),
@@ -64,6 +65,7 @@ export const WORDS = {
         "C'è il sole.", 'Fa caldo.', 'Fa freddo.', "C'è vento.", 'Fa bel tempo.', 'Fa brutto tempo.',
         { w: 'Piove.', alt: ["C'è la pioggia.", "C'è pioggia."] }, 'Nevica.',
         { w: 'È nuvoloso.', alt: ['Il cielo è nuvoloso.'] }, "C'è la nebbia.", "C'è un temporale.", 'Fa fresco.', "C'è un tifone.",
+        { w: 'È sereno.', alt: ['È soleggiato.', 'Il cielo è sereno.'] },
       ],
       ZH_WEATHER,
     ),
@@ -127,6 +129,8 @@ export const CAL_RULES = {
         'hay＋名詞：hay niebla（起霧）、hay tormenta（暴風雨）。',
         'llover、nevar 只用第三人稱單數：llueve（o→ue）、nieva（e→ie）。',
         '溫度：Estamos a veinte grados.／Hace veinte grados.（20 度）',
+        '投影片補充：問天氣也可以說 ¿Cómo está el tiempo hoy?；晴朗 está soleado；乾燥 seco、潮濕 húmedo（el clima está muy seco／húmedo）。',
+        '颳大風：hace mucho viento（viento 是名詞，用 mucho）。颱風可說 hay un tifón，口語也說 hay tifón。',
       ],
       phrases: [
         ['¿Qué tiempo hace hoy?', '今天天氣怎麼樣？'],
@@ -135,6 +139,13 @@ export const CAL_RULES = {
         ['Hace mucho calor.', '非常熱。'],
         ['Mañana va a llover.', '明天會下雨。'],
         ['¿Qué dice el pronóstico?', '天氣預報怎麼說？'],
+        ['¿Cómo está el tiempo hoy?', '今天天氣如何？（投影片）'],
+        ['Hoy hace buen tiempo.', '今天天氣很好。'],
+        ['Hoy hace mal tiempo.', '今天天氣很壞。'],
+        ['¿Qué tiempo hace hoy en Hsinchu? Hace mucho viento.', '今天新竹天氣怎樣？風很大。'],
+        ['Hay tormenta. Hay tifón.', '有暴風雨。有颱風。'],
+        ['El clima está muy seco.', '天氣（氣候）很乾燥。'],
+        ['El clima está muy húmedo.', '天氣（氣候）很潮濕。'],
       ],
     },
   },

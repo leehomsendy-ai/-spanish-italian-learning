@@ -29,6 +29,7 @@ import { esReflexiveReadings } from './reflexive-readings.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
+import { esProgressiveDialogue, esProgressiveExercises, esProgressiveReading, esProgressiveTables } from './progressive.js';
 
 const spanish = {
   meta: {
@@ -675,5 +676,15 @@ spanish.verbs = [...(spanish.verbs || []), ...spanishReflexiveVerbs];
 spanish.exercises.push(...spanishReflexiveExercises);
 spanish.exercises.push(...travelExercises);
 spanish.verbs = [...verbs, ...(spanish.verbs || [])];
+
+// 主題：現在進行式（投影片「現在進行式」；見 progressive.js）
+spanish.dialogues.push(esProgressiveDialogue);
+spanish.readings.push(esProgressiveReading);
+spanish.exercises.push(...esProgressiveExercises);
+{
+  const v3 = spanish.verbs.find((v) => v.id === 'es-v3');
+  v3.titleZh = '現在進行式（對話 7＋投影片）';
+  v3.tables.unshift(...esProgressiveTables);
+}
 
 export default spanish;

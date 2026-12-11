@@ -7,12 +7,14 @@ import { timeVocab } from './travel-time.js';
 import { itReflexiveVocab } from './italian-riflessivi.js';
 import { weatherVocab } from './weather.js';
 import { sapereConoscereVocab } from './italian-sapere-conoscere.js';
+import { progressiveVocab } from './progressive.js';
 
 export default {
   ...timeVocab,
   ...itReflexiveVocab,
   ...weatherVocab,
   ...sapereConoscereVocab,
+  ...progressiveVocab,
   'es-d1': [
     ["飲品 Bebidas", [
       ["una caña", "一杯生啤酒"],

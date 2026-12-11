@@ -16,6 +16,7 @@ import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
 import { marinaExercises, marinaReading, marinaVerbTable } from './italian-marina.js';
+import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 const italian = {
@@ -559,5 +560,11 @@ italian.exercises.push(...marinaExercises);
   const i = rifl.tables.findIndex((t) => t.title.startsWith('同一個動詞'));
   rifl.tables.splice(i, 0, marinaVerbTable); // 放在「日常作息常用」之後、「反身 vs. 非反身」之前
 }
+
+// 主題：現在進行式 stare＋gerundio（見 progressive.js）
+italian.verbs.push(...itProgressiveVerbs);
+italian.dialogues.push(itProgressiveDialogue);
+italian.readings.push(itProgressiveReading);
+italian.exercises.push(...itProgressiveExercises);
 
 export default italian;

@@ -4,9 +4,12 @@
  * 格式：{ [對話 id]: { speaker, voice: 'F'|'M', lines: [{ text, zh }] } }
  */
 
+import { progressiveMonologues } from './progressive.js';
+
 const L = (text, zh) => ({ text, zh });
 
 export default {
+  ...progressiveMonologues,
   // ---------------- 西班牙文 ----------------
   'es-d1': {
     speaker: 'Lucía',
