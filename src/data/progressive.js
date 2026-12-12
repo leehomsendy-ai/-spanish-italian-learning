@@ -503,3 +503,187 @@ export const esProgressiveMonologue2 = {
     ],
   },
 };
+
+/* ---------------- 改成主詞「我」（yo／io）＋解答 ---------------- */
+// 仿照〈Marina si prepara → io〉的改寫：全文（改過的動詞標示「原文 → 我」）、逐句對照、改寫步驟、題目
+
+/** 〈Un sábado por la tarde〉改成主詞 yo：家人做的事都換成「我」來做 */
+export const esProgressiveYoReading = {
+  id: 'es-r12',
+  level: 'A1',
+  theme: '進行式',
+  source: '改寫練習：Un sábado por la tarde',
+  title: 'Un sábado por la tarde（→ yo）',
+  titleZh: '改成主詞「我」：星期六下午（解答）',
+  text:
+    'Es sábado por la tarde y estoy en casa sin mi familia, así que hoy {{estoy haciendo|hacer}} de todo. ' +
+    'A las dos {{estoy cocinando|cocinar}} una paella en la cocina y nadie me {{está ayudando|ayudar}}. ' +
+    'A las tres {{estoy jugando|jugar}} a los videojuegos en {{mi habitación|mi}}: ¡{{estoy gritando|gritar}} mucho! ' +
+    'A las cuatro {{estoy leyendo|leer}} el periódico en el balcón y a las cinco {{estoy durmiendo|dormir}} la siesta. ' +
+    'El perro también {{está descansando|descansar}} debajo de la mesa. ' +
+    'Ahora {{estoy escribiendo|escribir}} un mensaje a mi amiga Ana. ' +
+    'Ella {{está viajando|viajar}} por Japón y allí {{está lloviendo|llover}}. ' +
+    'Yo le {{estoy diciendo|decir}} que aquí, en cambio, hace sol. Es una tarde tranquila y feliz.',
+  vocab: {
+    hacer: { lemma: 'hacer', pos: 'ellos → yo', zh: 'Todos están haciendo algo diferente → estoy haciendo de todo（hacer de todo＝什麼都做）' },
+    cocinar: { lemma: 'cocinar', pos: 'ella → yo', zh: 'Mi madre está cocinando → estoy cocinando' },
+    ayudar: { lemma: 'ayudar', pos: 'él → nadie（受詞 la → me）', zh: 'mi padre la está ayudando → nadie me está ayudando（主詞 nadie 是第三人稱，所以還是 está；被幫的人變成「我」：la → me）' },
+    jugar: { lemma: 'jugar', pos: 'él → yo', zh: 'Pablo está jugando → estoy jugando' },
+    mi: { lemma: 'su → mi', pos: '所有格', zh: 'en su habitación → en mi habitación（所有格跟著主詞改）' },
+    gritar: { lemma: 'gritar', pos: 'él → yo', zh: '¡está gritando! → ¡estoy gritando!' },
+    leer: { lemma: 'leer', pos: 'ella → yo', zh: 'Mi abuela está leyendo → estoy leyendo（leyendo 不規則 i→y）' },
+    dormir: { lemma: 'dormir', pos: 'él → yo', zh: 'mi abuelo está durmiendo → estoy durmiendo（durmiendo 不規則 o→u）' },
+    descansar: { lemma: 'descansar', pos: '不變（el perro）', zh: '主詞還是 el perro（狗），所以維持 está descansando' },
+    escribir: { lemma: 'escribir', pos: 'yo（原文就是 yo）', zh: 'Yo estoy escribiendo → Ahora estoy escribiendo（原文已經是我）' },
+    viajar: { lemma: 'viajar', pos: '不變（ella＝Ana）', zh: '主詞是 Ana，維持 está viajando' },
+    llover: { lemma: 'llover', pos: '不變（天氣）', zh: '天氣沒有人稱，永遠是 está lloviendo' },
+    decir: { lemma: 'decir', pos: 'ella → yo（受詞 me → le）', zh: 'Ana me está diciendo → yo le estoy diciendo（改成「我」跟她說；diciendo 不規則 e→i）' },
+  },
+  analysis: [
+    { text: 'Es sábado por la tarde y estoy en casa sin mi familia, así que hoy estoy haciendo de todo.', zh: '星期六下午，家人都不在，我一個人在家，所以今天什麼事都我來做。', note: '原文：estoy en casa con mi familia. Todos están haciendo algo diferente → sin mi familia… estoy haciendo de todo（ellos → yo：están → estoy）。' },
+    { text: 'A las dos estoy cocinando una paella en la cocina y nadie me está ayudando.', zh: '兩點，我在廚房煮海鮮飯，沒有人幫我。', note: '原文：Mi madre está cocinando… y mi padre la está ayudando → estoy cocinando… y nadie me está ayudando。nadie 是第三人稱單數，動詞不變；受詞 la（她）→ me（我）。' },
+    { text: 'A las tres estoy jugando a los videojuegos en mi habitación: ¡estoy gritando mucho!', zh: '三點，我在房間裡打電動：我叫得好大聲！', note: '原文：Mi hermano Pablo está jugando… en su habitación: ¡está gritando! → estoy jugando… en mi habitación: ¡estoy gritando!（所有格 su → mi）' },
+    { text: 'A las cuatro estoy leyendo el periódico en el balcón y a las cinco estoy durmiendo la siesta.', zh: '四點，我在陽台看報紙；五點，我在睡午覺。', note: '原文：Mi abuela está leyendo… y mi abuelo está durmiendo → estoy leyendo… estoy durmiendo。家人原本「同時」在做的事，改成我在不同時間做，所以加上 A las cuatro、a las cinco。' },
+    { text: 'El perro también está descansando debajo de la mesa.', zh: '狗也在桌子底下休息。', note: '不變：主詞還是 el perro，所以維持 está descansando。改寫時只改「我」做的動作。' },
+    { text: 'Ahora estoy escribiendo un mensaje a mi amiga Ana.', zh: '現在我正在寫訊息給朋友 Ana。', note: '原文：¿Y yo? Yo estoy escribiendo… → 原文本來就是 yo，只把 ¿Y yo? 換成 Ahora。' },
+    { text: 'Ella está viajando por Japón y allí está lloviendo.', zh: '她正在日本旅行，那裡在下雨。', note: '不變：主詞是 Ana（ella）；天氣 está lloviendo 沒有人稱。' },
+    { text: 'Yo le estoy diciendo que aquí, en cambio, hace sol.', zh: '我跟她說，這裡倒是出太陽。', note: '原文：me está diciendo que allí está lloviendo（她跟我說）→ Yo le estoy diciendo que aquí hace sol（我跟她說）。主詞 ella → yo：está → estoy；受詞 me（我）→ le（她）。' },
+    { text: 'Es una tarde tranquila y feliz.', zh: '這是個平靜又快樂的下午。', note: '不變。' },
+  ],
+  grammar: [
+    {
+      title: '改成主詞 yo 的步驟',
+      points: [
+        '先找出每個進行式的主詞，只改「我」做的動作：está／están → estoy，副動詞（-ando／-iendo）不變。',
+        '不規則副動詞照抄：leyendo、durmiendo、diciendo、haciendo。',
+        '所有格跟著改：su habitación → mi habitación。',
+        '受詞代名詞也要跟著換：la está ayudando（幫她）→ me está ayudando（幫我）；me está diciendo（跟我說）→ le estoy diciendo（跟她說）。',
+        '主詞不是我的不改：el perro está descansando、Ana está viajando、está lloviendo（天氣）。',
+      ],
+    },
+    {
+      title: '對照：原文 → yo',
+      points: [
+        'están haciendo → estoy haciendo（做）',
+        'está cocinando → estoy cocinando（煮）',
+        'está jugando · está gritando → estoy jugando · estoy gritando（玩、大叫）',
+        'está leyendo · está durmiendo → estoy leyendo · estoy durmiendo（讀、睡）',
+        'me está diciendo → le estoy diciendo（說）',
+      ],
+    },
+  ],
+  questions: [
+    { type: 'mc', q: '«Mi madre está cocinando» → yo:', qZh: '改成主詞 yo 是？', options: ['Estoy cocinando', 'Estás cocinando', 'Estoy cocinado'], answer: 0, explain: 'yo → estoy；副動詞 cocinando 不變（cocinado 是過去分詞，不是副動詞）。' },
+    { type: 'mc', q: '«Pablo está jugando en su habitación» → yo:', qZh: '改成主詞 yo 是？', options: ['Estoy jugando en mi habitación', 'Estoy jugando en su habitación', 'Está jugando en mi habitación'], answer: 0, explain: '動詞 está → estoy，所有格 su → mi 也要一起改。' },
+    { type: 'mc', q: '«Mi abuelo está durmiendo la siesta» → yo:', qZh: '改成主詞 yo 是？', options: ['Estoy durmiendo la siesta', 'Estoy dormiendo la siesta', 'Estoy durmendo la siesta'], answer: 0, explain: 'dormir 的副動詞不規則：durmiendo（o→u）。' },
+    { type: 'tf', q: '«El perro está descansando» también cambia a «estoy descansando».', qZh: '「狗在休息」也要改成 estoy descansando。', answer: false, explain: '主詞還是 el perro（狗），不是我，所以維持 está descansando。' },
+  ],
+};
+
+/** 〈Un sábado por la tarde → yo〉填空（解答即正確答案） */
+const yo = (n, sentence, verb, answer, from) => ({
+  id: `es-pyo${n}`,
+  level: 'A1',
+  type: 'conjugation',
+  sentence,
+  verb: `${verb}，改成 yo`,
+  answers: [answer],
+  explain: `原文：${from} → yo：${answer}。（改寫練習：Un sábado por la tarde）`,
+});
+
+export const esProgressiveYoExercises = [
+  yo(1, 'Hoy ___ de todo.', 'estar＋hacer', 'estoy haciendo', 'Todos están haciendo'),
+  yo(2, 'A las dos ___ una paella en la cocina.', 'estar＋cocinar', 'estoy cocinando', 'Mi madre está cocinando'),
+  yo(3, 'A las tres ___ a los videojuegos.', 'estar＋jugar', 'estoy jugando', 'Mi hermano Pablo está jugando'),
+  yo(4, '¡___ mucho!', 'estar＋gritar', 'estoy gritando', '¡Está gritando mucho!'),
+  yo(5, 'A las cuatro ___ el periódico en el balcón.', 'estar＋leer', 'estoy leyendo', 'Mi abuela está leyendo'),
+  yo(6, 'A las cinco ___ la siesta.', 'estar＋dormir', 'estoy durmiendo', 'Mi abuelo está durmiendo'),
+  yo(7, 'Yo le ___ que aquí hace sol.', 'estar＋decir', 'estoy diciendo', 'Ella me está diciendo'),
+];
+
+/** 〈In questo momento〉改成主詞 io：鄰居做的事都換成「我」在不同時間做 */
+export const itProgressiveIoReading = {
+  id: 'it-r12',
+  level: 'A1',
+  theme: '進行式',
+  source: '改寫練習：In questo momento',
+  title: 'La mia serata（In questo momento → io）',
+  titleZh: '改成主詞「我」：我的晚上（解答）',
+  text:
+    'Stasera sono a casa e ogni ora faccio una cosa diversa. ' +
+    'Alle sei {{sto cucinando|cucinare}}: che profumo di sugo! ' +
+    'Alle sette {{sto facendo|fare}} i compiti al tavolo della cucina. ' +
+    'Alle otto {{sto suonando|suonare}} la chitarra e {{sto cantando|cantare}}. ' +
+    'Alle nove {{sto leggendo|leggere}} il giornale e {{sto bevendo|bere}} un bicchiere di vino. ' +
+    'Alle dieci {{sto studiando|studiare}} per un esame, ma… {{sto dormendo|dormire}} sul libro! ' +
+    'E adesso? Adesso {{sto scrivendo|scrivere}} un messaggio alla mia amica Mei. Le {{sto dicendo|dire}} che la vita in Italia è bellissima.',
+  vocab: {
+    cucinare: { lemma: 'cucinare', pos: 'lei → io', zh: 'la signora Bianchi sta cucinando → sto cucinando' },
+    fare: { lemma: 'fare', pos: 'loro → io', zh: 'I suoi bambini stanno facendo i compiti → sto facendo i compiti（facendo 不規則）' },
+    suonare: { lemma: 'suonare', pos: 'lui → io', zh: 'un ragazzo sta suonando → sto suonando' },
+    cantare: { lemma: 'cantare', pos: 'lei → io', zh: 'la sua ragazza sta cantando → sto cantando' },
+    leggere: { lemma: 'leggere', pos: 'lui → io', zh: 'Il signor Rossi sta leggendo → sto leggendo' },
+    bere: { lemma: 'bere', pos: 'lui → io', zh: 'sta bevendo → sto bevendo（bevendo 不規則）' },
+    studiare: { lemma: 'studiare', pos: 'loro → io', zh: 'due studenti stanno studiando → sto studiando' },
+    dormire: { lemma: 'dormire', pos: 'lui → io', zh: 'uno dei due sta dormendo → sto dormendo' },
+    scrivere: { lemma: 'scrivere', pos: 'io（原文就是 io）', zh: 'Io sto scrivendo → 不變' },
+    dire: { lemma: 'dire', pos: 'io（原文就是 io）', zh: 'Le sto dicendo → 不變（dicendo 不規則）' },
+  },
+  analysis: [
+    { text: 'Stasera sono a casa e ogni ora faccio una cosa diversa.', zh: '今晚我在家，每個小時做一件不同的事。', note: '原文：Sono le otto di sera e io sono sul balcone. Da qui vedo tutto il palazzo. → 鄰居們「同時」在做的事，改成我在不同時間做，所以後面每句加上時間（Alle sei、Alle sette…）。' },
+    { text: 'Alle sei sto cucinando: che profumo di sugo!', zh: '六點，我在煮飯：番茄醬汁好香！', note: '原文：la signora Bianchi sta cucinando → sto cucinando（lei → io：sta → sto）。' },
+    { text: 'Alle sette sto facendo i compiti al tavolo della cucina.', zh: '七點，我在廚房餐桌寫作業。', note: '原文：I suoi bambini stanno facendo i compiti → sto facendo i compiti（loro → io：stanno → sto）。' },
+    { text: 'Alle otto sto suonando la chitarra e sto cantando.', zh: '八點，我在彈吉他、唱歌。', note: '原文：un ragazzo sta suonando… e la sua ragazza sta cantando → sto suonando… e sto cantando（兩個不同的人，現在都是我）。' },
+    { text: 'Alle nove sto leggendo il giornale e sto bevendo un bicchiere di vino.', zh: '九點，我在看報紙、喝一杯葡萄酒。', note: '原文：Il signor Rossi sta leggendo… e sta bevendo → sto leggendo… e sto bevendo。' },
+    { text: 'Alle dieci sto studiando per un esame, ma… sto dormendo sul libro!', zh: '十點，我在準備考試，可是……我趴在書上睡著了！', note: '原文：due studenti stanno studiando…, ma uno dei due sta dormendo → sto studiando…, ma sto dormendo。' },
+    { text: 'E adesso? Adesso sto scrivendo un messaggio alla mia amica Mei.', zh: '那現在呢？現在我在寫訊息給朋友 Mei。', note: '原文：E io? Io sto scrivendo… → 原文本來就是 io，只把 E io? 換成 E adesso?' },
+    { text: 'Le sto dicendo che la vita in Italia è bellissima.', zh: '我跟她說，在義大利的生活棒極了。', note: '不變：原文已經是 io（le＝跟她）。' },
+  ],
+  grammar: [
+    {
+      title: '改成主詞 io 的步驟',
+      points: [
+        '先找出每個進行式的主詞，把 sta／stanno 換成 io 的 sto；副動詞（-ando／-endo）不變。',
+        '不規則副動詞照抄：facendo（fare）、bevendo（bere）、dicendo（dire）。',
+        '原文好幾個人「同時」在做的事，改成一個人做時，加上時間：Alle sei…, alle sette…。',
+        '原文本來就是 io 的句子不用改：sto scrivendo、le sto dicendo。',
+      ],
+    },
+    {
+      title: '對照：原文 → io',
+      points: [
+        'sta cucinando → sto cucinando（煮飯）',
+        'stanno facendo → sto facendo（做）',
+        'sta suonando · sta cantando → sto suonando · sto cantando（彈奏、唱歌）',
+        'sta leggendo · sta bevendo → sto leggendo · sto bevendo（讀、喝）',
+        'stanno studiando · sta dormendo → sto studiando · sto dormendo（讀書、睡覺）',
+      ],
+    },
+  ],
+  questions: [
+    { type: 'mc', q: '«I bambini stanno facendo i compiti» → io:', qZh: '改成主詞 io 是？', options: ['Sto facendo i compiti', 'Stanno facendo i compiti', 'Sto faciendo i compiti'], answer: 0, explain: 'loro → io：stanno → sto；fare 的副動詞是 facendo（不規則）。' },
+    { type: 'mc', q: '«Il signor Rossi sta bevendo un bicchiere di vino» → io:', qZh: '改成主詞 io 是？', options: ['Sto bevendo un bicchiere di vino', 'Sto berendo un bicchiere di vino', 'Sta bevendo un bicchiere di vino'], answer: 0, explain: 'lui → io：sta → sto；bere 的副動詞是 bevendo（不規則）。' },
+    { type: 'mc', q: '«Uno dei due sta dormendo sul libro» → io:', qZh: '改成主詞 io 是？', options: ['Sto dormendo sul libro', 'Sto dormindo sul libro', 'Stai dormendo sul libro'], answer: 0, explain: 'io → sto；-ire 動詞的副動詞是 -endo：dormendo。stai 是 tu 的形式。' },
+  ],
+};
+
+/** 〈In questo momento → io〉填空（解答即正確答案） */
+const ioP = (n, sentence, verb, answer, from) => ({
+  id: `it-pio${n}`,
+  level: 'A1',
+  type: 'conjugation',
+  sentence,
+  verb: `${verb}，改成 io`,
+  answers: [answer],
+  explain: `原文：${from} → io：${answer}。（改寫練習：In questo momento）`,
+});
+
+export const itProgressiveIoExercises = [
+  ioP(1, 'Alle sei ___: che profumo di sugo!', 'stare＋cucinare', 'sto cucinando', 'la signora Bianchi sta cucinando'),
+  ioP(2, 'Alle sette ___ i compiti.', 'stare＋fare', 'sto facendo', 'I suoi bambini stanno facendo'),
+  ioP(3, 'Alle otto ___ la chitarra.', 'stare＋suonare', 'sto suonando', 'un ragazzo sta suonando'),
+  ioP(4, 'Alle nove ___ il giornale.', 'stare＋leggere', 'sto leggendo', 'Il signor Rossi sta leggendo'),
+  ioP(5, 'E ___ un bicchiere di vino.', 'stare＋bere', 'sto bevendo', 'sta bevendo'),
+  ioP(6, 'Alle dieci ___ per un esame.', 'stare＋studiare', 'sto studiando', 'due studenti stanno studiando'),
+  ioP(7, 'Ma… ___ sul libro!', 'stare＋dormire', 'sto dormendo', 'uno dei due sta dormendo'),
+];

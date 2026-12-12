@@ -39,6 +39,8 @@ import {
   esProgressiveReading,
   esProgressiveReading2,
   esProgressiveTables,
+  esProgressiveYoExercises,
+  esProgressiveYoReading,
 } from './progressive.js';
 
 const spanish = {
@@ -689,8 +691,8 @@ spanish.verbs = [...verbs, ...(spanish.verbs || [])];
 
 // 主題：現在進行式（投影片「現在進行式」；見 progressive.js）
 spanish.dialogues.push(esProgressiveDialogue, esProgressiveDialogue2);
-spanish.readings.push(esProgressiveReading, esProgressiveReading2, esDiaryReading);
-spanish.exercises.push(...esProgressiveExercises, ...esProgressiveExercises2);
+spanish.readings.push(esProgressiveReading, esProgressiveYoReading, esProgressiveReading2, esDiaryReading);
+spanish.exercises.push(...esProgressiveExercises, ...esProgressiveYoExercises, ...esProgressiveExercises2);
 {
   const v3 = spanish.verbs.find((v) => v.id === 'es-v3');
   v3.titleZh = '現在進行式（對話 7＋投影片）';
