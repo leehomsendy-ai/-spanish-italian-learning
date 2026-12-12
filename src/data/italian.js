@@ -15,7 +15,7 @@ import { weatherDialogues, weatherExercises, weatherReadings } from './weather.j
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
-import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable } from './italian-marina.js';
+import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable, reflexiveEndingsTable } from './italian-marina.js';
 import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
@@ -558,6 +558,7 @@ italian.exercises.push(...marinaIoExercises);
 italian.exercises.push(...marinaExercises);
 {
   const rifl = italian.verbs.find((v) => v.id === 'it-v1');
+  rifl.tables.splice(1, 0, reflexiveEndingsTable); // 放在「反身代名詞」表之後
   const i = rifl.tables.findIndex((t) => t.title.startsWith('同一個動詞'));
   rifl.tables.splice(i, 0, marinaSummaryTable, marinaVerbTable); // 放在「日常作息常用」之後、「反身 vs. 非反身」之前
 }

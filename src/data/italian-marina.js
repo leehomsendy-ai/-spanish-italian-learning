@@ -125,12 +125,12 @@ export const marinaVerbTable = {
 
 export const marinaExercises = [
   // 作業 14：Completa con il presente dei verbi riflessivi
-  { id: 'it-hw14a', level: 'A1', type: 'conjugation', sentence: 'Io ___ i capelli.', verb: 'pettinarsi', answers: ['mi pettino'], explain: 'io：mi＋pettino。身體部位用定冠詞 i capelli。（作業 14-A）' },
-  { id: 'it-hw14b', level: 'A1', type: 'conjugation', sentence: 'Voi ___?', verb: 'conoscersi', answers: ['vi conoscete'], explain: '相互用法「你們彼此認識嗎？」：vi conoscete。（作業 14-B）' },
-  { id: 'it-hw14c', level: 'A1', type: 'conjugation', sentence: 'Lei ___ in fretta.', verb: 'vestirsi', answers: ['si veste'], explain: 'lei：si veste（-ire 動詞）。in fretta = 匆忙地。（作業 14-C）' },
-  { id: 'it-hw14d', level: 'A1', type: 'conjugation', sentence: 'Loro ___ domani.', verb: 'incontrarsi', answers: ['si incontrano'], explain: '相互用法「他們明天見面」：si incontrano。（作業 14-D）' },
-  { id: 'it-hw14e', level: 'A1', type: 'conjugation', sentence: 'Noi ___ tra un mese.', verb: 'sposarsi', answers: ['ci sposiamo'], explain: 'noi：ci sposiamo。tra un mese = 一個月後。（作業 14-E）' },
-  { id: 'it-hw14f', level: 'A1', type: 'conjugation', sentence: 'Tu come ___ in Italia?', verb: 'trovarsi', answers: ['ti trovi'], explain: 'trovarsi 在這裡是「（在某地）過得如何」：Come ti trovi in Italia?（作業 14-F）' },
+  { id: 'it-hw14a', level: 'A1', type: 'conjugation', sentence: 'Io ___ i capelli.', verb: 'pettinarsi', answers: ['mi pettino'], explain: 'Io mi pettino i capelli. 我梳頭髮。io → mi；-are 動詞 io 字尾 -o。（Esercizio 14-A）' },
+  { id: 'it-hw14b', level: 'A1', type: 'conjugation', sentence: 'Voi ___?', verb: 'conoscersi', answers: ['vi conoscete'], explain: 'Voi vi conoscete? 你們彼此認識嗎？voi → vi；-ere 動詞 voi 字尾 -ete；表示「互相」。（Esercizio 14-B）' },
+  { id: 'it-hw14c', level: 'A1', type: 'conjugation', sentence: 'Lei ___ in fretta.', verb: 'vestirsi', answers: ['si veste'], explain: 'Lei si veste in fretta. 她匆忙地穿衣服。lei → si；-ire 動詞 lei 字尾 -e。（Esercizio 14-C）' },
+  { id: 'it-hw14d', level: 'A1', type: 'conjugation', sentence: 'Loro ___ domani.', verb: 'incontrarsi', answers: ['si incontrano'], explain: 'Loro si incontrano domani. 他們明天見面。loro → si；-are 動詞 loro 字尾 -ano；表示「互相」。（Esercizio 14-D）' },
+  { id: 'it-hw14e', level: 'A1', type: 'conjugation', sentence: 'Noi ___ tra un mese.', verb: 'sposarsi', answers: ['ci sposiamo'], explain: 'Noi ci sposiamo tra un mese. 我們一個月後結婚。noi → ci；noi 字尾一律 -iamo。（Esercizio 14-E）' },
+  { id: 'it-hw14f', level: 'A1', type: 'conjugation', sentence: 'Tu come ___ in Italia?', verb: 'trovarsi', answers: ['ti trovi'], explain: 'Tu come ti trovi in Italia? 你在義大利過得怎麼樣？tu → ti；tu 字尾一律 -i；trovarsi＝在某地過得如何。（Esercizio 14-F）' },
   // 講義〈Marina si prepara〉
   { id: 'it-mar1', level: 'B1', type: 'conjugation', sentence: 'Marina ___ ad una rigida dieta.', verb: 'sottoporsi，近過去時', answers: ['si è sottoposta'], explain: '反身動詞的近過去時用 essere；Marina 是陰性單數，分詞用 sottoposta。（講義文法 2）' },
   {
@@ -172,89 +172,124 @@ export const marinaSummaryTable = {
   note: '改成 io：代名詞 si → mi，動詞改成 io 的字尾（-o）。注意 compiacersi → mi compiaccio（雙 c）；近過去時 si è sottoposta → mi sono sottoposta（助動詞 essere 也要改成 sono；說話者是女生，分詞保持 -a）。compiàcersi 的重音在 -pià-。',
 };
 
-/** 改寫成主詞 io：全文＋逐句對照（解答） */
+/** 改寫成主詞 io：使用者的講義「Io mi preparo」（L7 反身動詞・改寫練習，handout.html） */
 export const marinaIoReading = {
   id: 'it-r11',
   level: 'A2',
   theme: '反身動詞',
-  title: 'Mi preparo（Marina si prepara → io）',
-  titleZh: '改成主詞「我」：我準備出門（解答）',
+  source: '講義：Io mi preparo',
+  title: 'Io mi preparo',
+  titleZh: '我準備出門（改寫自 Marina si prepara，主詞改成 io）',
   text:
-    'Sono una ragazza allegra, simpatica, di carattere piuttosto energico. ' +
-    'Ho dei bei capelli lunghi che {{mi faccio tagliare|farsi tagliare}} raramente e sono sempre sorridente e affabile. ' +
-    'Non {{mi inquieto|inquietarsi}} mai, né {{mi offendo|offendersi}} per nessuna ragione. ' +
-    'Tutte le mattine {{mi sveglio|svegliarsi}} alle sei e tre quarti, {{mi alzo|alzarsi}} puntualmente alle sette, {{mi lavo|lavarsi}} e {{mi vesto|vestirsi}} con molta cura. ' +
-    '{{Mi pettino|pettinarsi}} i miei lunghi capelli biondi, {{mi trucco|truccarsi}} leggermente, {{mi guardo|guardarsi}} ancora a lungo allo specchio per vedere se tutto è a posto. ' +
-    '{{Tengo|tenere a}} molto al mio aspetto fisico e sono felice, perché sono ritornata di nuovo in forma dopo che {{mi sono sottoposta|sottoporsi}} ad una rigida dieta. ' +
-    'Mentre {{mi specchio|specchiarsi}}, {{mi compiaccio|compiacersi}} nel vedere di nuovo la mia figura snella e slanciata e {{mi preparo|prepararsi}} in fretta per uscire.',
+    "Sono una ragazza un po' timida, ma di carattere piuttosto energico. " +
+    'Ho i capelli neri e lunghi. ' +
+    'A volte {{mi inquieto|inquietarsi}}, ma quando sono sola {{mi rilasso|rilassarsi}}. ' +
+    'Non {{mi compro|comprarsi}} cose care, né {{mi diverto|divertirsi}} alle feste con tante persone. ' +
+    'Ogni mattina {{mi sveglio|svegliarsi}} alle sei meno dieci, {{mi alzo|alzarsi}} alle sei, {{mi lavo|lavarsi}} e {{mi vesto|vestirsi}}. ' +
+    '{{Mi pettino|pettinarsi}} i capelli neri, {{mi trucco|truccarsi}} leggermente e {{mi guardo|guardarsi}} allo specchio. ' +
+    'Mi piace mangiare bene, ma faccio sport in palestra e faccio yoga. ' +
+    'Così {{mi tengo in forma|tenersi in forma}}. ' +
+    'Quando {{mi specchio|specchiarsi}}, {{mi compiaccio|compiacersi}} nel vedere la mia figura snella. ' +
+    'Poi {{mi preparo|prepararsi}} e alle sei e mezza vado al lavoro in macchina.',
   vocab: {
-    'farsi tagliare': { lemma: 'farsi tagliare', pos: 'lei → io', zh: 'si fa tagliare → mi faccio tagliare（fare：faccio）' },
-    inquietarsi: { lemma: 'inquietarsi', pos: 'lei → io', zh: 'non si inquieta → non mi inquieto' },
-    offendersi: { lemma: 'offendersi', pos: 'lei → io', zh: 'si offende → mi offendo' },
-    svegliarsi: { lemma: 'svegliarsi', pos: 'lei → io', zh: 'si sveglia → mi sveglio' },
-    alzarsi: { lemma: 'alzarsi', pos: 'lei → io', zh: 'si alza → mi alzo' },
-    lavarsi: { lemma: 'lavarsi', pos: 'lei → io', zh: 'si lava → mi lavo' },
-    vestirsi: { lemma: 'vestirsi', pos: 'lei → io', zh: 'si veste → mi vesto' },
-    pettinarsi: { lemma: 'pettinarsi', pos: 'lei → io', zh: 'si pettina i suoi capelli → mi pettino i miei capelli' },
-    truccarsi: { lemma: 'truccarsi', pos: 'lei → io', zh: 'si trucca → mi trucco' },
-    guardarsi: { lemma: 'guardarsi', pos: 'lei → io', zh: 'si guarda → mi guardo' },
-    'tenere a': { lemma: 'tenere a', pos: 'lei → io', zh: 'tiene molto al proprio aspetto → tengo molto al mio aspetto（tenere：tengo）' },
-    sottoporsi: { lemma: 'sottoporsi a', pos: 'lei → io（近過去時）', zh: 'si è sottoposta → mi sono sottoposta' },
-    specchiarsi: { lemma: 'specchiarsi', pos: 'lei → io', zh: 'si specchia → mi specchio' },
-    compiacersi: { lemma: 'compiacersi', pos: 'lei → io', zh: 'si compiace → mi compiaccio（雙 c）' },
-    prepararsi: { lemma: 'prepararsi', pos: 'lei → io', zh: 'si prepara → mi preparo' },
+    inquietarsi: { lemma: 'inquietarsi', pos: '反身動詞（io）', zh: '焦慮、不安' },
+    rilassarsi: { lemma: 'rilassarsi', pos: '反身動詞（io）', zh: '放鬆' },
+    comprarsi: { lemma: 'comprarsi', pos: '反身動詞（io）', zh: '給自己買' },
+    divertirsi: { lemma: 'divertirsi', pos: '反身動詞（io）', zh: '玩得開心' },
+    svegliarsi: { lemma: 'svegliarsi', pos: '反身動詞（io）', zh: '醒來' },
+    alzarsi: { lemma: 'alzarsi', pos: '反身動詞（io）', zh: '起床' },
+    lavarsi: { lemma: 'lavarsi', pos: '反身動詞（io）', zh: '洗漱' },
+    vestirsi: { lemma: 'vestirsi', pos: '反身動詞（io）', zh: '穿衣服' },
+    pettinarsi: { lemma: 'pettinarsi', pos: '反身動詞（io）', zh: '梳頭' },
+    truccarsi: { lemma: 'truccarsi', pos: '反身動詞（io）', zh: '化妝' },
+    guardarsi: { lemma: 'guardarsi', pos: '反身動詞（io）', zh: '看自己（照鏡子）' },
+    'tenersi in forma': { lemma: 'tenersi in forma', pos: '反身動詞（io，不規則）', zh: '保持身材：mi tengo in forma' },
+    specchiarsi: { lemma: 'specchiarsi', pos: '反身動詞（io）', zh: '照鏡子' },
+    compiacersi: { lemma: 'compiacersi', pos: '反身動詞（io）', zh: '對……感到滿意：mi compiaccio（雙 c）' },
+    prepararsi: { lemma: 'prepararsi', pos: '反身動詞（io）', zh: '準備' },
   },
   analysis: [
-    { text: 'Sono una ragazza allegra, simpatica, di carattere piuttosto energico.', zh: '我是個開朗、討喜且性格相當有活力的女孩。', note: '原文：Marina è una ragazza… → è 改成 sono。' },
-    { text: 'Ho dei bei capelli lunghi che mi faccio tagliare raramente e sono sempre sorridente e affabile.', zh: '我留著一頭漂亮的長髮，很少去修剪，而且總是滿面笑容、和藹親切。', note: '原文：Ha… si fa tagliare… ed è → Ho… mi faccio tagliare… e sono（ed 只用在母音 e／è 前面，sono 前用 e）。' },
-    { text: 'Non mi inquieto mai, né mi offendo per nessuna ragione.', zh: '我從不焦慮發愁，也不會為了任何事情生氣介意。', note: '原文：Non si inquieta mai, né si offende → mi inquieto、mi offendo。' },
-    { text: 'Tutte le mattine mi sveglio alle sei e tre quarti, mi alzo puntualmente alle sette, mi lavo e mi vesto con molta cura.', zh: '每天早上我六點四十五分醒來，七點準時起床，仔細地洗漱、穿好衣服。', note: '原文：si sveglia, si alza, si lava e si veste → mi sveglio, mi alzo, mi lavo e mi vesto。' },
-    { text: 'Mi pettino i miei lunghi capelli biondi, mi trucco leggermente, mi guardo ancora a lungo allo specchio per vedere se tutto è a posto.', zh: '我梳理我的金色長髮，化淡妝，在鏡子前看自己很久，確認一切妥當。', note: '原文：Si pettina i suoi… si trucca… si guarda → Mi pettino i miei… mi trucco… mi guardo。（身體部位通常只用定冠詞：mi pettino i capelli；這裡照原文保留所有格 miei 方便對照。）' },
-    { text: 'Tengo molto al mio aspetto fisico e sono felice, perché sono ritornata di nuovo in forma dopo che mi sono sottoposta ad una rigida dieta.', zh: '我很在乎自己的外表，也很開心，因為嚴格節食之後，我又重回好體態。', note: '原文：Tiene… al proprio… ed è… è ritornata… si è sottoposta → Tengo… al mio… e sono… sono ritornata… mi sono sottoposta。tenere 的 io 是 tengo；proprio 用在第三人稱，改成 io 用 mio。' },
-    { text: 'Mentre mi specchio, mi compiaccio nel vedere di nuovo la mia figura snella e slanciata e mi preparo in fretta per uscire.', zh: '我照鏡子時，看到自己又是苗條修長的身材，心裡很得意，然後趕緊準備出門。', note: '原文：si specchia, si compiace… la sua figura… si prepara → mi specchio, mi compiaccio… la mia figura… mi preparo。' },
+    { text: "Sono una ragazza un po' timida, ma di carattere piuttosto energico.", zh: '我是個有點害羞、但個性滿有活力的女生。', note: 'di carattere piuttosto energico：個性滿有活力的，直接沿用原文。' },
+    { text: 'Ho i capelli neri e lunghi.', zh: '我有一頭黑色長髮。' },
+    { text: 'A volte mi inquieto, ma quando sono sola mi rilasso.', zh: '我有時候會焦慮，但一個人的時候就會放鬆。', note: 'A volte：有時候。原文 Non si inquieta mai（她從不焦慮）→ A volte mi inquieto（我有時候會焦慮）。' },
+    { text: 'Non mi compro cose care, né mi diverto alle feste con tante persone.', zh: '我不買貴的東西，也不喜歡人很多的派對。', note: 'Non … né …：「不……也不……」。兩個動詞都要保留反身代名詞：Non mi compro…, né mi diverto…' },
+    { text: 'Ogni mattina mi sveglio alle sei meno dieci, mi alzo alle sei, mi lavo e mi vesto.', zh: '每天早上我五點五十分醒來，六點起床，然後梳洗、穿衣服。', note: 'alle sei meno dieci = 五點五十（六點差十分）。' },
+    { text: 'Mi pettino i capelli neri, mi trucco leggermente e mi guardo allo specchio.', zh: '我梳好黑頭髮，化個淡妝，照照鏡子。', note: 'Mi pettino i capelli：反身動詞已經表示「自己的」頭髮，所以通常不加所有格 miei。' },
+    { text: 'Mi piace mangiare bene, ma faccio sport in palestra e faccio yoga.', zh: '我喜歡吃美食，但我會去健身房運動，也做瑜伽。', note: 'Mi piace 不是反身動詞：mi 在這裡表示「對我來說」，意思是「我喜歡」。fare sport：sport 是陽性名詞，這個說法不加冠詞（不說 la sport）。' },
+    { text: 'Così mi tengo in forma.', zh: '這樣我就能保持身材。', note: 'tenersi in forma：保持身材（tenere 不規則：mi tengo）。' },
+    { text: 'Quando mi specchio, mi compiaccio nel vedere la mia figura snella.', zh: '照鏡子時，看到自己苗條的身材，我很滿意。', note: 'mi compiaccio：compiacersi 的 io 形式要寫雙 c。後面接 nel＋原形動詞，表示「在……的時候」：mi compiaccio nel vedere…（看到……感到滿意）。' },
+    { text: 'Poi mi preparo e alle sei e mezza vado al lavoro in macchina.', zh: '然後我準備好，六點半開車去上班。', note: 'in macchina：開車。交通工具前用 in：in autobus、in treno；走路則是 a piedi。' },
   ],
   grammar: [
     {
-      title: '改成主詞 io 的步驟',
+      title: '對照：Marina（lei）→ io',
       points: [
-        '反身代名詞 si → mi；動詞改成 io 的形式（-are／-ere／-ire 都是 -o）。',
-        '不規則動詞要特別記：essere è → sono、avere ha → ho、fare fa → faccio、tenere tiene → tengo、compiacersi si compiace → mi compiaccio。',
-        '所有格跟著改：suoi → miei、sua → mia、proprio → mio。',
-        '近過去時：si è sottoposta → mi sono sottoposta、è ritornata → sono ritornata（說話者是女生，分詞保持 -a；男生說 sottoposto、ritornato）。',
-        'ed 只放在以 e 開頭的字前面：ed è → e sono；ed affabile → e affabile 都可以。',
+        'si sveglia → mi sveglio（醒來）；si alza → mi alzo（起床）',
+        'si lava · si veste → mi lavo · mi vesto（洗漱、穿衣）',
+        'si pettina · si trucca → mi pettino · mi trucco（梳頭、化妝）',
+        'si guarda → mi guardo（照鏡子）',
+        'non si inquieta mai → a volte mi inquieto（從不／有時焦慮）',
+        'si specchia · si compiace → mi specchio · mi compiaccio（照鏡子、感到滿意）',
+        'si prepara → mi preparo（準備）',
       ],
+    },
+    {
+      title: '反身代名詞（以 prepararsi 為例）',
+      points: ['io mi preparo · tu ti prepari · lui／lei si prepara', 'noi ci prepariamo · voi vi preparate · loro si preparano'],
+    },
+    {
+      title: '時間說法',
+      points: ['alle sei meno dieci = 五點五十（六點差十分）', 'alle sei = 六點', 'alle sei e mezza = 六點半', 'alle sei e tre quarti = 六點四十五'],
     },
   ],
   questions: [
-    { type: 'mc', q: 'Marina: «si compiace» → io:', qZh: 'si compiace 改成 io 是？', options: ['mi compiaccio', 'mi compiaco', 'mi compiace'], answer: 0, explain: 'compiacersi 的 io 形式有雙 c：mi compiaccio（類似 piacere → piaccio）。' },
-    { type: 'mc', q: 'Marina: «si è sottoposta» → io (donna):', qZh: 'si è sottoposta 改成 io（女生）是？', options: ['mi sono sottoposta', 'mi ho sottoposta', 'mi è sottoposta'], answer: 0, explain: '反身動詞的近過去時用 essere：io → mi sono；女生分詞用 -a。' },
-    { type: 'mc', q: 'Marina: «Tiene molto al proprio aspetto» → io:', qZh: '改成 io 是？', options: ['Tengo molto al mio aspetto', 'Tieno molto al proprio aspetto', 'Mi tengo molto al mio aspetto'], answer: 0, explain: 'tenere 不規則：tengo；tenere a 不是反身動詞，所以不加 mi；proprio 改成 mio。' },
+    { type: 'mc', q: 'A che ora si sveglia la ragazza?', qZh: '她幾點醒來？', options: ['Alle sei meno dieci（5:50）', 'Alle sei e dieci（6:10）', 'Alle sei e mezza（6:30）'], answer: 0, explain: '「Ogni mattina mi sveglio alle sei meno dieci」：差十分六點＝5:50。六點半是她開車去上班的時間。' },
+    { type: 'tf', q: 'Le piacciono le feste con tante persone.', qZh: '她喜歡人很多的派對。', answer: false, explain: '「né mi diverto alle feste con tante persone」：她在人多的派對玩不開心。' },
+    { type: 'mc', q: 'Come si tiene in forma?', qZh: '她怎麼保持身材？', options: ['Fa sport in palestra e fa yoga（健身房運動、做瑜伽）', 'Mangia poco（吃很少）', 'Va al lavoro a piedi（走路上班）'], answer: 0, explain: '「faccio sport in palestra e faccio yoga. Così mi tengo in forma.」她其實喜歡吃美食（Mi piace mangiare bene），而且是開車上班（in macchina）。' },
   ],
 };
 
-/** 改成主詞 io 的填空（解答即正確答案） */
-const io = (n, sentence, verb, answer, from) => ({
+/** 改成主詞 io 的填空：依講義「Io mi preparo」的句子 */
+const io = (n, sentence, verb, answer, why) => ({
   id: `it-io${n}`,
   level: 'A2',
   type: 'conjugation',
   sentence,
-  verb: `${verb}，改成 io`,
+  verb: `${verb}，主詞 io`,
   answers: [answer],
-  explain: `原文（Marina）：${from} → io：${answer}。`,
+  explain: `${answer}。${why}（講義：Io mi preparo）`,
 });
 
 export const marinaIoExercises = [
-  io(1, 'Tutte le mattine ___ alle sei e tre quarti.', 'svegliarsi', 'mi sveglio', 'si sveglia'),
-  io(2, '___ puntualmente alle sette.', 'alzarsi', 'mi alzo', 'si alza'),
-  io(3, '___ e mi vesto con molta cura.', 'lavarsi', 'mi lavo', 'si lava'),
-  io(4, 'Mi lavo e ___ con molta cura.', 'vestirsi', 'mi vesto', 'si veste'),
-  io(5, '___ i miei lunghi capelli biondi.', 'pettinarsi', 'mi pettino', 'si pettina'),
-  io(6, '___ leggermente.', 'truccarsi', 'mi trucco', 'si trucca'),
-  io(7, '___ ancora a lungo allo specchio.', 'guardarsi', 'mi guardo', 'si guarda'),
-  io(8, 'Non ___ mai.', 'inquietarsi', 'mi inquieto', 'non si inquieta'),
-  io(9, 'Né ___ per nessuna ragione.', 'offendersi', 'mi offendo', 'non si offende'),
-  io(10, 'Mentre ___, mi compiaccio.', 'specchiarsi', 'mi specchio', 'si specchia'),
-  io(11, 'Mentre mi specchio, ___ nel vedere la mia figura.', 'compiacersi', 'mi compiaccio', 'si compiace'),
-  io(12, '___ in fretta per uscire.', 'prepararsi', 'mi preparo', 'si prepara'),
-  io(13, 'Dopo che ___ ad una rigida dieta, sono ritornata in forma.', 'sottoporsi，近過去時（女生）', 'mi sono sottoposta', 'si è sottoposta'),
+  io(1, 'A volte ___, ma quando sono sola mi rilasso.', 'inquietarsi', 'mi inquieto', '原文 non si inquieta mai → a volte mi inquieto。'),
+  io(2, 'A volte mi inquieto, ma quando sono sola ___.', 'rilassarsi', 'mi rilasso', 'io → mi；-are 動詞 io 字尾 -o。'),
+  io(3, 'Non ___ cose care.', 'comprarsi', 'mi compro', 'comprarsi＝給自己買；否定 non 放在 mi 前面。'),
+  io(4, 'Né ___ alle feste con tante persone.', 'divertirsi', 'mi diverto', 'Non … né …：兩個動詞都要保留反身代名詞。'),
+  io(5, 'Ogni mattina ___ alle sei meno dieci.', 'svegliarsi', 'mi sveglio', '原文 si sveglia → mi sveglio。'),
+  io(6, '___ alle sei, mi lavo e mi vesto.', 'alzarsi', 'mi alzo', '原文 si alza → mi alzo。'),
+  io(7, 'Mi alzo alle sei, ___ e mi vesto.', 'lavarsi', 'mi lavo', '原文 si lava → mi lavo。'),
+  io(8, 'Mi alzo alle sei, mi lavo e ___.', 'vestirsi', 'mi vesto', '-ire 動詞 io 字尾也是 -o：mi vesto。'),
+  io(9, '___ i capelli neri.', 'pettinarsi', 'mi pettino', '原文 si pettina → mi pettino；通常不加所有格 miei。'),
+  io(10, '___ leggermente.', 'truccarsi', 'mi trucco', '原文 si trucca → mi trucco。'),
+  io(11, 'E ___ allo specchio.', 'guardarsi', 'mi guardo', '原文 si guarda → mi guardo。'),
+  io(12, 'Così ___ in forma.', 'tenersi in forma', 'mi tengo', 'tenere 不規則：io tengo → mi tengo in forma。'),
+  io(13, 'Quando ___, mi compiaccio nel vedere la mia figura snella.', 'specchiarsi', 'mi specchio', '原文 si specchia → mi specchio。'),
+  io(14, 'Quando mi specchio, ___ nel vedere la mia figura snella.', 'compiacersi', 'mi compiaccio', 'compiacersi 的 io 形式要寫雙 c。'),
+  io(15, 'Poi ___ e alle sei e mezza vado al lavoro in macchina.', 'prepararsi', 'mi preparo', '原文 si prepara → mi preparo。'),
 ];
+
+/** 講義 Esercizio 14 的「反身代名詞與字尾」表 */
+export const reflexiveEndingsTable = {
+  title: '反身代名詞與字尾（講義 Esercizio 14）',
+  speak: false,
+  headers: ['主詞', '代名詞', '-are', '-ere', '-ire'],
+  rows: [
+    ['io', 'mi', '-o', '-o', '-o'],
+    ['tu', 'ti', '-i', '-i', '-i'],
+    ['lui / lei', 'si', '-a', '-e', '-e'],
+    ['noi', 'ci', '-iamo', '-iamo', '-iamo'],
+    ['voi', 'vi', '-ate', '-ete', '-ite'],
+    ['loro', 'si', '-ano', '-ono', '-ono'],
+  ],
+  note: '步驟：先看主詞選代名詞（mi／ti／si／ci／vi／si），再把原形去掉 -arsi／-ersi／-irsi，加上對應字尾。',
+};
