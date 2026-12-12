@@ -16,7 +16,7 @@ import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
 import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable, reflexiveEndingsTable } from './italian-marina.js';
-import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
+import { itProgressiveDialogue, itProgressiveExercises, itProgressiveIoExercises, itProgressiveIoReading, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 const italian = {
@@ -566,7 +566,7 @@ italian.exercises.push(...marinaExercises);
 // 主題：現在進行式 stare＋gerundio（見 progressive.js）
 italian.verbs.push(...itProgressiveVerbs);
 italian.dialogues.push(itProgressiveDialogue);
-italian.readings.push(itProgressiveReading);
-italian.exercises.push(...itProgressiveExercises);
+italian.readings.push(itProgressiveReading, itProgressiveIoReading);
+italian.exercises.push(...itProgressiveExercises, ...itProgressiveIoExercises);
 
 export default italian;
