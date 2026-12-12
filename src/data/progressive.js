@@ -258,6 +258,7 @@ export const itProgressiveExercises = [
 /* ---------------- 主題字彙、一人獨白 ---------------- */
 
 export const progressiveVocab = {
+  get ['es-p2']() { return esProgressiveVocab2['es-p2']; },
   'es-p1': [
     ['投影片片語', [
       ['ver una serie coreana', '看韓劇'],
@@ -293,6 +294,7 @@ export const progressiveVocab = {
 const L = (text, zh) => ({ text, zh });
 
 export const progressiveMonologues = {
+  get ['es-p2']() { return esProgressiveMonologue2['es-p2']; },
   'es-p1': {
     speaker: 'Diego',
     voice: 'M',
@@ -317,6 +319,187 @@ export const progressiveMonologues = {
       L('Lui sta preparando la valigia, perché domani parte per Napoli.', '他在整理行李，因為明天要去拿坡里。'),
       L('Sua sorella sta guardando una serie coreana e suo padre sta dormendo sul divano.', '他妹妹在看韓劇，他爸爸在沙發上睡覺。'),
       L('A Napoli c’è il sole: che fortuna!', '拿坡里出太陽，真幸運！'),
+    ],
+  },
+};
+
+/* ---------------- 講義「西班牙語現在進行式生活實戰講義」＋手寫筆記＋學生作文 ---------------- */
+
+/** 手寫筆記重點（併入 es-v3） */
+export const esProgressiveNotesTable = {
+  title: '手寫筆記重點（講義 p.3 Notas gramaticales）',
+  headers: ['例句', '中文', '重點'],
+  rows: [
+    ['Estoy aprendiendo español.', '我正在學西班牙文。', 'aprender = estudiar 學習；aprender → aprendiendo'],
+    ['¿Qué estás diciendo?', '你在說什麼？', 'decir → diciendo（不規則）'],
+    ['¿Cuánto tiempo?', '多少時間？', 'tiempo＝時間（筆記寫成 ¿Quando tiempo?，正確是 ¿Cuánto tiempo?）'],
+    ['¿Qué tiempo hace hoy?', '今天天氣如何？', 'tiempo＝天氣'],
+    ['Hace buen tiempo. Hace mal tiempo.', '天氣很好。天氣很壞。', 'bueno／malo 放在陽性單數名詞前，要去掉 -o：buen、mal'],
+    ['José es un hombre bueno.', 'José 是個好人。', '形容詞放名詞後：本性善良'],
+    ['José es un gran hombre.', 'José 是個偉人。', 'grande 放名詞前縮成 gran，意思變成「偉大的」'],
+    ['En Taiwán llueve mucho.', '台灣常下雨。', 'llover → llueve'],
+    ['En Taiwán no nieva.', '台灣不下雪。', 'nevar → nieva；la nieve＝雪，Blancanieves＝白雪公主'],
+    ['Ayer hizo mucho calor.', '昨天很熱。', 'hacer 的簡單過去式：hizo'],
+    ['Ayer hubo tifón.', '昨天有颱風。', 'hay 的簡單過去式：hubo'],
+    ['Me estoy acostando. Estoy acostándome.', '我正在躺下（上床睡覺）。', 'acostarse＝躺下；代名詞放 estar 前，或黏在副動詞後（補重音）'],
+  ],
+};
+
+export const esProgressiveDialogue2 = {
+  id: 'es-p2',
+  level: 'A1',
+  source: '講義：現在進行式生活實戰',
+  title: '¿Dónde estás? ¿Qué estás haciendo?',
+  titleZh: '你在哪裡？正在做什麼？（電話）',
+  scene: '進行式',
+  note: '¿Qué estás haciendo ahora mismo? = 你現在正在做什麼？電話聽不清楚時說：¿Qué dijiste? ¿Qué estás diciendo? Se corta la llamada.（電話斷斷續續）',
+  lines: [
+    { speaker: 'Sofía', text: '¡Hola! ¿Qué estás haciendo ahora mismo?', zh: '嗨！你現在正在做什麼？' },
+    { speaker: 'Ana', text: '¡Hola, Sofía! Pues ahora estoy desayunando y estoy aprendiendo español.', zh: '嗨，Sofía！我現在正在吃早餐，也在學西班牙文。' },
+    { speaker: 'Sofía', text: '¡Vaya! ¿Qué dijiste? ¿Qué estás diciendo? Se corta la llamada.', zh: '哎呀！你剛剛說什麼？你在說什麼？電話斷斷續續的。' },
+    { speaker: 'Ana', text: 'Digo que luego voy al parque porque estoy leyendo un libro nuevo, y por la noche mi novio y yo estamos viendo una película.', zh: '我說等一下要去公園，因為我正在看一本新書；晚上我和男朋友要看電影。' },
+    { speaker: 'Sofía', text: '¡Genial! Aquí en Taiwán llueve mucho, así que no saldré de casa.', zh: '太好了！台灣這裡雨下很大，所以我不出門了。' },
+  ],
+  questions: [
+    { q: '¿Qué está haciendo Ana ahora mismo?', a: 'Está desayunando y está aprendiendo español.', zh: '她正在吃早餐，也在學西班牙文。' },
+    { q: '¿Por qué Sofía pregunta «¿Qué estás diciendo?»?', a: 'Porque se corta la llamada.', zh: '因為電話斷斷續續的。' },
+    { q: '¿Adónde va Ana luego?', a: 'Va al parque.', zh: '她要去公園。' },
+    { q: '¿Qué tiempo hace donde está Sofía?', a: 'Llueve mucho.', zh: '雨下很大。' },
+    { q: '¿Sofía va a salir de casa?', a: 'No, no saldrá de casa.', zh: '不，她不出門。' },
+  ],
+};
+
+export const esProgressiveReading2 = {
+  id: 'es-r10',
+  level: 'A2',
+  theme: '進行式',
+  source: '講義：現在進行式生活實戰',
+  title: 'Mi fin de semana',
+  titleZh: '我的台北充實週末',
+  text:
+    'Hoy es sábado y hace un día estupendo en Taipéi: no {{está lloviendo|llover}} y el cielo {{está soleado|soleado}}. ' +
+    'Por la mañana, {{estoy desayunando|desayunar}} en una cafetería {{acogedora}} mientras tomo un café con leche y {{estoy aprendiendo|aprender}} español con mi móvil. ' +
+    'Después, voy al gimnasio donde {{estoy haciendo yoga|hacer yoga}} para relajarme. ' +
+    'Al mediodía, voy al Parque Daan; allí {{estoy leyendo|leer}} una novela maravillosa bajo un árbol. ' +
+    'Por la tarde, tengo una {{cita}} con mi novio: {{estamos viendo|ver}} una película en el cine. ' +
+    'Finalmente, por la noche volvemos a casa, {{estamos cocinando|cocinar}} la cena juntos y, antes de dormir, {{me estoy acostando|acostarse}} temprano en el sofá para descansar. ' +
+    '¡Es un día perfecto!',
+  vocab: {
+    llover: { lemma: 'llover', pos: '進行式（天氣）', zh: '下雨：no está lloviendo＝沒在下雨' },
+    soleado: { lemma: 'soleado', pos: '形容詞', zh: '晴朗的：el cielo está soleado' },
+    desayunar: { lemma: 'desayunar', pos: '進行式（yo）', zh: '吃早餐：desayunando（-ar → -ando）' },
+    acogedora: { lemma: 'acogedor', pos: '形容詞（陰性）', zh: '溫馨舒適的' },
+    aprender: { lemma: 'aprender', pos: '進行式（yo）', zh: '學習（＝estudiar）：aprendiendo' },
+    'hacer yoga': { lemma: 'hacer yoga', pos: '進行式（yo）', zh: '做瑜伽：haciendo' },
+    leer: { lemma: 'leer', pos: '進行式（yo）', zh: '閱讀：leyendo（雙母音夾擊 y）' },
+    cita: { lemma: 'la cita', pos: '名詞（陰性）', zh: '約會；tener una cita con…＝和……有約' },
+    ver: { lemma: 'ver', pos: '進行式（nosotros）', zh: '看：viendo' },
+    cocinar: { lemma: 'cocinar', pos: '進行式（nosotros）', zh: '煮：cocinando；cocinar la cena＝煮晚餐' },
+    acostarse: { lemma: 'acostarse', pos: '反身・進行式（yo）', zh: '躺下、上床睡覺：me estoy acostando＝estoy acostándome' },
+  },
+  analysis: [
+    { text: 'Hoy es sábado y hace un día estupendo en Taipéi: no está lloviendo y el cielo está soleado.', zh: '今天是星期六，台北天氣棒極了：沒有下雨，天空很晴朗。', note: 'hace un día estupendo＝天氣好極了；está lloviendo／está soleado 是天氣的「進行中狀態」。' },
+    { text: 'Por la mañana, estoy desayunando en una cafetería acogedora mientras tomo un café con leche y estoy aprendiendo español con mi móvil.', zh: '早上，我在一家溫馨的咖啡館吃早餐，一邊喝拿鐵，一邊用手機學西班牙文。', note: 'mientras＝一邊……一邊……；aprender = estudiar 學習。' },
+    { text: 'Después, voy al gimnasio donde estoy haciendo yoga para relajarme.', zh: '之後，我去健身房做瑜伽放鬆一下。', note: 'hacer → haciendo；relajarme：反身動詞原形，代名詞黏在後面。' },
+    { text: 'Al mediodía, voy al Parque Daan; allí estoy leyendo una novela maravillosa bajo un árbol.', zh: '中午，我去大安森林公園，在樹下讀一本很棒的小說。', note: 'leer → leyendo（不規則）。' },
+    { text: 'Por la tarde, tengo una cita con mi novio: estamos viendo una película en el cine.', zh: '下午我和男朋友有約：我們在電影院看電影。', note: 'ver → viendo；tener una cita con…＝和……有約。' },
+    { text: 'Finalmente, por la noche volvemos a casa, estamos cocinando la cena juntos y, antes de dormir, me estoy acostando temprano en el sofá para descansar.', zh: '最後，晚上我們回家，一起煮晚餐；睡覺前，我早早躺在沙發上休息。', note: 'me estoy acostando＝estoy acostándome（acostarse 躺下）。' },
+    { text: '¡Es un día perfecto!', zh: '真是完美的一天！' },
+  ],
+  questions: [
+    { type: 'mc', q: '¿Qué tiempo hace hoy en Taipéi?', qZh: '今天台北天氣如何？', options: ['No está lloviendo y el cielo está soleado（沒下雨、晴朗）', 'Está lloviendo mucho（雨下很大）', 'Está nublado（陰天）'], answer: 0, explain: '「no está lloviendo y el cielo está soleado」。' },
+    { type: 'tf', q: 'Por la mañana está leyendo una novela en el Parque Daan.', qZh: '她早上在大安公園讀小說。', answer: false, explain: '早上她在咖啡館吃早餐、學西班牙文；讀小說是中午（Al mediodía）。' },
+    { type: 'mc', q: '¿Qué hace con su novio por la tarde?', qZh: '她下午和男朋友做什麼？', options: ['Están viendo una película en el cine（在電影院看電影）', 'Están haciendo yoga（做瑜伽）', 'Están cocinando（煮飯）'], answer: 0, explain: '「Por la tarde, tengo una cita con mi novio: estamos viendo una película en el cine.」煮晚餐是晚上。' },
+  ],
+};
+
+/** 學生作文（使用者手寫，2026.11.21 星期六） */
+export const esDiaryReading = {
+  id: 'es-r11',
+  level: 'A1',
+  theme: '進行式',
+  source: '我的作文 2026.11.21',
+  title: 'Mi sábado',
+  titleZh: '我的星期六（作文・2026/11/21）',
+  text:
+    'Hoy es sábado y hace {{buen tiempo|buen tiempo}}. ' +
+    'Estoy {{tomando una clase|tomar una clase}} de español {{en línea}} y {{lavando la ropa|lavar la ropa}} en la {{lavadora}}. ' +
+    'Después de clase, {{iré|ir}} a la cafetería a trabajar y desayunar.',
+  vocab: {
+    'buen tiempo': { lemma: 'hacer buen tiempo', pos: '片語', zh: '天氣好（bueno 在陽性名詞前變 buen）' },
+    'tomar una clase': { lemma: 'tomar una clase', pos: '片語・進行式', zh: '上課；也可以說 Estoy aprendiendo español（我正在學西班牙文）' },
+    'en línea': { lemma: 'en línea', pos: '片語', zh: '線上（也說 online）' },
+    'lavar la ropa': { lemma: 'lavar la ropa', pos: '片語・進行式', zh: '洗衣服' },
+    lavadora: { lemma: 'la lavadora', pos: '名詞（陰性）', zh: '洗衣機' },
+    ir: { lemma: 'ir', pos: '未來式（yo）', zh: '我將會去：iré（ir 的未來式）' },
+  },
+  analysis: [
+    { text: 'Hoy es sábado y hace buen tiempo.', zh: '今天是星期六，天氣很好。', note: 'hace buen tiempo：bueno 在陽性單數名詞 tiempo 前要變成 buen。' },
+    { text: 'Estoy tomando una clase de español en línea y lavando la ropa en la lavadora.', zh: '我正在上線上西班牙文課，同時用洗衣機洗衣服。', note: '兩個進行式共用一個 estoy：Estoy tomando… y lavando…。手寫稿的 lavandora 要改成 lavadora（洗衣機）。tomando una clase 也可以改成 aprendiendo español。' },
+    { text: 'Después de clase, iré a la cafetería a trabajar y desayunar.', zh: '下課後，我會去咖啡館工作、吃早餐。', note: 'iré＝ir 的未來式（我將去）；ir a＋原形＝去做某事。手寫稿要修正：Despues → Después、cafeteria → cafetería、trabrjar → trabajar。' },
+  ],
+  grammar: [
+    {
+      title: '寫作重點',
+      points: [
+        '現在進行式描寫「此刻」：Estoy tomando una clase… y lavando la ropa…（同一個主詞，第二個 estoy 可以省略）。',
+        '天氣：Hoy hace buen tiempo／mal tiempo。',
+        '接下來的計畫：iré a…（未來式）或 voy a ir a…（ir a＋原形）。',
+        '注意重音：Después、cafetería、línea。',
+      ],
+    },
+  ],
+  questions: [
+    { type: 'tf', q: 'Hoy hace mal tiempo.', qZh: '今天天氣不好。', answer: false, explain: '「hace buen tiempo」：天氣很好。' },
+    { type: 'mc', q: '¿Qué está haciendo ahora?', qZh: '作者現在正在做什麼？', options: ['Está tomando una clase de español en línea y lavando la ropa', 'Está trabajando en la cafetería', 'Está desayunando'], answer: 0, explain: '去咖啡館工作、吃早餐是下課後（Después de clase）的計畫。' },
+  ],
+};
+
+export const esProgressiveExercises2 = [
+  // 講義「隨堂進行式與語法練習題」（附參考答案）
+  { id: 'es-pgh1', level: 'A1', type: 'conjugation', sentence: 'Ahora ___ español en la cafetería.', verb: 'aprender，yo', answers: ['estoy aprendiendo'], explain: 'estoy aprendiendo（aprender = estudiar 學習）。（講義練習 1）' },
+  { id: 'es-pgh2', level: 'A1', type: 'conjugation', sentence: '¿Qué ___? No te oigo bien.', verb: 'decir，tú', answers: ['estás diciendo'], explain: 'estás diciendo（不規則分詞：decir → diciendo）。（講義練習 2）' },
+  { id: 'es-pgh3', level: 'A1', type: 'conjugation', sentence: 'Estoy muy cansado, ya ___ en la cama.', verb: 'acostarse，yo', answers: ['me estoy acostando', 'estoy acostándome'], explain: 'me estoy acostando 或 estoy acostándome（acostarse 躺下／上床睡覺）。（講義練習 3）' },
+  { id: 'es-pgh4', level: 'A1', type: 'conjugation', sentence: 'En el parque Daan ___ una novela.', verb: 'leer，yo', answers: ['estoy leyendo'], explain: 'estoy leyendo（不規則分詞：leer → leyendo）。（講義練習 4）' },
+  { id: 'es-pgh5', level: 'A1', type: 'conjugation', sentence: 'Mi novio y yo ___ una película.', verb: 'ver，nosotros', answers: ['estamos viendo'], explain: 'estamos viendo（ver → viendo）。「mi novio y yo」＝nosotros。（講義練習 5）' },
+  // 手寫筆記
+  { id: 'es-pgh6', level: 'A1', type: 'choice', prompt: 'Hoy hace ___ tiempo.（今天天氣很好）', options: ['buen', 'bueno', 'buena'], answer: 0, explain: 'bueno 放在陽性單數名詞前要去掉 -o：buen tiempo。malo 也一樣：mal tiempo。（手寫筆記）' },
+  { id: 'es-pgh7', level: 'A2', type: 'choice', prompt: '「José 是個偉人。」', options: ['José es un gran hombre.', 'José es un hombre grande.', 'José es un hombre bueno.'], answer: 0, explain: 'grande 放名詞前縮成 gran，意思是「偉大的」；放名詞後是「高大的」。un hombre bueno＝好人。（手寫筆記）' },
+  { id: 'es-pgh8', level: 'A2', type: 'choice', prompt: 'Ayer ___ mucho calor.（昨天很熱）', options: ['hizo', 'hace', 'hubo'], answer: 0, explain: '天氣用 hacer，簡單過去式是 hizo。（手寫筆記）' },
+  { id: 'es-pgh9', level: 'A2', type: 'choice', prompt: 'Ayer ___ tifón.（昨天有颱風）', options: ['hubo', 'hizo', 'hay'], answer: 0, explain: 'hay 的簡單過去式是 hubo：Ayer hubo tifón.（手寫筆記）' },
+  { id: 'es-pgh10', level: 'A1', type: 'choice', prompt: '「多少時間？」怎麼說？', options: ['¿Cuánto tiempo?', '¿Qué tiempo?', '¿Cuándo tiempo?'], answer: 0, explain: 'tiempo 可以是「時間」也可以是「天氣」：¿Cuánto tiempo?（多少時間）vs. ¿Qué tiempo hace hoy?（今天天氣如何）。（手寫筆記）' },
+  { id: 'es-pgh11', level: 'A1', type: 'reorder', words: ['Estoy', 'tomando', 'una', 'clase', 'de', 'español', 'en', 'línea.'], zh: '我正在上線上西班牙文課。', explain: '出自我的作文：tomar una clase＝上課；en línea＝線上。' },
+];
+
+export const esProgressiveVocab2 = {
+  'es-p2': [
+    ['電話用語 Al teléfono', [
+      ['¿Qué estás haciendo ahora mismo?', '你現在正在做什麼？'],
+      ['¿Qué dijiste?', '你剛剛說什麼？'],
+      ['¿Qué estás diciendo?', '你在說什麼？'],
+      ['Se corta la llamada.', '電話斷斷續續的。'],
+      ['No te oigo bien.', '我聽不清楚。'],
+    ]],
+    ['計畫 Planes', [
+      ['luego', '等一下、之後'],
+      ['un libro nuevo', '一本新書'],
+      ['por la noche', '晚上'],
+      ['no saldré de casa', '我不會出門（salir 的未來式）'],
+    ]],
+  ],
+};
+
+export const esProgressiveMonologue2 = {
+  'es-p2': {
+    speaker: 'Ana',
+    voice: 'F',
+    lines: [
+      L('Hoy es sábado y estoy muy contenta.', '今天是星期六，我很開心。'),
+      L('Ahora mismo estoy desayunando y estoy aprendiendo español con mi móvil.', '我現在正在吃早餐，用手機學西班牙文。'),
+      L('Mi amiga Sofía me está llamando, pero se corta la llamada.', '我朋友 Sofía 正打電話給我，但電話斷斷續續的。'),
+      L('Luego voy al parque, porque estoy leyendo un libro nuevo.', '等一下我要去公園，因為我正在看一本新書。'),
+      L('Por la noche, mi novio y yo vamos a ver una película.', '晚上我和男朋友要去看電影。'),
+      L('Sofía, en cambio, no saldrá de casa, porque allí llueve mucho.', '但 Sofía 不出門，因為她那裡雨下很大。'),
     ],
   },
 };

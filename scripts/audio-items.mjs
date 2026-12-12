@@ -15,8 +15,8 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1'],
-    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2'],
+    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11'],
     calendar: ['weather'],
     verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7'],
   },
@@ -30,7 +30,7 @@ const CONFIG = {
 };
 
 // 角色性別 → 聲音（F／M：女聲／男聲；F2、M2：同一段有兩位同性別角色時，第二位用的聲音）
-const FEMALE = new Set(['Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana']);
+const FEMALE = new Set(['Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana']);
 
 const cfg = CONFIG[lang];
 const dialogues = [];
