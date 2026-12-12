@@ -15,7 +15,7 @@ import { weatherDialogues, weatherExercises, weatherReadings } from './weather.j
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
-import { marinaExercises, marinaReading, marinaVerbTable } from './italian-marina.js';
+import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable } from './italian-marina.js';
 import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
@@ -553,12 +553,13 @@ italian.verbs = [...italianPresentVerbs, ...(italian.verbs || [])];
 italian.exercises.push(...italianPresentExercises);
 
 // 講義〈Marina si prepara〉與作業 14（見 italian-marina.js）
-italian.readings.push(marinaReading);
+italian.readings.push(marinaReading, marinaIoReading);
+italian.exercises.push(...marinaIoExercises);
 italian.exercises.push(...marinaExercises);
 {
   const rifl = italian.verbs.find((v) => v.id === 'it-v1');
   const i = rifl.tables.findIndex((t) => t.title.startsWith('同一個動詞'));
-  rifl.tables.splice(i, 0, marinaVerbTable); // 放在「日常作息常用」之後、「反身 vs. 非反身」之前
+  rifl.tables.splice(i, 0, marinaSummaryTable, marinaVerbTable); // 放在「日常作息常用」之後、「反身 vs. 非反身」之前
 }
 
 // 主題：現在進行式 stare＋gerundio（見 progressive.js）

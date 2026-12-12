@@ -23,7 +23,7 @@ const CONFIG = {
   it: {
     data: italian,
     dialogues: ['it-w1', 'it-d8', 'it-p1'],
-    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11'],
     calendar: ['weather'],
     verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4'],
   },
