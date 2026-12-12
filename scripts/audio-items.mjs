@@ -16,19 +16,19 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2'],
     readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7'],
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v-num'],
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d8', 'it-p1'],
+    dialogues: ['it-w1', 'it-d8', 'it-p1', 'it-num1', 'it-num2'],
     readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4'],
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num'],
   },
 };
 

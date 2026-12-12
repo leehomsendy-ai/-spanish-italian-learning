@@ -19,6 +19,8 @@ import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, mar
 import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
+import { numberUnit } from './numbers-unit.js';
+
 const italian = {
   meta: {
     code: 'it',
@@ -568,5 +570,11 @@ italian.verbs.push(...itProgressiveVerbs);
 italian.dialogues.push(itProgressiveDialogue);
 italian.readings.push(itProgressiveReading);
 italian.exercises.push(...itProgressiveExercises);
+
+// 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
+italian.verbs.push(...numberUnit.it.verbs);
+italian.dialogues.push(...numberUnit.it.dialogues);
+italian.readings.push(...numberUnit.it.readings);
+italian.exercises.push(...numberUnit.it.exercises);
 
 export default italian;
