@@ -29,6 +29,7 @@ import { esReflexiveReadings } from './reflexive-readings.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
+import { estarPastExercises, estarPastVerbs } from './spanish-estar-pasado.js';
 import {
   esDiaryReading,
   esProgressiveDialogue,
@@ -697,5 +698,9 @@ spanish.exercises.push(...esProgressiveExercises, ...esProgressiveExercises2);
   v3.tables.unshift(...esProgressiveTables);
   v3.tables.push(esProgressiveNotesTable);
 }
+
+// 動詞表：estar 過去式＋天氣（投影片「¿Qué tiempo hace hoy?」；見 spanish-estar-pasado.js）
+spanish.verbs.push(...estarPastVerbs);
+spanish.exercises.push(...estarPastExercises);
 
 export default spanish;
