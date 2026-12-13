@@ -41,7 +41,7 @@ import {
   esProgressiveTables,
 } from './progressive.js';
 
-import { numberUnit } from './numbers-unit.js';
+import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 
 const spanish = {
   meta: {
@@ -705,5 +705,8 @@ spanish.verbs.push(...numberUnit.es.verbs);
 spanish.dialogues.push(...numberUnit.es.dialogues);
 spanish.readings.push(...numberUnit.es.readings);
 spanish.exercises.push(...numberUnit.es.exercises);
+// 學習單第 8～10 頁：數量句子與練習題（二）
+spanish.verbs.find((v) => v.id === 'es-v-num').tables.push(measureTables.es);
+spanish.exercises.push(...measureExercises.es);
 
 export default spanish;

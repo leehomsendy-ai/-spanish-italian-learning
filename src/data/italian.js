@@ -19,7 +19,7 @@ import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, mar
 import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
-import { numberUnit } from './numbers-unit.js';
+import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 
 const italian = {
   meta: {
@@ -576,5 +576,8 @@ italian.verbs.push(...numberUnit.it.verbs);
 italian.dialogues.push(...numberUnit.it.dialogues);
 italian.readings.push(...numberUnit.it.readings);
 italian.exercises.push(...numberUnit.it.exercises);
+// 學習單第 8～10 頁：數量句子與練習題（二）
+italian.verbs.find((v) => v.id === 'it-v-num').tables.push(measureTables.it);
+italian.exercises.push(...measureExercises.it);
 
 export default italian;
