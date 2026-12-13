@@ -5,11 +5,13 @@
  */
 
 import { progressiveMonologues } from './progressive.js';
+import { numberUnitMonologues } from './numbers-unit.js';
 
 const L = (text, zh) => ({ text, zh });
 
 export default {
   ...progressiveMonologues,
+  ...numberUnitMonologues,
   // ---------------- 西班牙文 ----------------
   'es-d1': {
     speaker: 'Lucía',

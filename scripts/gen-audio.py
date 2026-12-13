@@ -38,17 +38,29 @@ VOICES = VOICE_SETS[lang]
 def fname(text, voice):
     return hashlib.sha1(f'{lang}|{voice}|{text}'.encode()).hexdigest()[:12] + '.mp3'
 
+_loaded = {}
+
+def _voice(model):
+    """在同一個程序裡載入一次語音模型（比每句都重新啟動 piper 快很多）"""
+    if model not in _loaded:
+        from piper import PiperVoice
+        _loaded[model] = PiperVoice.load(model)
+    return _loaded[model]
+
 def synth(text, voice, dest):
+    import re, wave
+    from piper import SynthesisConfig
     model, spk, pitch = VOICES[voice]
+    v = _voice(model)
+    rate = v.config.sample_rate
+    short = len(text.split()) <= 3
+    cfg = SynthesisConfig(speaker_id=spk, length_scale=(1.3 if lang == 'it' else 1.15) if short else None)  # 短詞放慢一點，比較清楚
+    if short and not re.search(r'[.!?…]$', text):
+        text += '.'  # 短詞加句點，語音模型的子音比較完整（只影響合成，不影響查詢鍵）
     with tempfile.TemporaryDirectory() as tmp:
         wav = os.path.join(tmp, 'a.wav')
-        cmd = [sys.executable, '-m', 'piper', '-m', model, '-f', wav]
-        rate = 22050 if 'x_low' not in model else 16000
-        if spk is not None:
-            cmd += ['--speaker', str(spk)]
-        if len(text.split()) <= 3:  # 短詞放慢一點，比較清楚
-            cmd += ['--length-scale', '1.15']
-        subprocess.run(cmd, input=text.encode(), check=True, capture_output=True)
+        with wave.open(wav, 'wb') as w:
+            v.synthesize_wav(text, w, syn_config=cfg)
         # 去掉頭尾靜音，但保留 0.12 秒，避免切掉 f、s 這類輕聲的開頭
         trim = 'silenceremove=start_periods=1:start_threshold=-60dB:start_silence=0.12'
         af = f'{trim},areverse,{trim},areverse'
@@ -89,7 +101,10 @@ def num_it(n):
         if u in (1, 8): t = t[:-1]
         return t + ('' if u == 0 else ('tre' if u == 3 else IU[u]))
     if n < 1000:
-        return ('cento' if n // 100 == 1 else IU[n // 100] + 'cento') + ('' if n % 100 == 0 else num_it(n % 100))
+        head = 'cento' if n // 100 == 1 else IU[n // 100] + 'cento'
+        if n % 100 == 0: return head
+        tail = num_it(n % 100)
+        return (head[:-1] if tail.startswith('o') else head) + tail  # centottanta、duecentotto
     return str(n)
 
 def words(s):
@@ -115,6 +130,10 @@ for it in data['items']:
             for attempt in range(4):
                 cand = os.path.join(tmp, f'{attempt}.mp3')
                 synth(it['text'], it['voice'], cand)
+                if it.get('verify') is False:  # 數字這類大量短詞：不逐一檢查（事後抽樣檢查）
+                    shutil.copy(cand, dest)
+                    best = 1.0
+                    break
                 r = score(cand, it['text'])
                 if r > best:
                     best = r

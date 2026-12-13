@@ -5,6 +5,7 @@ import spanish from '../src/data/spanish.js';
 import italian from '../src/data/italian.js';
 import topicVocab from '../src/data/topic-vocab.js';
 import { CAL_RULES, WORDS } from '../src/data/calendar.js';
+import { toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
 import { rowSpeech, speechText } from '../src/speechText.js';
 import monologues from '../src/data/monologues.js';
 
@@ -15,17 +16,19 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2'],
     readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11'],
-    calendar: ['weather'],
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7'],
+    calendar: ['days', 'months', 'seasons', 'weather'],
+    numbers: true,
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v-num'],
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d8', 'it-p1'],
+    dialogues: ['it-w1', 'it-d8', 'it-p1', 'it-num1', 'it-num2'],
     readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11'],
-    calendar: ['weather'],
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4'],
+    calendar: ['days', 'months', 'seasons', 'weather'],
+    numbers: true,
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num'],
   },
 };
 
@@ -87,4 +90,14 @@ for (const cat of cfg.calendar) {
   for (const [p] of CAL_RULES[lang][cat].phrases) add(p, 'F');
 }
 
-console.log(JSON.stringify({ lang, items: [...lines].map(([text, voice]) => ({ text, voice })), dialogues }, null, 1));
+// 數字 0–999：全部做成音檔（數量多，不逐一用 Whisper 檢查，事後抽樣）
+const numberItems = [];
+if (cfg.numbers) {
+  for (let n = 0; n <= 999; n++) {
+    const text = speechText(toWords(lang, n));
+    // 西文抽樣都正確，不逐一檢查；義文女聲偶爾念糊，逐一檢查並重做
+    if (!lines.has(text)) numberItems.push({ text, voice: 'F', ...(lang === 'es' ? { verify: false } : {}) });
+  }
+}
+
+console.log(JSON.stringify({ lang, items: [...[...lines].map(([text, voice]) => ({ text, voice })), ...numberItems], dialogues }, null, 1));

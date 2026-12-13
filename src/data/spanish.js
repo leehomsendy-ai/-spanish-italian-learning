@@ -41,6 +41,8 @@ import {
   esProgressiveTables,
 } from './progressive.js';
 
+import { numberUnit } from './numbers-unit.js';
+
 const spanish = {
   meta: {
     code: 'es',
@@ -697,5 +699,11 @@ spanish.exercises.push(...esProgressiveExercises, ...esProgressiveExercises2);
   v3.tables.unshift(...esProgressiveTables);
   v3.tables.push(esProgressiveNotesTable);
 }
+
+// 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
+spanish.verbs.push(...numberUnit.es.verbs);
+spanish.dialogues.push(...numberUnit.es.dialogues);
+spanish.readings.push(...numberUnit.es.readings);
+spanish.exercises.push(...numberUnit.es.exercises);
 
 export default spanish;
