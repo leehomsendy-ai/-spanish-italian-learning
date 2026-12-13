@@ -22,7 +22,7 @@ export function speechText(s) {
 export const audioKey = (lang, text) => `${lang}|${speechText(text)}`;
 
 // 動詞表：哪些欄位要朗讀（依表頭判斷）——西／義文人稱變化、副動詞、例句、反身形式
-const SPOKEN_HEADER = /^(yo|tú|él|usted|nosotros|vosotros|ellos|io|tu|lui|noi|voi|loro|副動詞|對話例句|例句|例子|動詞變化|反身$|Español$|Italiano$)/;
+const SPOKEN_HEADER = /^(yo|tú|él|usted|nosotros|vosotros|ellos|io|tu|lui|noi|voi|loro|副動詞|對話例句|例句|例子|動詞變化|反身$|Español$|Italiano$|Pregunta$|Domanda$)/;
 const HAS_CJK = /[\u3000-\u303f\u3400-\u9fff\uff00-\uffef]/;
 const ONLY_DIGITS = /^[\d.,\s–-]+$/; // 純數字欄（例如 1.000）不念，改念旁邊的拼法
 
