@@ -22,6 +22,8 @@ import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflex
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 import { trenoDialogue, trenoExercises, trenoReadings, trenoVerbs } from './italian-treno.js';
 
+import { announcementDialogues, announcementExercises } from './announcements.js';
+
 const italian = {
   meta: {
     code: 'it',
@@ -586,5 +588,9 @@ italian.dialogues.push(trenoDialogue);
 italian.readings.push(...trenoReadings);
 italian.verbs.push(...trenoVerbs);
 italian.exercises.push(...trenoExercises);
+
+// 機場與火車站廣播（見 announcements.js）
+italian.dialogues.push(...announcementDialogues.it);
+italian.exercises.push(...announcementExercises.it);
 
 export default italian;

@@ -9,6 +9,7 @@ import { weatherVocab } from './weather.js';
 import { sapereConoscereVocab } from './italian-sapere-conoscere.js';
 import { progressiveVocab } from './progressive.js';
 import { trenoVocab } from './italian-treno.js';
+import { announcementVocab } from './announcements.js';
 
 export default {
   ...timeVocab,
@@ -17,6 +18,7 @@ export default {
   ...sapereConoscereVocab,
   ...progressiveVocab,
   ...trenoVocab,
+  ...announcementVocab,
   'es-d1': [
     ["飲品 Bebidas", [
       ["una caña", "一杯生啤酒"],

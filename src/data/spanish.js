@@ -43,6 +43,8 @@ import {
 
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 
+import { announcementDialogues, announcementExercises } from './announcements.js';
+
 const spanish = {
   meta: {
     code: 'es',
@@ -708,5 +710,9 @@ spanish.exercises.push(...numberUnit.es.exercises);
 // 學習單第 8～10 頁：數量句子與練習題（二）
 spanish.verbs.find((v) => v.id === 'es-v-num').tables.push(measureTables.es);
 spanish.exercises.push(...measureExercises.es);
+
+// 機場與火車站廣播（見 announcements.js）
+spanish.dialogues.push(...announcementDialogues.es);
+spanish.exercises.push(...announcementExercises.es);
 
 export default spanish;
