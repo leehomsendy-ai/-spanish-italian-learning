@@ -8,6 +8,8 @@ import {
   ES_NOUNS,
   ES_TABLE_OVERRIDE,
   IT_NOTE_TIPS,
+  MEASURE_CORRECTIONS,
+  MEASURE_GROUPS,
   NOTE_SENTENCES,
   NUMBER_TABLE,
 } from '../data/numbers-notes.js';
@@ -190,6 +192,8 @@ function NumberPractice({ data, speech, rate, setRate }) {
       <Rules lang={lang} rangeId={rangeId} range={range} speech={speech} say={say} />
       {lang === 'es' && <AgreeQuiz speech={speech} say={say} />}
       <ClassNotes lang={lang} speech={speech} say={say} />
+      <MeasureNotes lang={lang} speech={speech} say={say} />
+      <MeasureQuiz lang={lang} speech={speech} say={say} />
       <NumberTable lang={lang} />
       <SpeechNotice speech={speech} lang={speechLang} langName={data.meta.nameZh} />
     </div>
@@ -483,7 +487,7 @@ function ClassNotes({ lang, speech, say }) {
           const active = speech.speakingId === id;
           return (
             <li key={s.id} className={`flex gap-3 border-b border-[var(--border)] px-5 py-2.5 ${active ? 'bg-[var(--accent-soft)]' : ''}`}>
-              <SpeakButton active={active} disabled={!speech.supported} label={`朗讀 ${text}`} onClick={() => say(id, text.replace('/a', ''))} />
+              <SpeakButton active={active} disabled={!speech.supported} label={`朗讀 ${text}`} onClick={() => say(id, speakable(text))} />
               <span className="w-12 shrink-0 pt-0.5 text-right font-bold tabular-nums text-[var(--accent)]">{s.n}</span>
               <div className="min-w-0">
                 <p className="font-medium">{text}</p>
@@ -541,6 +545,147 @@ function NumberTable({ lang }) {
             </tbody>
           </table>
         ))}
+      </div>
+    </Card>
+  );
+}
+
+const MEASURE_ITEMS = MEASURE_GROUPS.flatMap((g) => g.items.map((i) => ({ ...i, group: g })));
+const speakable = (t) => t.replace(/\/a\b/g, '');
+
+/** 數字＋量詞：hay、pesar、durar、medir、grados、litros、millones de */
+function MeasureNotes({ lang, speech, say }) {
+  return (
+    <Card className="overflow-hidden">
+      <h3 className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] px-5 py-3 font-bold">
+        <span>數字＋量詞・重量、距離、時間、身高、溫度、容量</span>
+        <span className="text-xs font-normal text-[var(--muted)]">📄 課堂筆記（量詞）{lang === 'it' ? '・義大利文對應' : ''}</span>
+      </h3>
+      {MEASURE_GROUPS.map((g) => (
+        <div key={g.id} className="border-b border-[var(--border)]">
+          <p className="bg-[var(--surface-2)] px-5 py-1.5 text-sm">
+            <span className="font-semibold text-[var(--accent)]">{g.verb[lang]}</span>
+            <span className="ml-2 text-[var(--muted)]">{g.zh}</span>
+          </p>
+          <ul>
+            {g.items.map((i) => {
+              const text = i[lang];
+              const id = `num-m-${i.id}`;
+              const active = speech.speakingId === id;
+              return (
+                <li key={i.id} className={`flex gap-3 border-t border-[var(--border)] px-5 py-2 first:border-t-0 ${active ? 'bg-[var(--accent-soft)]' : ''}`}>
+                  <SpeakButton active={active} disabled={!speech.supported} label={`朗讀 ${text}`} onClick={() => say(id, speakable(text))} />
+                  <div className="min-w-0">
+                    <p className="font-medium">{text}</p>
+                    <p className="text-sm text-[var(--muted)]">{i.zh}</p>
+                    {lang === 'es' && i.note && <p className="text-xs text-[var(--muted)]">📝 {i.note}</p>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      ))}
+      {lang === 'es' && (
+        <details className="px-5 py-3 text-sm">
+          <summary className="cursor-pointer text-[var(--muted)]">筆記拼字改正（{MEASURE_CORRECTIONS.length} 處）</summary>
+          <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+            {MEASURE_CORRECTIONS.map(([from, to]) => (
+              <li key={from}>
+                <span className="text-[var(--bad)] line-through">{from}</span> → <span className="text-[var(--good)]">{to}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </Card>
+  );
+}
+
+function measureQuestion(lang, prevId) {
+  let item;
+  do item = MEASURE_ITEMS[rand(0, MEASURE_ITEMS.length - 1)];
+  while (item.id === prevId);
+  const gapKey = `${lang}Gap`;
+  const answer = item[gapKey];
+  const pool = [...new Set(MEASURE_ITEMS.map((i) => i[gapKey]).filter((g) => g.toLowerCase() !== answer.toLowerCase()))];
+  const opts = shuffle([answer, ...shuffle(pool).slice(0, 3)]);
+  const at = item[lang].indexOf(answer);
+  return { item, answer, opts, before: item[lang].slice(0, at), after: item[lang].slice(at + answer.length) };
+}
+
+/** 量詞填空：挑出句子裡缺的字 */
+function MeasureQuiz({ lang, speech, say }) {
+  const { stats, record } = useStats(`${lang}-num-measure`);
+  const [q, setQ] = useState(() => measureQuestion(lang));
+  const [chosen, setChosen] = useState(null);
+  useEffect(() => {
+    setQ(measureQuestion(lang));
+    setChosen(null);
+  }, [lang]);
+  const done = chosen !== null;
+  const text = q.item[lang];
+  return (
+    <Card className="overflow-hidden">
+      <h3 className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] px-5 py-3 font-bold">
+        <span>量詞填空</span>
+        <span className="text-xs font-normal text-[var(--muted)]">
+          📄 課堂筆記（量詞）・答對 {stats.sessionCorrect}/{stats.sessionAnswered}
+        </span>
+      </h3>
+      <div className="px-5 py-4">
+        <p className="mb-1 text-sm text-[var(--muted)]">選出空格裡的字：{q.item.zh}</p>
+        <p className="mb-4 text-xl font-semibold leading-relaxed">
+          {q.before}
+          <span className={`mx-0.5 inline-block min-w-16 border-b-2 px-1 text-center ${done ? 'border-[var(--good)] text-[var(--good)]' : 'border-[var(--accent)]'}`}>
+            {done ? q.answer : '\u00a0'}
+          </span>
+          {q.after}
+        </p>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+          {q.opts.map((o) => {
+            let style = 'border-[var(--border)] hover:border-[var(--accent)]';
+            if (done && o === q.answer) style = 'border-[var(--good)] bg-[var(--good-bg)] text-[var(--good)]';
+            else if (done && o === chosen) style = 'border-[var(--bad)] bg-[var(--bad-bg)] text-[var(--bad)]';
+            else if (done) style = 'border-[var(--border)] opacity-60';
+            return (
+              <button
+                key={o}
+                disabled={done}
+                onClick={() => {
+                  setChosen(o);
+                  record(o === q.answer);
+                }}
+                className={`rounded-lg border px-3 py-2 transition-colors ${style}`}
+              >
+                {o}
+              </button>
+            );
+          })}
+        </div>
+        {done && (
+          <>
+            <Feedback correct={chosen === q.answer}>
+              <div className="flex items-center gap-2">
+                <SpeakButton active={speech.speakingId === 'measure-a'} disabled={!speech.supported} label={`朗讀 ${text}`} onClick={() => say('measure-a', speakable(text))} />
+                <span className="font-semibold">{text}</span>
+              </div>
+              {lang === 'es' && q.item.note && <p className="mt-1 text-sm">{q.item.note}</p>}
+            </Feedback>
+            <div className="mt-4 flex justify-end">
+              <button
+                autoFocus
+                onClick={() => {
+                  setChosen(null);
+                  setQ((p) => measureQuestion(lang, p.item.id));
+                }}
+                className="rounded-lg bg-[var(--accent)] px-5 py-2 text-sm font-medium text-white hover:opacity-90"
+              >
+                下一題 →
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </Card>
   );

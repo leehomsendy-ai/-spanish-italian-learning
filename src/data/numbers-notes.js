@@ -99,3 +99,91 @@ export const ES_AGREE_NUMBERS = [
   21, 31, 41, 51, 61, 71, 81, 91, 101, 121, 131, 141, 191, 200, 201, 220, 231, 300, 341, 365, 400, 450, 500, 521, 550, 600,
   700, 761, 800, 900, 991,
 ];
+
+/**
+ * 數字＋量詞（課堂筆記：Hay doscientas veinte personas en el cine…）
+ * 每個動詞一組；gap 是練習題要挖空的字（es／it 各一個）。
+ */
+export const MEASURE_GROUPS = [
+  {
+    id: 'hay',
+    verb: { es: 'hay', it: 'c’è／ci sono' },
+    zh: '（某地）有…；距離',
+    items: [
+      { id: 'm1', es: 'Hay doscientas veinte personas en el cine.', esGap: 'Hay', it: 'Ci sono duecentoventi persone al cinema.', itGap: 'Ci sono', zh: '電影院裡有 220 個人。', note: 'persona 是陰性 → doscientas' },
+      { id: 'm2', es: 'De Kaohsiung a Taipéi hay trescientos sesenta kilómetros.', esGap: 'hay', it: 'Da Kaohsiung a Taipei ci sono trecentosessanta chilometri.', itGap: 'ci sono', zh: '高雄到台北有 360 公里。', note: '距離：De A a B hay … kilómetros' },
+    ],
+  },
+  {
+    id: 'pesar',
+    verb: { es: 'pesar', it: 'pesare' },
+    zh: '重量、秤重',
+    items: [
+      { id: 'm3', es: 'Yo peso cincuenta y un kilos.', esGap: 'peso', it: 'Peso cinquantun chili.', itGap: 'Peso', zh: '我體重 51 公斤。', note: 'kilo 是陽性 → cincuenta y un kilos' },
+      { id: 'm4', es: 'Quiero un kilo de fresas.', esGap: 'de', it: 'Vorrei un chilo di fragole.', itGap: 'di', zh: '我要一公斤的草莓。', note: '單位＋de＋名詞' },
+      { id: 'm5', es: 'Quiero medio kilo de fresas.', esGap: 'medio', it: 'Vorrei mezzo chilo di fragole.', itGap: 'mezzo', zh: '我要半公斤的草莓。', note: 'medio 半（前面不加 un）' },
+      { id: 'm6', es: 'un kilo y medio', esGap: 'medio', it: 'un chilo e mezzo', itGap: 'mezzo', zh: '1.5 公斤' },
+      { id: 'm7', es: 'un kilo y seiscientos gramos', esGap: 'seiscientos', it: 'un chilo e seicento grammi', itGap: 'seicento', zh: '1 公斤 600 公克', note: 'gramo 是陽性 → seiscientos' },
+    ],
+  },
+  {
+    id: 'durar',
+    verb: { es: 'durar', it: 'durare' },
+    zh: '持續（多久時間）',
+    items: [
+      { id: 'm8', es: 'El viaje de Madrid a Sevilla dura una hora y media.', esGap: 'dura', it: 'Il viaggio da Madrid a Siviglia dura un’ora e mezza.', itGap: 'dura', zh: '從馬德里到塞維亞的旅程要一個半小時。', note: 'hora 是陰性 → una hora y media' },
+    ],
+  },
+  {
+    id: 'medir',
+    verb: { es: 'medir', it: 'misurare／essere alto' },
+    zh: '測量、長度、身高',
+    items: [
+      { id: 'm9', es: 'Esta regla mide ciento cincuenta centímetros.', esGap: 'mide', it: 'Questo righello misura centocinquanta centimetri.', itGap: 'misura', zh: '這把尺長 150 公分。', note: 'medir 是 e→i 變化：mido, mides, mide' },
+      { id: 'm10', es: 'Mido un metro cincuenta y ocho.', esGap: 'Mido', it: 'Sono alto/a un metro e cinquantotto.', itGap: 'Sono alto/a', zh: '我身高 158 公分。', note: '也可以說 Mido uno con cincuenta y ocho（省略 metro 時用 uno con）' },
+    ],
+  },
+  {
+    id: 'grados',
+    verb: { es: 'hacer／tener … grados', it: 'esserci／avere … gradi' },
+    zh: '溫度、體溫',
+    items: [
+      { id: 'm11', es: 'Hace mucho calor.', esGap: 'Hace', it: 'Fa molto caldo.', itGap: 'Fa', zh: '天氣很熱。' },
+      { id: 'm12', es: '¿Cuántos grados hace?', esGap: 'grados', it: 'Quanti gradi ci sono?', itGap: 'gradi', zh: '現在幾度？' },
+      { id: 'm13', es: 'María tiene treinta y nueve grados.', esGap: 'tiene', it: 'Maria ha trentanove di febbre.', itGap: 'ha', zh: 'María 發燒 39 度。', note: '發燒用 tener … grados（也可說 tener fiebre）' },
+    ],
+  },
+  {
+    id: 'litros',
+    verb: { es: 'litros', it: 'litri' },
+    zh: '容量',
+    items: [
+      { id: 'm14', es: 'Quiero una botella de dos litros de agua.', esGap: 'litros', it: 'Vorrei una bottiglia d’acqua da due litri.', itGap: 'litri', zh: '我要一瓶兩公升的水。' },
+      { id: 'm15', es: 'una botella de litro y medio', esGap: 'medio', it: 'una bottiglia da un litro e mezzo', itGap: 'mezzo', zh: '一瓶 1.5 公升的' },
+    ],
+  },
+  {
+    id: 'millones',
+    verb: { es: 'millones de', it: 'milioni di' },
+    zh: '居民人數',
+    items: [
+      { id: 'm16', es: 'Madrid tiene cinco millones de habitantes.', esGap: 'millones', it: 'Madrid ha cinque milioni di abitanti.', itGap: 'milioni', zh: '馬德里有五百萬居民。', note: 'millón 有複數，後面接名詞要加 de' },
+    ],
+  },
+];
+
+/** 這份筆記的拼字改正 */
+export const MEASURE_CORRECTIONS = [
+  ['fress', 'fresas'],
+  ['gramss', 'gramos'],
+  ['Darar', 'Durar'],
+  ['Madid', 'Madrid'],
+  ['El ___ de Madrid a Sevilla', 'El viaje de Madrid a Sevilla（補上空白的字）'],
+  ['Knohsiung', 'Kaohsiung'],
+  ['Taipei', 'Taipéi（西語拼法）'],
+  ['kilometros／centimetros', 'kilómetros／centímetros'],
+  ['Mido un metro y cincuenta y ocho', 'Mido un metro cincuenta y ocho（metro 後面通常不加 y）'],
+  ['Maria … grades', 'María … grados'],
+  ['agun', 'agua'],
+  ['1.5 un litro y medio', 'litro y medio（una botella de litro y medio）'],
+];
