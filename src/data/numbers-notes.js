@@ -187,3 +187,17 @@ export const MEASURE_CORRECTIONS = [
   ['agun', 'agua'],
   ['1.5 un litro y medio', 'litro y medio（una botella de litro y medio）'],
 ];
+
+/** 動詞表「數字與數量單位」用的雙語表格：中文｜本語言｜另一語言對照 */
+export function measureTable(lang) {
+  const other = lang === 'es' ? 'it' : 'es';
+  return {
+    title: '數量句子（量詞筆記）',
+    headers: ['中文', lang === 'es' ? 'Español' : 'Italiano', lang === 'es' ? '義文對照' : '西文對照'],
+    rows: MEASURE_GROUPS.flatMap((g) => g.items.map((i) => [i.zh, i[lang], i[other]])),
+    note:
+      lang === 'es'
+        ? '動詞：hay（有、距離）、pesar（重量）、durar（時間）、medir → mido／mide（長度、身高）、hace／tiene … grados（溫度、發燒）。medio 前不加 un；hora 是陰性 → una hora y media。筆記訂正：fress → fresas；gramss → gramos；Darar → Durar；Madid → Madrid；Knohsiung → Kaohsiung；grades → grados；agun → agua。'
+        : '西義對照：y ↔ e；medio ↔ mezzo（un chilo e mezzo、un’ora e mezza）；hay ↔ ci sono；西文 hace … grados ↔ 義文 ci sono … gradi；發燒 avere … di febbre；身高 essere alto/a。',
+  };
+}

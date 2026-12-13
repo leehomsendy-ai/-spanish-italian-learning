@@ -20,6 +20,7 @@ import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, it
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 import { numberUnit } from './numbers-unit.js';
+import { measureTable } from './numbers-notes.js';
 
 const italian = {
   meta: {
@@ -573,6 +574,8 @@ italian.exercises.push(...itProgressiveExercises);
 
 // 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
 italian.verbs.push(...numberUnit.it.verbs);
+// 量詞筆記的雙語句子（見 numbers-notes.js）
+numberUnit.it.verbs[0].tables.push(measureTable('it'));
 italian.dialogues.push(...numberUnit.it.dialogues);
 italian.readings.push(...numberUnit.it.readings);
 italian.exercises.push(...numberUnit.it.exercises);

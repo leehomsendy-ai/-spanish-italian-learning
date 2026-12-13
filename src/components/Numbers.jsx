@@ -559,7 +559,7 @@ function MeasureNotes({ lang, speech, say }) {
     <Card className="overflow-hidden">
       <h3 className="flex flex-wrap items-baseline justify-between gap-2 border-b border-[var(--border)] px-5 py-3 font-bold">
         <span>數字＋量詞・重量、距離、時間、身高、溫度、容量</span>
-        <span className="text-xs font-normal text-[var(--muted)]">📄 課堂筆記（量詞）{lang === 'it' ? '・義大利文對應' : ''}</span>
+        <span className="text-xs font-normal text-[var(--muted)]">📄 課堂筆記（量詞）・西義對照</span>
       </h3>
       {MEASURE_GROUPS.map((g) => (
         <div key={g.id} className="border-b border-[var(--border)]">
@@ -577,6 +577,10 @@ function MeasureNotes({ lang, speech, say }) {
                   <SpeakButton active={active} disabled={!speech.supported} label={`朗讀 ${text}`} onClick={() => say(id, speakable(text))} />
                   <div className="min-w-0">
                     <p className="font-medium">{text}</p>
+                    <p className="text-sm">
+                      <span className="mr-1 rounded bg-[var(--surface-2)] px-1 text-[10px] font-bold">{lang === 'es' ? 'IT' : 'ES'}</span>
+                      <span className="text-[var(--muted)]">{i[lang === 'es' ? 'it' : 'es']}</span>
+                    </p>
                     <p className="text-sm text-[var(--muted)]">{i.zh}</p>
                     {lang === 'es' && i.note && <p className="text-xs text-[var(--muted)]">📝 {i.note}</p>}
                   </div>
