@@ -25,10 +25,12 @@ const CONFIG = {
   it: {
     data: italian,
     dialogues: ['it-w1', 'it-d8', 'it-p1', 'it-num1', 'it-num2'],
-    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11'],
+    // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
+    recordedDialogues: ['it-tr1'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num'],
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5'],
   },
 };
 
@@ -59,6 +61,12 @@ for (const id of cfg.dialogues) {
   for (const q of d.questions || []) add(q.a, 'F');
   for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
   dialogues.push({ id, lines: seq });
+}
+
+for (const id of cfg.recordedDialogues || []) {
+  const d = cfg.data.dialogues.find((x) => x.id === id);
+  for (const q of d.questions || []) add(q.a, 'F');
+  for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
 }
 
 // 一人獨白版：這個語言所有對話的獨白（每句＋整段音檔）

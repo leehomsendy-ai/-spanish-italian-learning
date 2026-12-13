@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import manifest from '../data/audio-manifest.json';
+import generated from '../data/audio-manifest.json';
+import recorded from '../data/audio-manifest-recorded.json';
 import { audioKey, speechText } from '../speechText.js';
+
+// 真人錄音（從課本原音切出來的）優先於語音合成
+const manifest = { ...generated, ...recorded };
 
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 const canAudio = typeof window !== 'undefined' && typeof window.Audio !== 'undefined';

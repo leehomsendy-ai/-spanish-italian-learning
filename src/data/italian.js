@@ -20,6 +20,7 @@ import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, it
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
+import { trenoDialogue, trenoExercises, trenoReadings, trenoVerbs } from './italian-treno.js';
 
 const italian = {
   meta: {
@@ -579,5 +580,11 @@ italian.exercises.push(...numberUnit.it.exercises);
 // 學習單第 8～10 頁：數量句子與練習題（二）
 italian.verbs.find((v) => v.id === 'it-v-num').tables.push(measureTables.it);
 italian.exercises.push(...measureExercises.it);
+
+// 火車站買票（講義 A CHE ORA PARTE IL TRENO?＋課本原音 Unità 6；見 italian-treno.js）
+italian.dialogues.push(trenoDialogue);
+italian.readings.push(...trenoReadings);
+italian.verbs.push(...trenoVerbs);
+italian.exercises.push(...trenoExercises);
 
 export default italian;
