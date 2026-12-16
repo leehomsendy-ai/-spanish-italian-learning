@@ -54,7 +54,9 @@ def synth(text, voice, dest):
     v = _voice(model)
     rate = v.config.sample_rate
     short = len(text.split()) <= 3
-    cfg = SynthesisConfig(speaker_id=spk, length_scale=(1.3 if lang == 'it' else 1.15) if short else None)  # 短詞放慢一點，比較清楚
+    single = len(text.split()) == 1
+    # 短詞放慢一點，比較清楚；單獨一個字（例如動詞原形）再更慢
+    cfg = SynthesisConfig(speaker_id=spk, length_scale=1.45 if single else (1.3 if lang == 'it' else 1.15) if short else None)
     if lang == 'it':
         # 名詞前的截短數字（ventun、cinquantun anni…）重音在最後：語音模型會念錯，合成時補上重音符號
         text = re.sub(r'(\w*(?:vent|trent|quarant|cinquant|sessant|settant|ottant|novant))un\b', r'\1ùn', text)
