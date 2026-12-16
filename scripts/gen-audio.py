@@ -76,7 +76,7 @@ import difflib, re, shutil, unicodedata
 try:
     import numpy as np
     from faster_whisper import WhisperModel
-    ASR = WhisperModel('small', device='cpu', compute_type='int8')
+    ASR = WhisperModel(os.environ.get('ASR_MODEL', 'small'), device='cpu', compute_type='int8')  # 單字可改用 ASR_MODEL=medium 檢查
 except Exception:  # 沒裝 faster-whisper 就略過檢查
     ASR = None
 
@@ -130,7 +130,7 @@ for it in data['items']:
     if not os.path.exists(dest):
         best = -1
         with tempfile.TemporaryDirectory() as tmp:
-            for attempt in range(4):
+            for attempt in range(int(os.environ.get('ASR_TRIES', 4))):
                 cand = os.path.join(tmp, f'{attempt}.mp3')
                 synth(it['text'], it['voice'], cand)
                 if it.get('verify') is False:  # 數字這類大量短詞：不逐一檢查（事後抽樣檢查）

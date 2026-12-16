@@ -8,6 +8,7 @@ import { CAL_RULES, WORDS } from '../src/data/calendar.js';
 import { toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
 import { rowSpeech, speechText } from '../src/speechText.js';
 import monologues from '../src/data/monologues.js';
+import { THEMES, hasWord } from '../src/data/themes.js';
 
 const lang = process.argv[2] || 'es';
 
@@ -97,6 +98,15 @@ for (const cat of cfg.calendar) {
   for (const w of WORDS[lang][cat]) add(w.w, 'F');
   for (const [p] of CAL_RULES[lang][cat].phrases) add(p, 'F');
 }
+
+// 主題單字（西義對照）：這個語言那一欄的每個字
+// 義文女聲 paola 會把 aceto 念成 asciato，這個字改用男聲
+const THEME_VOICE = { "l'aceto": 'M' };
+for (const t of THEMES)
+  for (const w of t.words) {
+    const word = w[lang === 'es' ? 1 : 2];
+    if (hasWord(word)) add(word, THEME_VOICE[word] || 'F');
+  }
 
 // 數字 0–999：全部做成音檔（數量多，不逐一用 Whisper 檢查，事後抽樣）
 const numberItems = [];
