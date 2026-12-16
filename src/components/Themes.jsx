@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { LANGUAGES } from '../data/index.js';
 import { THEMES, hasWord } from '../data/themes.js';
 import { Card, Feedback, RateToggle, Segmented, SpeakButton, SpeechNotice } from './ui.jsx';
@@ -70,7 +70,7 @@ export default function Themes({ data, speech, rate, setRate }) {
       </Card>
 
       {view === 'list' ? (
-        <WordList theme={theme} speech={speech} say={say} />
+        <WordList theme={theme} speech={speech} say={say} rate={rate} />
       ) : (
         <Quiz key={theme.id} theme={theme} defaultDir={data.meta.code === 'it' ? 'zh-it' : 'zh-es'} say={say} />
       )}
@@ -78,27 +78,69 @@ export default function Themes({ data, speech, rate, setRate }) {
   );
 }
 
-function WordList({ theme, speech, say }) {
+const READ_MODES = [
+  { value: 'both', label: '🇪🇸→🇮🇹 交替' },
+  { value: 'es', label: '🇪🇸 西文' },
+  { value: 'it', label: '🇮🇹 義文' },
+];
+
+function WordList({ theme, speech, say, rate }) {
+  const [readMode, setReadMode] = useState('both');
+  const listRef = useRef(null);
+  const playingAll = typeof speech.speakingId === 'string' && speech.speakingId.startsWith(`th-${theme.id}-`) && speech.speakingId.endsWith('#all');
+
+  // 全部朗讀時，把正在念的那一列捲到畫面中
+  useEffect(() => {
+    if (!playingAll) return;
+    const row = listRef.current?.querySelector(`[data-row="${speech.speakingId.split('-').slice(0, -1).join('-')}"]`);
+    row?.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' });
+  }, [speech.speakingId, playingAll]);
+
+  const readAll = () => {
+    if (playingAll) return speech.stop();
+    const items = [];
+    theme.words.forEach(([, es, it], i) => {
+      const id = `th-${theme.id}-${i}`;
+      if (readMode !== 'it' && hasWord(es)) items.push({ id: `${id}-es#all`, text: es, lang: ES, gap: readMode === 'both' ? 250 : 600 });
+      if (readMode !== 'es' && hasWord(it)) items.push({ id: `${id}-it#all`, text: it, lang: IT, gap: 600 });
+    });
+    speech.speakSequence(items, ES, rate);
+  };
+  const isActive = (id) => speech.speakingId === id || speech.speakingId === `${id}#all`;
+
   return (
     <Card className="px-4 py-4 sm:px-5">
-      <h3 className="mb-1 font-semibold">
-        <span aria-hidden="true">{theme.icon}</span> {theme.title}
-        <span className="ml-2 text-sm font-normal text-[var(--muted)]">{theme.sub}</span>
-      </h3>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold">
+          <span aria-hidden="true">{theme.icon}</span> {theme.title}
+          <span className="ml-2 text-sm font-normal text-[var(--muted)]">{theme.sub}</span>
+        </h3>
+        <div className="flex flex-wrap items-center gap-2">
+          <Segmented label="朗讀方式" size="sm" value={readMode} onChange={setReadMode} options={READ_MODES} />
+          <button
+            onClick={readAll}
+            className={`rounded-full px-4 py-1.5 text-sm font-medium ${
+              playingAll ? 'bg-[var(--surface-2)] text-[var(--text)] border border-[var(--border)]' : 'bg-[var(--accent)] text-white'
+            }`}
+          >
+            {playingAll ? '⏹ 停止' : '▶ 全部朗讀'}
+          </button>
+        </div>
+      </div>
       <div className="mb-2 hidden grid-cols-[8rem_1fr_1fr] gap-3 border-b border-[var(--border)] pb-2 text-xs font-semibold text-[var(--muted)] sm:grid">
         <span>中文</span>
         <span>🇪🇸 Español</span>
         <span>🇮🇹 Italiano</span>
       </div>
-      <ul className="divide-y divide-[var(--border)]">
+      <ul ref={listRef} className="divide-y divide-[var(--border)]">
         {theme.words.map(([zh, es, it, note], i) => {
           const id = `th-${theme.id}-${i}`;
           return (
-            <li key={id} className="py-2.5">
+            <li key={id} data-row={id} className={`scroll-mt-44 scroll-mb-4 py-2.5 ${isActive(`${id}-es`) || isActive(`${id}-it`) ? 'bg-[var(--accent-soft)] -mx-2 px-2 rounded-lg' : ''}`}>
               <div className="grid grid-cols-1 gap-1.5 sm:grid-cols-[8rem_1fr_1fr] sm:items-center sm:gap-3">
                 <span className="text-sm font-medium">{zh}</span>
-                <Word flag="🇪🇸" word={es} active={speech.speakingId === `${id}-es`} onSpeak={() => say(`${id}-es`, es, ES)} />
-                <Word flag="🇮🇹" word={it} active={speech.speakingId === `${id}-it`} onSpeak={() => say(`${id}-it`, it, IT)} />
+                <Word flag="🇪🇸" word={es} active={isActive(`${id}-es`)} onSpeak={() => say(`${id}-es`, es, ES)} />
+                <Word flag="🇮🇹" word={it} active={isActive(`${id}-it`)} onSpeak={() => say(`${id}-it`, it, IT)} />
               </div>
               {note && <p className="mt-1 text-xs leading-relaxed text-[var(--muted)] sm:pl-[8.75rem]">💡 {note}</p>}
             </li>
