@@ -23,6 +23,7 @@ import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 import { trenoDialogue, trenoExercises, trenoReadings, trenoVerbs } from './italian-treno.js';
 
 import { announcementDialogues, announcementExercises } from './announcements.js';
+import { supermercatoDialogue, supermercatoDialogue2, supermercatoExercises, supermercatoReading, supermercatoVerbs } from './italian-supermercato.js';
 
 const italian = {
   meta: {
@@ -592,5 +593,11 @@ italian.exercises.push(...trenoExercises);
 // 機場與火車站廣播（見 announcements.js）
 italian.dialogues.push(...announcementDialogues.it);
 italian.exercises.push(...announcementExercises.it);
+
+// 超市購物：數量與量詞（課本 Unità 7 Al supermercato＋講義；見 italian-supermercato.js）
+italian.dialogues.push(supermercatoDialogue, supermercatoDialogue2);
+italian.readings.push(supermercatoReading);
+italian.verbs.push(...supermercatoVerbs);
+italian.exercises.push(...supermercatoExercises);
 
 export default italian;
