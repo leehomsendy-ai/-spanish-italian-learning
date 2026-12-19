@@ -41,9 +41,11 @@ const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giuli
 const cfg = CONFIG[lang];
 const dialogues = [];
 const lines = new Map(); // text → voice
+// 女聲 paola 念不清楚的句子，改用男聲
+const VOICE_FIX = { it: { 'Si sveglia alle sei.': 'M', vestirsi: 'M' } };
 const add = (raw, voice) => {
   const text = raw && speechText(raw);
-  if (text && !lines.has(text)) lines.set(text, voice);
+  if (text && !lines.has(text)) lines.set(text, VOICE_FIX[lang]?.[text] || voice);
 };
 
 for (const id of cfg.dialogues) {
