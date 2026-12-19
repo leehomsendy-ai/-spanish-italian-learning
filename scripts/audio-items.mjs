@@ -25,7 +25,7 @@ const CONFIG = {
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
     readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13'],
