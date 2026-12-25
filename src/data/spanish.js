@@ -26,6 +26,8 @@ import { travelDialogues, travelExercises, verbs } from './spanish-a1-travel.js'
 import { esTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { esReflexiveReadings } from './reflexive-readings.js';
+import { esReflexiveDialogues } from './reflexive-dialogues.js';
+import { esMeasureDialogues, esMeasureExercises, esMeasureReading } from './measures-stories.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
@@ -42,6 +44,10 @@ import {
   esProgressiveYoExercises,
   esProgressiveYoReading,
 } from './progressive.js';
+
+import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
+
+import { announcementDialogues, announcementExercises } from './announcements.js';
 
 const spanish = {
   meta: {
@@ -674,6 +680,11 @@ spanish.exercises.push(...weatherExercises.es);
 
 // 主題短文：反身動詞（見 reflexive-readings.js）
 spanish.readings.push(...esReflexiveReadings);
+spanish.dialogues.push(...esReflexiveDialogues); // 依反身動詞短文改編的對話
+// 數量句子延伸：對話、短文、練習（見 measures-stories.js）
+spanish.dialogues.push(...esMeasureDialogues);
+spanish.readings.push(esMeasureReading);
+spanish.exercises.push(...esMeasureExercises);
 
 // 講義：Saber vs Conocer（見 spanish-saber-conocer.js）
 spanish.verbs = [...(spanish.verbs || []), ...saberConocerVerbs];
@@ -699,5 +710,18 @@ spanish.exercises.push(...esProgressiveExercises, ...esProgressiveYoExercises, .
   v3.tables.unshift(...esProgressiveTables);
   v3.tables.push(esProgressiveNotesTable);
 }
+
+// 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
+spanish.verbs.push(...numberUnit.es.verbs);
+spanish.dialogues.push(...numberUnit.es.dialogues);
+spanish.readings.push(...numberUnit.es.readings);
+spanish.exercises.push(...numberUnit.es.exercises);
+// 學習單第 8～10 頁：數量句子與練習題（二）
+spanish.verbs.find((v) => v.id === 'es-v-num').tables.push(measureTables.es);
+spanish.exercises.push(...measureExercises.es);
+
+// 機場與火車站廣播（見 announcements.js）
+spanish.dialogues.push(...announcementDialogues.es);
+spanish.exercises.push(...announcementExercises.es);
 
 export default spanish;

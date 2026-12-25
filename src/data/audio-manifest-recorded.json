@@ -1,0 +1,14 @@
+{
+ "it|Buongiorno, vorrei un biglietto per Milano, per oggi pomeriggio.": "audio/it/rec-it-tr1-01.mp3",
+ "it|C'è un treno regionale alle 17:28 e un Frecciabianca alle 18:02.": "audio/it/rec-it-tr1-02.mp3",
+ "it|Va bene il regionale. Quanto costa il biglietto?": "audio/it/rec-it-tr1-03.mp3",
+ "it|Solo andata 27 euro e 35 centesimi. Andata e ritorno 54 euro e 70.": "audio/it/rec-it-tr1-04.mp3",
+ "it|Solo andata. A che ora parte?": "audio/it/rec-it-tr1-05.mp3",
+ "it|Il treno parte da Pesaro alle 17:28.": "audio/it/rec-it-tr1-06.mp3",
+ "it|E a che ora arriva?": "audio/it/rec-it-tr1-07.mp3",
+ "it|Arriva a Milano Centrale alle 22:45. Il viaggio dura 5 ore e 17 minuti, ma c'è un cambio: devi scendere a Modena, aspettare mezz'ora e prendere un altro treno.": "audio/it/rec-it-tr1-08.mp3",
+ "it|Da che binario parte?": "audio/it/rec-it-tr1-09.mp3",
+ "it|Parte dal binario 3.": "audio/it/rec-it-tr1-10.mp3",
+ "it|Molto gentile, grazie mille.": "audio/it/rec-it-tr1-11.mp3",
+ "dialogue|it-tr1": "audio/it/rec-it-tr1-full.mp3"
+}
