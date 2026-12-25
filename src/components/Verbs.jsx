@@ -41,6 +41,32 @@ export default function Verbs({ data, level, speech, rate, setRate }) {
       {topic.tables.map((t, ti) => (
         <Card key={`${topic.id}-${ti}`} className="overflow-hidden">
           <h3 className="border-b border-[var(--border)] px-5 py-3 font-bold">{t.title}</h3>
+          {t.stacked ? (
+            // 長句子：句子、中文、對照上下排列，手機上不用左右滑動
+            <ul className="divide-y divide-[var(--border)]">
+              {t.rows.map((row, ri) => {
+                const id = `${topic.id}-${ti}-${ri}`;
+                const active = speech.speakingId === id;
+                return (
+                  <li key={ri} className={`flex items-start gap-3 px-5 py-3 ${active ? 'bg-[var(--accent-soft)]' : ''}`}>
+                    <SpeakButton
+                      active={active}
+                      disabled={!speech.supported}
+                      label={`朗讀 ${row[0]}`}
+                      onClick={() => (active ? speech.stop() : speech.speak(id, rowSpeech(t.headers, row), lang, rate))}
+                    />
+                    <div className="min-w-0 flex-1 text-sm leading-relaxed">
+                      <p className="font-semibold text-[var(--accent)]">{row[0]}</p>
+                      <p>{row[1]}</p>
+                      <p className="text-[var(--muted)]">
+                        {t.headers[2]}：{row[2]}
+                      </p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          ) : (
           <div className="overflow-x-auto">
             <table className="w-full min-w-max text-sm">
               <thead className="bg-[var(--surface-2)] text-left text-xs text-[var(--muted)]">
@@ -87,6 +113,7 @@ export default function Verbs({ data, level, speech, rate, setRate }) {
               </tbody>
             </table>
           </div>
+          )}
           {t.note && (
             <p className="border-t border-[var(--border)] bg-[var(--surface-2)] px-5 py-3 text-sm leading-relaxed">💡 {t.note}</p>
           )}

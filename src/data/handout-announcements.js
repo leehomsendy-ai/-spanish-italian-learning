@@ -89,7 +89,7 @@ const WORDS = [
 
 const build = (lang) => {
   const [me, other, otherName] = lang === 'es' ? [0, 1, '義文對照'] : [1, 0, '西文對照'];
-  const sentences = (title, rows, note) => ({ title, headers: ['例句', '中文', otherName], rows: rows.map((r) => [r[me], r[2], r[other]]), note });
+  const sentences = (title, rows, note) => ({ title, stacked: true, headers: ['例句', '中文', otherName], rows: rows.map((r) => [r[me], r[2], r[other]]), note });
   return [
     {
       id: `${lang}-v-an`,
