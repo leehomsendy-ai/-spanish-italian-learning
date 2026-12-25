@@ -18,11 +18,11 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
-    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2', 'es-sm1', 'es-sm2'],
+    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo', 'es-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v8', 'es-v-num'],
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v8', 'es-v-num', 'es-v-sm', 'es-v-an'],
   },
   it: {
     data: italian,
@@ -34,12 +34,12 @@ const CONFIG = {
     readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14', 'it-r-io', 'it-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5', 'it-v-sm'],
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5', 'it-v-sm', 'it-v-an'],
   },
 };
 
 // 角色性別 → 聲音（F／M：女聲／男聲；F2、M2：同一段有兩位同性別角色時，第二位用的聲音）
-const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa', 'Commessa', 'Cassiera', 'Fatima']);
+const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa', 'Fátima', 'Cajera', 'Commessa', 'Cassiera', 'Fatima']);
 
 const cfg = CONFIG[lang];
 const dialogues = [];
@@ -47,6 +47,8 @@ const lines = new Map(); // text → voice
 // 女聲（西文 sharvard、義文 paola）念不清楚的句子，改用男聲
 const VOICE_FIX = {
   es: {
+    'la caja': 'M',
+    'una caja': 'M',
     'un bote de': 'M',
     'Va a Sevilla.': 'M',
     'aterrizar': 'M',

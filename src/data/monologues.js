@@ -8,6 +8,7 @@ import { travelMonologues } from './travel-announcements.js';
 import { progressiveMonologues } from './progressive.js';
 import { numberUnitMonologues } from './numbers-unit.js';
 import { trenoMonologue } from './italian-treno.js';
+import { supermercadoMonologue } from './spanish-supermercado.js';
 import { supermercatoMonologue } from './italian-supermercato.js';
 import { reflexiveDialogueMonologues } from './reflexive-dialogues.js';
 import { measureMonologues } from './measures-stories.js';
@@ -19,6 +20,7 @@ export default {
   ...progressiveMonologues,
   ...numberUnitMonologues,
   ...trenoMonologue,
+  ...supermercadoMonologue,
   ...supermercatoMonologue,
   ...reflexiveDialogueMonologues,
   ...measureMonologues,
