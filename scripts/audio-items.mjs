@@ -21,7 +21,7 @@ const CONFIG = {
     readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v-num'],
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v8', 'es-v-num'],
   },
   it: {
     data: italian,
