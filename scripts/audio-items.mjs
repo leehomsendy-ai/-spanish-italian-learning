@@ -59,6 +59,11 @@ const VOICE_FIX = {
     "l'olio": 'M',
     'i fagioli': 'M',
     'sei lattine': 'M',
+    milleuno: 'M',
+    millenovecentotré: 'M',
+    millenovecentotrentasette: 'M',
+    millenovecentonovantatré: 'M',
+    duemilasei: 'M',
     'è in partenza': 'M',
     'Si sveglia alle sei.': 'M',
     vestirsi: 'M',
@@ -159,6 +164,6 @@ const bigNumbers = new Set([...NUM_RULES[lang].thousands.examples, ...Array.from
 const extra = [...bigNumbers].map((n) => toWords(lang, n));
 // 陰陽性練習的答案（數字＋名詞，西文）
 if (lang === 'es') for (const n of ES_AGREE_NUMBERS) for (const noun of ES_NOUNS) extra.push(`${esWords(n, { noun: true, fem: noun.fem })} ${noun.w}`);
-for (const t of extra) if (!lines.has(t)) numberItems.push({ text: t, voice: 'F', verify: false });
+for (const t of extra) if (!lines.has(t)) numberItems.push({ text: t, voice: VOICE_FIX[lang]?.[t] || 'F', verify: false });
 
 console.log(JSON.stringify({ lang, items: [...[...lines].map(([text, voice]) => ({ text, voice })), ...numberItems], dialogues }, null, 1));
