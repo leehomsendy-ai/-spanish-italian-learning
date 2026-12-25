@@ -46,7 +46,6 @@ import {
   esProgressiveYoReading,
 } from './progressive.js';
 
-import { numberUnit } from './numbers-unit.js';
 import { measureTable } from './numbers-notes.js';
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 
