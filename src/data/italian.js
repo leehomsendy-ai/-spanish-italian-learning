@@ -21,7 +21,6 @@ import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, mar
 import { itProgressiveDialogue, itProgressiveExercises, itProgressiveIoExercises, itProgressiveIoReading, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
-import { numberUnit } from './numbers-unit.js';
 import { measureTable } from './numbers-notes.js';
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 import { trenoDialogue, trenoExercises, trenoReadings, trenoVerbs } from './italian-treno.js';

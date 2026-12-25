@@ -5,7 +5,8 @@ import spanish from '../src/data/spanish.js';
 import italian from '../src/data/italian.js';
 import topicVocab from '../src/data/topic-vocab.js';
 import { CAL_RULES, WORDS } from '../src/data/calendar.js';
-import { toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
+import { esWords, toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
+import { ES_AGREE_NUMBERS, ES_NOUNS, MEASURE_GROUPS, NOTE_SENTENCES } from '../src/data/numbers-notes.js';
 import { rowSpeech, speechText } from '../src/speechText.js';
 import monologues from '../src/data/monologues.js';
 import { THEMES, hasWord } from '../src/data/themes.js';
@@ -140,5 +141,14 @@ if (cfg.numbers) {
     if (!lines.has(text)) numberItems.push({ text, voice: 'F', ...(lang === 'es' ? { verify: false } : {}) });
   }
 }
+
+// 數字單元（numbers-notes.js）：筆記例句、量詞句子（與畫面一樣去掉「/a」再念）
+for (const s of [...NOTE_SENTENCES, ...MEASURE_GROUPS.flatMap((g) => g.items)]) add(s[lang].replace(/\/a\b/g, ''), 'F');
+// 1000 以上：規則例子＋年份 1900–2030；其他千位數由瀏覽器朗讀
+const bigNumbers = new Set([...NUM_RULES[lang].thousands.examples, ...Array.from({ length: 131 }, (_, i) => 1900 + i)]);
+const extra = [...bigNumbers].map((n) => toWords(lang, n));
+// 陰陽性練習的答案（數字＋名詞，西文）
+if (lang === 'es') for (const n of ES_AGREE_NUMBERS) for (const noun of ES_NOUNS) extra.push(`${esWords(n, { noun: true, fem: noun.fem })} ${noun.w}`);
+for (const t of extra) if (!lines.has(t)) numberItems.push({ text: t, voice: 'F', verify: false });
 
 console.log(JSON.stringify({ lang, items: [...[...lines].map(([text, voice]) => ({ text, voice })), ...numberItems], dialogues }, null, 1));
