@@ -64,6 +64,7 @@ const VOICE_FIX = {
     millenovecentotrentasette: 'M',
     millenovecentonovantatré: 'M',
     duemilasei: 'M',
+    millenovecentotrentasei: 'M',
     'è in partenza': 'M',
     'Si sveglia alle sei.': 'M',
     vestirsi: 'M',
