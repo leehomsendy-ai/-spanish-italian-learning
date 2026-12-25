@@ -201,7 +201,7 @@ export const supermercatoVerbs = [
       },
       {
         title: '包裝量詞 Le confezioni（數量＋di＋名詞）',
-        headers: ['Italiano', '複數', '中文量詞', '常搭配', 'Español'],
+        headers: ['Italiano', '複數', '中文量詞', '常搭配', '西文對照'],
         rows: [
           ['una bottiglia di', 'bottiglie', '一瓶', 'vino, acqua, olio', 'una botella de'],
           ['una lattina di', 'lattine', '一罐（易開罐）', 'birra', 'una lata de'],
