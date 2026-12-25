@@ -6,6 +6,7 @@ export const MODULES = [
   { id: 'readings', label: '短文閱讀', sub: { es: 'Lecturas', it: 'Letture' }, icon: '📖' },
   { id: 'verbs', label: '動詞表', sub: { es: 'Verbos', it: 'Verbi' }, icon: '📋' },
   { id: 'numbers', label: '數字日期', sub: { es: 'Números y fechas', it: 'Numeri e date' }, icon: '🔢' },
+  { id: 'themes', label: '主題單字', sub: { es: 'Vocabulario', it: 'Vocabolario' }, icon: '🗂️' },
   { id: 'exercises', label: '互動題庫', sub: { es: 'Ejercicios', it: 'Esercizi' }, icon: '✏️' },
 ];
 

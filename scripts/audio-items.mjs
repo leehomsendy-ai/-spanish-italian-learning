@@ -5,8 +5,10 @@ import spanish from '../src/data/spanish.js';
 import italian from '../src/data/italian.js';
 import topicVocab from '../src/data/topic-vocab.js';
 import { CAL_RULES, WORDS } from '../src/data/calendar.js';
+import { toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
 import { rowSpeech, speechText } from '../src/speechText.js';
 import monologues from '../src/data/monologues.js';
+import { THEMES, hasWord } from '../src/data/themes.js';
 
 const lang = process.argv[2] || 'es';
 
@@ -15,29 +17,56 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2'],
-    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11'],
-    calendar: ['weather'],
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
+    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo'],
+    calendar: ['days', 'months', 'seasons', 'weather'],
+    numbers: true,
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v-num'],
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d8', 'it-p1'],
-    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11'],
-    calendar: ['weather'],
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2'],
+    // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
+    recordedDialogues: ['it-tr1'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14', 'it-r-io'],
+    calendar: ['days', 'months', 'seasons', 'weather'],
+    numbers: true,
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5'],
   },
 };
 
 // 角色性別 → 聲音（F／M：女聲／男聲；F2、M2：同一段有兩位同性別角色時，第二位用的聲音）
-const FEMALE = new Set(['Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana']);
+const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa']);
 
 const cfg = CONFIG[lang];
 const dialogues = [];
 const lines = new Map(); // text → voice
+// 女聲（西文 sharvard、義文 paola）念不清楚的句子，改用男聲
+const VOICE_FIX = {
+  es: {
+    'Va a Sevilla.': 'M',
+    'aterrizar': 'M',
+    'despegar': 'M',
+  },
+  it: {
+    'Si sveglia alle sei.': 'M',
+    vestirsi: 'M',
+    'Arriva alle cinque meno un quarto.': 'M',
+    "all'una e dieci": 'M',
+    'il bagaglio a mano': 'M',
+    'Il volo dodici ottantanove per Buenos Aires parte alle sedici e venti. Uscita cinque B.': 'M',
+    'Il volo zero sei quattro per Santiago parte alle dodici e zero cinque. Uscita tre A.': 'M',
+    'Parte alle sedici e venti.': 'M',
+    'la partenza': 'M',
+    'Parte alle dodici e un quarto.': 'M',
+    'Parte alle quindici e trentacinque.': 'M',
+    'Va a Siviglia.': 'M',
+    'alle cinque meno un quarto': 'M',
+  },
+};
 const add = (raw, voice) => {
   const text = raw && speechText(raw);
-  if (text && !lines.has(text)) lines.set(text, voice);
+  if (text && !lines.has(text)) lines.set(text, VOICE_FIX[lang]?.[text] || voice);
 };
 
 for (const id of cfg.dialogues) {
@@ -56,6 +85,12 @@ for (const id of cfg.dialogues) {
   for (const q of d.questions || []) add(q.a, 'F');
   for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
   dialogues.push({ id, lines: seq });
+}
+
+for (const id of cfg.recordedDialogues || []) {
+  const d = cfg.data.dialogues.find((x) => x.id === id);
+  for (const q of d.questions || []) add(q.a, 'F');
+  for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
 }
 
 // 一人獨白版：這個語言所有對話的獨白（每句＋整段音檔）
@@ -87,4 +122,23 @@ for (const cat of cfg.calendar) {
   for (const [p] of CAL_RULES[lang][cat].phrases) add(p, 'F');
 }
 
-console.log(JSON.stringify({ lang, items: [...lines].map(([text, voice]) => ({ text, voice })), dialogues }, null, 1));
+// 主題單字（西義對照）：這個語言那一欄的每個字
+// 義文女聲 paola 會把 aceto 念成 asciato，這個字改用男聲
+const THEME_VOICE = { "l'aceto": 'M' };
+for (const t of THEMES)
+  for (const w of t.words) {
+    const word = w[lang === 'es' ? 1 : 2];
+    if (hasWord(word)) add(word, THEME_VOICE[word] || 'F');
+  }
+
+// 數字 0–999：全部做成音檔（數量多，不逐一用 Whisper 檢查，事後抽樣）
+const numberItems = [];
+if (cfg.numbers) {
+  for (let n = 0; n <= 999; n++) {
+    const text = speechText(toWords(lang, n));
+    // 西文抽樣都正確，不逐一檢查；義文女聲偶爾念糊，逐一檢查並重做
+    if (!lines.has(text)) numberItems.push({ text, voice: 'F', ...(lang === 'es' ? { verify: false } : {}) });
+  }
+}
+
+console.log(JSON.stringify({ lang, items: [...[...lines].map(([text, voice]) => ({ text, voice })), ...numberItems], dialogues }, null, 1));
