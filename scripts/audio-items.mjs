@@ -26,18 +26,20 @@ const CONFIG = {
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2', 'it-sm1', 'it-sm2'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
-    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14', 'it-r-io'],
+    // 有整段課本原音，但沒有逐句錄音：逐句用合成語音
+    recordedTracks: ['it-sm1'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14', 'it-r-io', 'it-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5'],
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5', 'it-v-sm'],
   },
 };
 
 // 角色性別 → 聲音（F／M：女聲／男聲；F2、M2：同一段有兩位同性別角色時，第二位用的聲音）
-const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa']);
+const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa', 'Commessa', 'Cassiera', 'Fatima']);
 
 const cfg = CONFIG[lang];
 const dialogues = [];
@@ -85,7 +87,7 @@ for (const id of cfg.dialogues) {
   }
   for (const q of d.questions || []) add(q.a, 'F');
   for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
-  dialogues.push({ id, lines: seq });
+  if (!cfg.recordedTracks?.includes(id)) dialogues.push({ id, lines: seq });
 }
 
 for (const id of cfg.recordedDialogues || []) {
