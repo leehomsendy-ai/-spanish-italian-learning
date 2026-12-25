@@ -13,12 +13,16 @@
 import { itTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
+import { itReflexiveDialogues } from './reflexive-dialogues.js';
+import { itMeasureDialogues, itMeasureExercises, itMeasureReading } from './measures-stories.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
 import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable, reflexiveEndingsTable } from './italian-marina.js';
-import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
+import { itProgressiveDialogue, itProgressiveExercises, itProgressiveIoExercises, itProgressiveIoReading, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
+import { numberUnit } from './numbers-unit.js';
+import { measureTable } from './numbers-notes.js';
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 import { trenoDialogue, trenoExercises, trenoReadings, trenoVerbs } from './italian-treno.js';
 
@@ -542,6 +546,11 @@ italian.dialogues.push(...itTimeDialogues);
 italian.verbs = [...(italian.verbs || []), ...itReflexiveVerbs];
 italian.dialogues.push(itReflexiveDialogue);
 italian.readings.push(itReflexiveReading, itReflexiveReadingA2);
+italian.dialogues.push(...itReflexiveDialogues); // 依反身動詞短文改編的對話
+// 數量句子延伸：對話、短文、練習（見 measures-stories.js）
+italian.dialogues.push(...itMeasureDialogues);
+italian.readings.push(itMeasureReading);
+italian.exercises.push(...itMeasureExercises);
 italian.exercises.push(...itReflexiveExercises);
 
 // 主題：天氣（見 weather.js；句子部分取自課堂筆記）
@@ -572,11 +581,13 @@ italian.exercises.push(...marinaExercises);
 // 主題：現在進行式 stare＋gerundio（見 progressive.js）
 italian.verbs.push(...itProgressiveVerbs);
 italian.dialogues.push(itProgressiveDialogue);
-italian.readings.push(itProgressiveReading);
-italian.exercises.push(...itProgressiveExercises);
+italian.readings.push(itProgressiveReading, itProgressiveIoReading);
+italian.exercises.push(...itProgressiveExercises, ...itProgressiveIoExercises);
 
 // 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
 italian.verbs.push(...numberUnit.it.verbs);
+// 量詞筆記的雙語句子（見 numbers-notes.js）
+numberUnit.it.verbs[0].tables.push(measureTable('it'));
 italian.dialogues.push(...numberUnit.it.dialogues);
 italian.readings.push(...numberUnit.it.readings);
 italian.exercises.push(...numberUnit.it.exercises);

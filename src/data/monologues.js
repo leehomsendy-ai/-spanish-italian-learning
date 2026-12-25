@@ -4,18 +4,24 @@
  * 格式：{ [對話 id]: { speaker, voice: 'F'|'M', lines: [{ text, zh }] } }
  */
 
+import { travelMonologues } from './travel-announcements.js';
 import { progressiveMonologues } from './progressive.js';
 import { numberUnitMonologues } from './numbers-unit.js';
 import { trenoMonologue } from './italian-treno.js';
 import { supermercatoMonologue } from './italian-supermercato.js';
+import { reflexiveDialogueMonologues } from './reflexive-dialogues.js';
+import { measureMonologues } from './measures-stories.js';
 
 const L = (text, zh) => ({ text, zh });
 
 export default {
+  ...travelMonologues,
   ...progressiveMonologues,
   ...numberUnitMonologues,
   ...trenoMonologue,
   ...supermercatoMonologue,
+  ...reflexiveDialogueMonologues,
+  ...measureMonologues,
   // ---------------- 西班牙文 ----------------
   'es-d1': {
     speaker: 'Lucía',
@@ -347,15 +353,15 @@ export default {
     ],
   },
   'it-d7': {
-    speaker: 'Mei',
-    voice: 'F',
+    speaker: 'Luca',
+    voice: 'M',
     lines: [
-      L('Mi chiamo Mei. Mi sveglio alle sei, ma mi alzo alle sei e un quarto.', '我叫美。我六點醒來，但六點十五分才起床。'),
-      L('La mia scuola inizia alle sette e mezza, quindi non ho molto tempo.', '我的學校七點半開始，所以時間不多。'),
-      L('Prima mi faccio la doccia, poi mi vesto e faccio colazione.', '我先洗澡，然後穿衣服、吃早餐。'),
-      L('La sera sono stanca.', '晚上我很累。'),
-      L('Il sabato mi addormento sul divano alle dieci!', '星期六我十點就在沙發上睡著了！'),
-      L('Il mio amico Luca, invece, nel fine settimana si alza molto tardi e si diverte con gli amici.', '我的朋友 Luca 則是週末很晚起床，和朋友玩得很開心。'),
+      L('Mi chiamo Luca. Di solito mi alzo alle otto.', '我叫 Luca。我通常八點起床。'),
+      L('La mattina non mi faccio la doccia: me la faccio la sera.', '我早上不洗澡，晚上才洗。'),
+      L('Mi rado, mi metto la giacca e vado in ufficio.', '我刮鬍子、穿上外套，然後去辦公室。'),
+      L('Nel fine settimana mi alzo molto tardi e mi riposo.', '週末我很晚才起床，好好休息。'),
+      L('Il sabato sera esco con gli amici e mi diverto!', '星期六晚上我和朋友出去，玩得很開心！'),
+      L('La mia amica Mei, invece, si sveglia alle sei, perché la sua scuola inizia alle sette e mezza.', '我的朋友美則是六點就醒，因為她的學校七點半開始。'),
     ],
   },
   'it-w1': {

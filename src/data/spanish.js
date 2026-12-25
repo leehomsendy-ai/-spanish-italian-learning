@@ -26,9 +26,12 @@ import { travelDialogues, travelExercises, verbs } from './spanish-a1-travel.js'
 import { esTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { esReflexiveReadings } from './reflexive-readings.js';
+import { esReflexiveDialogues } from './reflexive-dialogues.js';
+import { esMeasureDialogues, esMeasureExercises, esMeasureReading } from './measures-stories.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
+import { estarPastExercises, estarPastVerbs } from './spanish-estar-pasado.js';
 import {
   esDiaryReading,
   esProgressiveDialogue,
@@ -39,8 +42,12 @@ import {
   esProgressiveReading,
   esProgressiveReading2,
   esProgressiveTables,
+  esProgressiveYoExercises,
+  esProgressiveYoReading,
 } from './progressive.js';
 
+import { numberUnit } from './numbers-unit.js';
+import { measureTable } from './numbers-notes.js';
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 
 import { announcementDialogues, announcementExercises } from './announcements.js';
@@ -676,6 +683,11 @@ spanish.exercises.push(...weatherExercises.es);
 
 // 主題短文：反身動詞（見 reflexive-readings.js）
 spanish.readings.push(...esReflexiveReadings);
+spanish.dialogues.push(...esReflexiveDialogues); // 依反身動詞短文改編的對話
+// 數量句子延伸：對話、短文、練習（見 measures-stories.js）
+spanish.dialogues.push(...esMeasureDialogues);
+spanish.readings.push(esMeasureReading);
+spanish.exercises.push(...esMeasureExercises);
 
 // 講義：Saber vs Conocer（見 spanish-saber-conocer.js）
 spanish.verbs = [...(spanish.verbs || []), ...saberConocerVerbs];
@@ -693,8 +705,8 @@ spanish.verbs = [...verbs, ...(spanish.verbs || [])];
 
 // 主題：現在進行式（投影片「現在進行式」；見 progressive.js）
 spanish.dialogues.push(esProgressiveDialogue, esProgressiveDialogue2);
-spanish.readings.push(esProgressiveReading, esProgressiveReading2, esDiaryReading);
-spanish.exercises.push(...esProgressiveExercises, ...esProgressiveExercises2);
+spanish.readings.push(esProgressiveReading, esProgressiveYoReading, esProgressiveReading2, esDiaryReading);
+spanish.exercises.push(...esProgressiveExercises, ...esProgressiveYoExercises, ...esProgressiveExercises2);
 {
   const v3 = spanish.verbs.find((v) => v.id === 'es-v3');
   v3.titleZh = '現在進行式（對話 7＋投影片）';
@@ -702,8 +714,13 @@ spanish.exercises.push(...esProgressiveExercises, ...esProgressiveExercises2);
   v3.tables.push(esProgressiveNotesTable);
 }
 
+// 動詞表：estar 過去式＋天氣（投影片「¿Qué tiempo hace hoy?」；見 spanish-estar-pasado.js）
+spanish.verbs.push(...estarPastVerbs);
+spanish.exercises.push(...estarPastExercises);
 // 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
 spanish.verbs.push(...numberUnit.es.verbs);
+// 量詞筆記的雙語句子（見 numbers-notes.js）
+numberUnit.es.verbs[0].tables.push(measureTable('es'));
 spanish.dialogues.push(...numberUnit.es.dialogues);
 spanish.readings.push(...numberUnit.es.readings);
 spanish.exercises.push(...numberUnit.es.exercises);
