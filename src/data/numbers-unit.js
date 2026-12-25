@@ -1567,3 +1567,99 @@ export const numberUnitMonologues = {
   ]
  }
 };
+
+/* ---------- 學習單第 8～10 頁：數量句子 Medidas ・ Misure、練習題（二）與解答 ---------- */
+
+const MED = [
+  // [中文問句, 西文問句, 義文問句, 中文回答, 西文回答, 義文回答, 用法]
+  ['電影院裡有多少人？', '¿Cuántas personas hay en el cine?', 'Quante persone ci sono al cinema?',
+    '電影院裡有 220 個人。', 'Hay doscientas veinte personas en el cine.', 'Ci sono duecentoventi persone al cinema.', 'hay ↔ ci sono'],
+  ['高雄到台北有幾公里？', '¿Cuántos kilómetros hay de Kaohsiung a Taipéi?', 'Quanti chilometri ci sono da Kaohsiung a Taipei?',
+    '高雄到台北有 360 公里。', 'De Kaohsiung a Taipéi hay trescientos sesenta kilómetros.', 'Da Kaohsiung a Taipei ci sono trecentosessanta chilometri.', 'hay ↔ ci sono（距離）'],
+  ['你體重多少？', '¿Cuánto pesas?', 'Quanto pesi?',
+    '我體重 51 公斤。', 'Yo peso cincuenta y un kilos.', 'Peso cinquantun chili.', 'pesar ↔ pesare'],
+  ['您要幾公斤草莓？', '¿Cuántos kilos de fresas quiere?', 'Quanti chili di fragole vuole?',
+    '我要一公斤的草莓。', 'Quiero un kilo de fresas.', 'Vorrei un chilo di fragole.', '重量'],
+  ['您要多少草莓？', '¿Cuántas fresas quiere?', 'Quante fragole vuole?',
+    '我要半公斤的草莓。', 'Quiero medio kilo de fresas.', 'Vorrei mezzo chilo di fragole.', '重量'],
+  ['這個有多重？', '¿Cuánto pesa?', 'Quanto pesa?',
+    '1.5 公斤／1 公斤 600 公克', 'un kilo y medio, un kilo y seiscientos gramos', 'un chilo e mezzo, un chilo e seicento grammi', '重量'],
+  ['馬德里到塞維亞要多久？', '¿Cuánto dura el viaje de Madrid a Sevilla?', 'Quanto dura il viaggio da Madrid a Siviglia?',
+    '馬德里到塞維亞要一個半小時。', 'El viaje de Madrid a Sevilla dura una hora y media.', "Il viaggio da Madrid a Siviglia dura un'ora e mezza.", 'durar ↔ durare'],
+  ['這把尺多長？', '¿Cuánto mide esta regla?', 'Quanto misura questo righello?',
+    '這把尺長 150 公分。', 'Esta regla mide ciento cincuenta centímetros.', 'Questo righello misura centocinquanta centimetri.', 'medir ↔ misurare'],
+  ['你多高？', '¿Cuánto mides?', 'Quanto sei alto?',
+    '我身高 158 公分。', 'Mido un metro cincuenta y ocho.', 'Sono alto un metro e cinquantotto.', 'medir ↔ essere alto/a'],
+  ['今天天氣怎麼樣？', '¿Qué tiempo hace hoy?', 'Che tempo fa oggi?',
+    '天氣很熱。現在幾度？', 'Hace mucho calor. ¿Cuántos grados hace?', 'Fa molto caldo. Quanti gradi ci sono?', 'grados ↔ gradi'],
+  ['María 發燒幾度？', '¿Cuántos grados tiene María?', 'Quanta febbre ha Maria?',
+    'María 發燒 39 度。', 'María tiene treinta y nueve grados.', 'Maria ha trentanove di febbre.', '體溫'],
+  ['您要幾公升的水？', '¿De cuántos litros quiere la botella de agua?', "Da quanti litri vuole la bottiglia d'acqua?",
+    '我要一瓶兩公升的水。', 'Quiero una botella de dos litros de agua.', "Vorrei una bottiglia d'acqua da due litri.", 'litros ↔ litri'],
+  ['馬德里有多少居民？', '¿Cuántos habitantes tiene Madrid?', 'Quanti abitanti ha Madrid?',
+    '馬德里有五百萬居民。', 'Madrid tiene cinco millones de habitantes.', 'Madrid ha cinque milioni di abitanti.', 'millones de ↔ milioni di'],
+];
+
+export const measureTables = {
+  es: {
+    title: '數量問答 Medidas（學習單第 8 頁＋問句）',
+    headers: ['問句', 'Pregunta', '回答', 'Español', '義文對照', '用法'],
+    rows: MED.map(([qz, qe, qi, az, ae, ai, k]) => [qz, qe, az, ae, `${qi} → ${ai}`, k]),
+    note: '問數量：¿Cuánto／Cuánta／Cuántos／Cuántas＋名詞? 要和名詞的陰陽性、單複數一致：¿Cuántas personas?、¿Cuántos kilómetros?。問體重、身高、時間直接用動詞：¿Cuánto pesas?、¿Cuánto mides?、¿Cuánto dura…?。文法小提醒：medio 前面不加 un（medio kilo）；hora 是陰性 → una hora y media；medir 是 e→i 變化：mido, mides, mide；身高也可說 Mido uno con cincuenta y ocho。西文 hace … grados ↔ 義文 ci sono … gradi；發燒 tener … grados ↔ avere … di febbre。筆記訂正：fress → fresas、gramss → gramos、Darar → Durar、Madid → Madrid、Knohsiung → Kaohsiung、kilometros／centimetros → kilómetros／centímetros、Mido un metro y cincuenta y ocho → Mido un metro cincuenta y ocho、Maria … grades → María … grados、agun → agua。',
+  },
+  it: {
+    title: 'Misure 數量問答（學習單第 8 頁＋問句）',
+    headers: ['問句', 'Domanda', '回答', 'Italiano', '西文對照', '用法'],
+    rows: MED.map(([qz, qe, qi, az, ae, ai, k]) => [qz, qi, az, ai, `${qe} → ${ae}`, k]),
+    note: '問數量：Quanto／Quanta／Quanti／Quante＋名詞? 要和名詞一致：Quante persone?、Quanti chilometri?。問體重、長度、時間：Quanto pesi?、Quanto misura?、Quanto dura…?；問身高：Quanto sei alto/a?；問發燒：Quanta febbre hai?。西義對照：y ↔ e；medio ↔ mezzo；una hora y media ↔ un’ora e mezza；身高 Mido… ↔ Sono alto/a…；hace … grados ↔ ci sono … gradi；發燒 tener … grados ↔ avere … di febbre；容量 de dos litros ↔ da due litri。',
+  },
+};
+
+const WORDBANK = 'hay／peso／de／dura／mide／mido／hace／tiene';
+const f = (n, sentence, ans, why) => ({ id: `es-med-f${n}`, level: 'A1', type: 'conjugation', sentence, verb: `選詞：${WORDBANK}`, answers: [ans], explain: `${ans}。${why}（學習單練習 F-${n}）` });
+const g = (n, prompt, ans, why) => ({ id: `es-med-g${n}`, level: 'A1', type: 'conjugation', sentence: `${prompt}：___`, verb: '寫出西文', answers: [ans], explain: `${ans}${why ? '（' + why + '）' : ''}。（學習單練習 G-${n}）` });
+const iI = (n, es, ans) => ({ id: `it-med-i${n}`, level: 'A1', type: 'conjugation', sentence: `ES ${es} → IT ___`, verb: '寫出義文', answers: Array.isArray(ans) ? ans : [ans], explain: `${Array.isArray(ans) ? ans[0] : ans}。（學習單練習 I-${n}）` });
+
+export const measureExercises = {
+  es: [
+    f(1, '___ doscientas veinte personas en el cine.', 'Hay', 'hay＝（某地）有……'),
+    f(2, 'Yo ___ cincuenta y un kilos.', 'peso', 'pesar 秤重：yo peso'),
+    f(3, 'Quiero un kilo ___ fresas.', 'de', '數量＋de＋名詞'),
+    f(4, 'El viaje de Madrid a Sevilla ___ una hora y media.', 'dura', 'durar 持續多久'),
+    f(5, 'De Kaohsiung a Taipéi ___ trescientos sesenta kilómetros.', 'hay', '距離也用 hay'),
+    f(6, 'Esta regla ___ ciento cincuenta centímetros.', 'mide', 'medir（e→i）：la regla mide'),
+    f(7, '___ un metro cincuenta y ocho.', 'Mido', 'medir：yo mido'),
+    f(8, '¿Cuántos grados ___?', 'hace', '天氣溫度：¿Cuántos grados hace?'),
+    f(9, 'María ___ treinta y nueve grados.', 'tiene', '發燒的體溫用 tener'),
+    g(1, '51 公斤（kilos）', 'cincuenta y un kilos', 'kilo 陽性'),
+    g(2, '1.5 公斤', 'un kilo y medio'),
+    g(3, '600 公克（gramos）', 'seiscientos gramos', 'gramo 陽性'),
+    g(4, '1.5 小時（hora）', 'una hora y media', 'hora 陰性'),
+    g(5, '39 度（grados）', 'treinta y nueve grados'),
+    g(6, '5.000.000 居民（habitantes）', 'cinco millones de habitantes'),
+    { id: 'es-med-h1', level: 'A1', type: 'reorder', words: ['Quiero', 'medio', 'kilo', 'de', 'fresas.'], zh: '我要半公斤的草莓。', explain: 'medio 前面不加 un。（學習單練習 H-1）' },
+    { id: 'es-med-h2', level: 'A1', type: 'reorder', words: ['Quiero', 'una', 'botella', 'de', 'dos', 'litros', 'de', 'agua.'], zh: '我要一瓶兩公升的水。', explain: 'una botella de dos litros de agua。（學習單練習 H-2）' },
+    { id: 'es-med-q1', level: 'A1', type: 'choice', prompt: '¿___ personas hay en el cine?', options: ['Cuántas', 'Cuántos', 'Cuánto'], answer: 0, explain: 'personas 是陰性複數：¿Cuántas personas…?' },
+    { id: 'es-med-q2', level: 'A1', type: 'choice', prompt: '¿___ habitantes tiene Madrid?', options: ['Cuántos', 'Cuántas', 'Cuánto'], answer: 0, explain: 'habitantes 是陽性複數：¿Cuántos habitantes…?' },
+    { id: 'es-med-q3', level: 'A1', type: 'choice', prompt: '「你多高？」', options: ['¿Cuánto mides?', '¿Cuánto pesas?', '¿Cuántos años tienes?'], answer: 0, explain: '身高用 medir：¿Cuánto mides? → Mido un metro cincuenta y ocho.；體重是 ¿Cuánto pesas?' },
+    { id: 'es-med-q4', level: 'A1', type: 'conjugation', sentence: '¿Cuánto ___ el viaje de Madrid a Sevilla? — Una hora y media.', verb: 'durar', answers: ['dura'], explain: '問「要多久」：¿Cuánto dura…?' },
+    { id: 'es-med-q5', level: 'A1', type: 'reorder', words: ['¿Cuántos', 'kilómetros', 'hay', 'de', 'Kaohsiung', 'a', 'Taipéi?'], zh: '高雄到台北有幾公里？', explain: '¿Cuántos＋名詞＋hay…? 問距離。' },
+    { id: 'es-med-h3', level: 'A1', type: 'reorder', words: ['Madrid', 'tiene', 'cinco', 'millones', 'de', 'habitantes.'], zh: '馬德里有五百萬居民。', explain: 'millones 後面接名詞要加 de。（學習單練習 H-3）' },
+  ],
+  it: [
+    { id: 'it-med-h1', level: 'A1', type: 'reorder', words: ['Vorrei', 'mezzo', 'chilo', 'di', 'fragole.'], zh: '我要半公斤的草莓。', explain: 'mezzo 前面不加 un。（學習單練習 H-1）' },
+    { id: 'it-med-h2', level: 'A1', type: 'reorder', words: ['Vorrei', 'una', 'bottiglia', "d'acqua", 'da', 'due', 'litri.'], zh: '我要一瓶兩公升的水。', explain: '義文的容量用 da：una bottiglia d’acqua da due litri（西文 de dos litros）。（學習單練習 H-2）' },
+    { id: 'it-med-h3', level: 'A1', type: 'reorder', words: ['Madrid', 'ha', 'cinque', 'milioni', 'di', 'abitanti.'], zh: '馬德里有五百萬居民。', explain: 'milioni 後面接名詞要加 di。（學習單練習 H-3）' },
+    iI(1, 'un kilo y medio', 'un chilo e mezzo'),
+    iI(2, 'una hora y media', ["un'ora e mezza", 'un’ora e mezza']),
+    iI(3, 'cinco millones de', 'cinque milioni di'),
+    iI(4, 'Hace mucho calor.', 'Fa molto caldo.'),
+    { id: 'it-med-q1', level: 'A1', type: 'choice', prompt: '___ persone ci sono al cinema?', options: ['Quante', 'Quanti', 'Quanto'], answer: 0, explain: 'persone 是陰性複數：Quante persone…?' },
+    { id: 'it-med-q2', level: 'A1', type: 'choice', prompt: '___ abitanti ha Madrid?', options: ['Quanti', 'Quante', 'Quanto'], answer: 0, explain: 'abitanti 是陽性複數：Quanti abitanti…?' },
+    { id: 'it-med-q3', level: 'A1', type: 'choice', prompt: '「你多高？」', options: ['Quanto sei alto?', 'Quanto misuri?', 'Quanti anni hai?'], answer: 0, explain: '義文問身高用 essere alto/a：Quanto sei alto/a? → Sono alto/a un metro e cinquantotto.' },
+    { id: 'it-med-q4', level: 'A1', type: 'conjugation', sentence: 'Quanta febbre ___ Maria? — Ha trentanove di febbre.', verb: 'avere', answers: ['ha'], explain: '發燒用 avere：Quanta febbre ha?（febbre 是陰性單數 → quanta）' },
+    { id: 'it-med-q5', level: 'A1', type: 'reorder', words: ['Quanti', 'chilometri', 'ci', 'sono', 'da', 'Kaohsiung', 'a', 'Taipei?'], zh: '高雄到台北有幾公里？', explain: 'Quanti＋名詞＋ci sono…? 問距離。' },
+    { id: 'it-med-x1', level: 'A1', type: 'choice', prompt: '「我身高 158 公分。」（女生說）', options: ['Sono alta un metro e cinquantotto.', 'Misuro un metro cinquantotto.', 'Ho un metro e cinquantotto.'], answer: 0, explain: '義文說身高用 essere alto/a：女生 Sono alta…；西文才用 Mido…。' },
+    { id: 'it-med-x2', level: 'A1', type: 'choice', prompt: '「María 發燒 39 度。」', options: ['Maria ha trentanove di febbre.', 'Maria è trentanove gradi.', 'Maria fa trentanove gradi.'], answer: 0, explain: '發燒用 avere … di febbre（西文 tener … grados）。' },
+  ],
+};

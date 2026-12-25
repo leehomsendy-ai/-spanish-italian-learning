@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import manifest from '../data/audio-manifest.json';
+import generated from '../data/audio-manifest.json';
+import recorded from '../data/audio-manifest-recorded.json';
 import { audioKey, speechText } from '../speechText.js';
+
+// 真人錄音（從課本原音切出來的）優先於語音合成
+const manifest = { ...generated, ...recorded };
 
 const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
 const canAudio = typeof window !== 'undefined' && typeof window.Audio !== 'undefined';
@@ -59,20 +63,21 @@ export function useSpeech() {
     setSpeakingId(null);
   }, []);
 
-  /** items: [{ id, text }]，依序念完 */
+  /** items: [{ id, text, lang?, gap? }]，依序念完；lang 可逐句指定（西義交替），gap＝念完後停頓毫秒 */
   const speakSequence = useCallback(
     (items, lang, rate = 1) => {
       if (items.length === 0) return;
       synth?.cancel();
       audioEl.current?.pause();
       const my = ++token.current;
-      const voice = pickVoice(voices, lang);
+      const voiceFor = (l) => pickVoice(voices, l);
 
-      const tts = (text, done) => {
+      const tts = (text, done, l = lang) => {
         if (!synth) return done();
         const u = new SpeechSynthesisUtterance(speechText(text));
-        u.lang = lang;
+        u.lang = l;
         u.rate = rate;
+        const voice = voiceFor(l);
         if (voice) u.voice = voice;
         u.onend = u.onerror = done;
         synth.speak(u);
@@ -87,10 +92,12 @@ export function useSpeech() {
         const next = () => {
           if (finished) return;
           finished = true;
-          step(i + 1);
+          if (item.gap) setTimeout(() => step(i + 1), item.gap);
+          else step(i + 1);
         };
-        const src = canAudio && audioUrl(item.text, lang);
-        if (!src) return tts(item.text, next);
+        const l = item.lang || lang;
+        const src = canAudio && audioUrl(item.text, l);
+        if (!src) return tts(item.text, next, l);
 
         if (!audioEl.current) audioEl.current = new Audio();
         const a = audioEl.current;
@@ -98,7 +105,7 @@ export function useSpeech() {
         const fallback = () => {
           if (fellBack || finished || token.current !== my) return;
           fellBack = true;
-          tts(item.text, next);
+          tts(item.text, next, l);
         };
         a.onended = next;
         a.onerror = fallback;

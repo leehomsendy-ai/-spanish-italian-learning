@@ -51,11 +51,13 @@ export default function Dialogues({ data, level, speech, rate, setRate }) {
       <Card className="overflow-hidden">
         <div className="flex flex-wrap items-start justify-between gap-3 border-b border-[var(--border)] px-5 py-4">
           <div>
-            <div className="mb-1 flex items-center gap-2">
+            <div className="mb-1 flex flex-wrap items-center gap-2">
               <LevelBadge level={dialogue.level} />
               <span className="text-xs text-[var(--muted)]">情境：{dialogue.scene}</span>
               {dialogue.source && (
-                <span className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">📄 講義</span>
+                <span className="rounded bg-[var(--surface-2)] px-1.5 py-0.5 text-[11px] text-[var(--muted)]">
+                  {dialogue.source.startsWith('改編') ? `📖 ${dialogue.source}` : '📄 講義'}
+                </span>
               )}
             </div>
             <h2 className="text-lg font-bold">{dialogue.title}</h2>
