@@ -4,6 +4,7 @@
  * 格式：{ [對話 id]: { speaker, voice: 'F'|'M', lines: [{ text, zh }] } }
  */
 
+import { travelMonologues } from './travel-announcements.js';
 import { progressiveMonologues } from './progressive.js';
 import { numberUnitMonologues } from './numbers-unit.js';
 import { trenoMonologue } from './italian-treno.js';
@@ -13,6 +14,7 @@ import { measureMonologues } from './measures-stories.js';
 const L = (text, zh) => ({ text, zh });
 
 export default {
+  ...travelMonologues,
   ...progressiveMonologues,
   ...numberUnitMonologues,
   ...trenoMonologue,

@@ -17,7 +17,7 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
     readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
@@ -25,7 +25,7 @@ const CONFIG = {
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
     readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14'],
@@ -41,8 +41,29 @@ const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giuli
 const cfg = CONFIG[lang];
 const dialogues = [];
 const lines = new Map(); // text → voice
-// 女聲 paola 念不清楚的句子，改用男聲
-const VOICE_FIX = { it: { 'Si sveglia alle sei.': 'M', vestirsi: 'M' } };
+// 女聲（西文 sharvard、義文 paola）念不清楚的句子，改用男聲
+const VOICE_FIX = {
+  es: {
+    'Va a Sevilla.': 'M',
+    'aterrizar': 'M',
+    'despegar': 'M',
+  },
+  it: {
+    'Si sveglia alle sei.': 'M',
+    vestirsi: 'M',
+    'Arriva alle cinque meno un quarto.': 'M',
+    "all'una e dieci": 'M',
+    'il bagaglio a mano': 'M',
+    'Il volo dodici ottantanove per Buenos Aires parte alle sedici e venti. Uscita cinque B.': 'M',
+    'Il volo zero sei quattro per Santiago parte alle dodici e zero cinque. Uscita tre A.': 'M',
+    'Parte alle sedici e venti.': 'M',
+    'la partenza': 'M',
+    'Parte alle dodici e un quarto.': 'M',
+    'Parte alle quindici e trentacinque.': 'M',
+    'Va a Siviglia.': 'M',
+    'alle cinque meno un quarto': 'M',
+  },
+};
 const add = (raw, voice) => {
   const text = raw && speechText(raw);
   if (text && !lines.has(text)) lines.set(text, VOICE_FIX[lang]?.[text] || voice);
