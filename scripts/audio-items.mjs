@@ -47,11 +47,18 @@ const lines = new Map(); // text → voice
 // 女聲（西文 sharvard、義文 paola）念不清楚的句子，改用男聲
 const VOICE_FIX = {
   es: {
+    'un bote de': 'M',
     'Va a Sevilla.': 'M',
     'aterrizar': 'M',
     'despegar': 'M',
   },
   it: {
+    'tessera': 'M',
+    'resto': 'M',
+    'le ciliegie': 'M',
+    "l'olio": 'M',
+    'i fagioli': 'M',
+    'sei lattine': 'M',
     'è in partenza': 'M',
     'Si sveglia alle sei.': 'M',
     vestirsi: 'M',
