@@ -509,7 +509,7 @@ export const esProgressiveMonologue2 = {
 
 /** 〈Un sábado por la tarde〉改成主詞 yo：家人做的事都換成「我」來做 */
 export const esProgressiveYoReading = {
-  id: 'es-r12',
+  id: 'es-r-yo',
   level: 'A1',
   theme: '進行式',
   source: '改寫練習：Un sábado por la tarde',
@@ -603,7 +603,7 @@ export const esProgressiveYoExercises = [
 
 /** 〈In questo momento〉改成主詞 io：鄰居做的事都換成「我」在不同時間做 */
 export const itProgressiveIoReading = {
-  id: 'it-r12',
+  id: 'it-r-io',
   level: 'A1',
   theme: '進行式',
   source: '改寫練習：In questo momento',
