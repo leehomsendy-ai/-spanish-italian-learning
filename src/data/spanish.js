@@ -27,6 +27,7 @@ import { esTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { esReflexiveReadings } from './reflexive-readings.js';
 import { esReflexiveDialogues } from './reflexive-dialogues.js';
+import { esMeasureDialogues, esMeasureExercises, esMeasureReading } from './measures-stories.js';
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
@@ -678,6 +679,10 @@ spanish.exercises.push(...weatherExercises.es);
 // 主題短文：反身動詞（見 reflexive-readings.js）
 spanish.readings.push(...esReflexiveReadings);
 spanish.dialogues.push(...esReflexiveDialogues); // 依反身動詞短文改編的對話
+// 數量句子延伸：對話、短文、練習（見 measures-stories.js）
+spanish.dialogues.push(...esMeasureDialogues);
+spanish.readings.push(esMeasureReading);
+spanish.exercises.push(...esMeasureExercises);
 
 // 講義：Saber vs Conocer（見 spanish-saber-conocer.js）
 spanish.verbs = [...(spanish.verbs || []), ...saberConocerVerbs];

@@ -17,18 +17,18 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-rd1', 'es-rd2'],
-    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
+    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
     verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v-num'],
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
-    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
     verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5'],
@@ -36,7 +36,7 @@ const CONFIG = {
 };
 
 // 角色性別 → 聲音（F／M：女聲／男聲；F2、M2：同一段有兩位同性別角色時，第二位用的聲音）
-const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin']);
+const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa']);
 
 const cfg = CONFIG[lang];
 const dialogues = [];

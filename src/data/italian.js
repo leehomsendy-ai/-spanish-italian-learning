@@ -14,6 +14,7 @@ import { itTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
 import { itReflexiveDialogues } from './reflexive-dialogues.js';
+import { itMeasureDialogues, itMeasureExercises, itMeasureReading } from './measures-stories.js';
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
 import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable, reflexiveEndingsTable } from './italian-marina.js';
@@ -543,6 +544,10 @@ italian.verbs = [...(italian.verbs || []), ...itReflexiveVerbs];
 italian.dialogues.push(itReflexiveDialogue);
 italian.readings.push(itReflexiveReading, itReflexiveReadingA2);
 italian.dialogues.push(...itReflexiveDialogues); // 依反身動詞短文改編的對話
+// 數量句子延伸：對話、短文、練習（見 measures-stories.js）
+italian.dialogues.push(...itMeasureDialogues);
+italian.readings.push(itMeasureReading);
+italian.exercises.push(...itMeasureExercises);
 italian.exercises.push(...itReflexiveExercises);
 
 // 主題：天氣（見 weather.js；句子部分取自課堂筆記）
