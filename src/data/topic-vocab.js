@@ -9,6 +9,7 @@ import { weatherVocab } from './weather.js';
 import { sapereConoscereVocab } from './italian-sapere-conoscere.js';
 import { progressiveVocab } from './progressive.js';
 import { trenoVocab } from './italian-treno.js';
+import { supermercadoVocab } from './spanish-supermercado.js';
 import { supermercatoVocab } from './italian-supermercato.js';
 import { announcementVocab } from './announcements.js';
 
@@ -19,6 +20,7 @@ export default {
   ...sapereConoscereVocab,
   ...progressiveVocab,
   ...trenoVocab,
+  ...supermercadoVocab,
   ...supermercatoVocab,
   ...announcementVocab,
   'es-d1': [

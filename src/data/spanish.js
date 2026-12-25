@@ -31,6 +31,7 @@ import { esMeasureDialogues, esMeasureExercises, esMeasureReading } from './meas
 import { saberConocerExercises, saberConocerVerbs } from './spanish-saber-conocer.js';
 import { imperativeExercises, spanishImperativeVerbs } from './verb-tables-extra.js';
 import { spanishReflexiveExercises, spanishReflexiveVerbs } from './spanish-reflexivos.js';
+import { supermercadoDialogues, supermercadoExercises, supermercadoReading, supermercadoVerbs } from './spanish-supermercado.js';
 import { estarPastExercises, estarPastVerbs } from './spanish-estar-pasado.js';
 import {
   esDiaryReading,
@@ -49,6 +50,7 @@ import {
 import { measureTable } from './numbers-notes.js';
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 
+import { handoutVerbs } from './handout-announcements.js';
 import { announcementDialogues, announcementExercises } from './announcements.js';
 
 const spanish = {
@@ -730,5 +732,12 @@ spanish.exercises.push(...measureExercises.es);
 // 機場與火車站廣播（見 announcements.js）
 spanish.dialogues.push(...announcementDialogues.es);
 spanish.exercises.push(...announcementExercises.es);
+spanish.verbs.push(...handoutVerbs.es);
+
+// 超市購物：數量與量詞（義文超市單元的西文版；見 spanish-supermercado.js）
+spanish.dialogues.push(...supermercadoDialogues);
+spanish.readings.push(supermercadoReading);
+spanish.verbs.push(...supermercadoVerbs);
+spanish.exercises.push(...supermercadoExercises);
 
 export default spanish;
