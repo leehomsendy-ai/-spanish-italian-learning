@@ -5,7 +5,8 @@ import spanish from '../src/data/spanish.js';
 import italian from '../src/data/italian.js';
 import topicVocab from '../src/data/topic-vocab.js';
 import { CAL_RULES, WORDS } from '../src/data/calendar.js';
-import { toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
+import { esWords, toWords, RULES as NUM_RULES } from '../src/data/numbers.js';
+import { ES_AGREE_NUMBERS, ES_NOUNS, MEASURE_GROUPS, NOTE_SENTENCES } from '../src/data/numbers-notes.js';
 import { rowSpeech, speechText } from '../src/speechText.js';
 import monologues from '../src/data/monologues.js';
 import { THEMES, hasWord } from '../src/data/themes.js';
@@ -17,32 +18,69 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
-    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2'],
+    readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v-num'],
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v8', 'es-v-num'],
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2', 'it-sm1', 'it-sm2'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
-    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14'],
+    // 有整段課本原音，但沒有逐句錄音：逐句用合成語音
+    recordedTracks: ['it-sm1'],
+    readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14', 'it-r-io', 'it-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5'],
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5', 'it-v-sm'],
   },
 };
 
 // 角色性別 → 聲音（F／M：女聲／男聲；F2、M2：同一段有兩位同性別角色時，第二位用的聲音）
-const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa']);
+const FEMALE = new Set(['Megafonía', 'Altoparlante', 'Sofía', 'Carmen', 'Giulia', 'Viajera', 'Viaggiatrice', 'Impiegata', 'Médica', 'Farmacista', 'Señora', 'Clienta', 'Dependienta', 'Marta', 'Mamá', 'Lucía', 'Recepcionista', 'Mei', 'Ana', 'Francesca', 'Marina', 'Chiara', 'Lin', 'Dottoressa', 'Commessa', 'Cassiera', 'Fatima']);
 
 const cfg = CONFIG[lang];
 const dialogues = [];
 const lines = new Map(); // text → voice
-// 女聲 paola 念不清楚的句子，改用男聲
-const VOICE_FIX = { it: { 'Si sveglia alle sei.': 'M', vestirsi: 'M' } };
+// 女聲（西文 sharvard、義文 paola）念不清楚的句子，改用男聲
+const VOICE_FIX = {
+  es: {
+    'un bote de': 'M',
+    'Va a Sevilla.': 'M',
+    'aterrizar': 'M',
+    'despegar': 'M',
+  },
+  it: {
+    'tessera': 'M',
+    'resto': 'M',
+    'le ciliegie': 'M',
+    "l'olio": 'M',
+    'i fagioli': 'M',
+    'sei lattine': 'M',
+    milleuno: 'M',
+    millenovecentotré: 'M',
+    millenovecentotrentasette: 'M',
+    millenovecentonovantatré: 'M',
+    duemilasei: 'M',
+    millenovecentotrentasei: 'M',
+    'è in partenza': 'M',
+    'Si sveglia alle sei.': 'M',
+    vestirsi: 'M',
+    'Arriva alle cinque meno un quarto.': 'M',
+    "all'una e dieci": 'M',
+    'il bagaglio a mano': 'M',
+    'Il volo dodici ottantanove per Buenos Aires parte alle sedici e venti. Uscita cinque B.': 'M',
+    'Il volo zero sei quattro per Santiago parte alle dodici e zero cinque. Uscita tre A.': 'M',
+    'Parte alle sedici e venti.': 'M',
+    'la partenza': 'M',
+    'Parte alle dodici e un quarto.': 'M',
+    'Parte alle quindici e trentacinque.': 'M',
+    'Va a Siviglia.': 'M',
+    'alle cinque meno un quarto': 'M',
+  },
+};
 const add = (raw, voice) => {
   const text = raw && speechText(raw);
   if (text && !lines.has(text)) lines.set(text, VOICE_FIX[lang]?.[text] || voice);
@@ -63,7 +101,7 @@ for (const id of cfg.dialogues) {
   }
   for (const q of d.questions || []) add(q.a, 'F');
   for (const [, items] of topicVocab[id] || []) for (const [w] of items) add(w, 'F');
-  dialogues.push({ id, lines: seq });
+  if (!cfg.recordedTracks?.includes(id)) dialogues.push({ id, lines: seq });
 }
 
 for (const id of cfg.recordedDialogues || []) {
@@ -119,5 +157,14 @@ if (cfg.numbers) {
     if (!lines.has(text)) numberItems.push({ text, voice: 'F', ...(lang === 'es' ? { verify: false } : {}) });
   }
 }
+
+// 數字單元（numbers-notes.js）：筆記例句、量詞句子（與畫面一樣去掉「/a」再念）
+for (const s of [...NOTE_SENTENCES, ...MEASURE_GROUPS.flatMap((g) => g.items)]) add(s[lang].replace(/\/a\b/g, ''), 'F');
+// 1000 以上：規則例子＋年份 1900–2030；其他千位數由瀏覽器朗讀
+const bigNumbers = new Set([...NUM_RULES[lang].thousands.examples, ...Array.from({ length: 131 }, (_, i) => 1900 + i)]);
+const extra = [...bigNumbers].map((n) => toWords(lang, n));
+// 陰陽性練習的答案（數字＋名詞，西文）
+if (lang === 'es') for (const n of ES_AGREE_NUMBERS) for (const noun of ES_NOUNS) extra.push(`${esWords(n, { noun: true, fem: noun.fem })} ${noun.w}`);
+for (const t of extra) if (!lines.has(t)) numberItems.push({ text: t, voice: VOICE_FIX[lang]?.[t] || 'F', verify: false });
 
 console.log(JSON.stringify({ lang, items: [...[...lines].map(([text, voice]) => ({ text, voice })), ...numberItems], dialogues }, null, 1));

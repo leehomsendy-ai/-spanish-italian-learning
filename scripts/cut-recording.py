@@ -28,5 +28,7 @@ for i, ((a, b), text) in enumerate(zip(SEGMENTS, lines), 1):
 full = f'rec-{DID}-full.mp3'
 subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', SRC, '-ac', '1', '-ar', '22050', '-b:a', '64k', os.path.join(out_dir, full)], check=True)
 man[f'dialogue|{DID}'] = f'audio/{LANG}/{full}'
-json.dump(man, open('src/data/audio-manifest-recorded.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+MAN = 'src/data/audio-manifest-recorded.json'
+kept = {k: v for k, v in json.load(open(MAN, encoding='utf-8')).items() if DID not in v}  # 保留其他段落（例如 it-sm1 整段音檔）
+json.dump({**kept, **man}, open('src/data/audio-manifest-recorded.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('cut', len(SEGMENTS), 'lines + full track')

@@ -18,13 +18,15 @@ import { itMeasureDialogues, itMeasureExercises, itMeasureReading } from './meas
 import { dueRuoteDialogue, sapereConoscereExercises, sapereConoscereVerbs } from './italian-sapere-conoscere.js';
 import { italianPresentExercises, italianPresentVerbs } from './verb-tables-extra.js';
 import { marinaExercises, marinaIoExercises, marinaIoReading, marinaReading, marinaSummaryTable, marinaVerbTable, reflexiveEndingsTable } from './italian-marina.js';
-import { itProgressiveDialogue, itProgressiveExercises, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
+import { itProgressiveDialogue, itProgressiveExercises, itProgressiveIoExercises, itProgressiveIoReading, itProgressiveReading, itProgressiveVerbs } from './progressive.js';
 import { itReflexiveDialogue, itReflexiveExercises, itReflexiveReading, itReflexiveVerbs } from './italian-riflessivi.js';
 
+import { measureTable } from './numbers-notes.js';
 import { measureExercises, measureTables, numberUnit } from './numbers-unit.js';
 import { trenoDialogue, trenoExercises, trenoReadings, trenoVerbs } from './italian-treno.js';
 
 import { announcementDialogues, announcementExercises } from './announcements.js';
+import { supermercatoDialogue, supermercatoDialogue2, supermercatoExercises, supermercatoReading, supermercatoVerbs } from './italian-supermercato.js';
 
 const italian = {
   meta: {
@@ -578,11 +580,13 @@ italian.exercises.push(...marinaExercises);
 // 主題：現在進行式 stare＋gerundio（見 progressive.js）
 italian.verbs.push(...itProgressiveVerbs);
 italian.dialogues.push(itProgressiveDialogue);
-italian.readings.push(itProgressiveReading);
-italian.exercises.push(...itProgressiveExercises);
+italian.readings.push(itProgressiveReading, itProgressiveIoReading);
+italian.exercises.push(...itProgressiveExercises, ...itProgressiveIoExercises);
 
 // 數字與數量單位（西語同樂會 第4、7集＋課堂筆記；另一個工作階段的內容，見 numbers-unit.js）
 italian.verbs.push(...numberUnit.it.verbs);
+// 量詞筆記的雙語句子（見 numbers-notes.js）
+numberUnit.it.verbs[0].tables.push(measureTable('it'));
 italian.dialogues.push(...numberUnit.it.dialogues);
 italian.readings.push(...numberUnit.it.readings);
 italian.exercises.push(...numberUnit.it.exercises);
@@ -599,5 +603,11 @@ italian.exercises.push(...trenoExercises);
 // 機場與火車站廣播（見 announcements.js）
 italian.dialogues.push(...announcementDialogues.it);
 italian.exercises.push(...announcementExercises.it);
+
+// 超市購物：數量與量詞（課本 Unità 7 Al supermercato＋講義；見 italian-supermercato.js）
+italian.dialogues.push(supermercatoDialogue, supermercatoDialogue2);
+italian.readings.push(supermercatoReading);
+italian.verbs.push(...supermercatoVerbs);
+italian.exercises.push(...supermercatoExercises);
 
 export default italian;
