@@ -50,6 +50,7 @@ const VOICE_FIX = {
     'despegar': 'M',
   },
   it: {
+    'è in partenza': 'M',
     'Si sveglia alle sei.': 'M',
     vestirsi: 'M',
     'Arriva alle cinque meno un quarto.': 'M',
