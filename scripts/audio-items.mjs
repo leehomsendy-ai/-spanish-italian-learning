@@ -18,7 +18,7 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2', 'es-sm1', 'es-sm2'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-an6', 'es-ad3', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2', 'es-sm1', 'es-sm2'],
     readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo', 'es-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
@@ -26,7 +26,7 @@ const CONFIG = {
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2', 'it-sm1', 'it-sm2'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-an6', 'it-ad3', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2', 'it-sm1', 'it-sm2'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
     // 有整段課本原音，但沒有逐句錄音：逐句用合成語音
@@ -80,6 +80,9 @@ const VOICE_FIX = {
     'Parte alle dodici e un quarto.': 'M',
     'Parte alle quindici e trentacinque.': 'M',
     'Va a Siviglia.': 'M',
+    'Va a Salamanca.': 'M',
+    'Scusi.': 'M',
+    'ritirare i bagagli': 'M',
     'alle cinque meno un quarto': 'M',
   },
 };

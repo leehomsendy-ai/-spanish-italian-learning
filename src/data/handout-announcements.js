@@ -4,6 +4,8 @@
  * 每列：[西文, 義文, 中文, 詞性（只有單字表有）]。例句文字與 travel-announcements.js 相同，共用同一個音檔。
  */
 
+import { MESSAGE_ROWS } from './travel-messages.js';
+
 const AIRPORT = [
   ['Última llamada para el vuelo I B tres cuatro cinco con destino a Madrid.', 'Ultima chiamata per il volo I B tre quattro cinco con destinazione Madrid.', '飛往馬德里的 IB 345 號班機最後登機廣播。'],
   ['Por favor, diríjanse a la puerta de embarque B doce con su tarjeta de embarque y pasaporte en mano.', "Siete pregati di recarvi all'uscita B dodici con la carta d'imbarco e il passaporto alla mano.", '請手持您的登機證與護照前往 B12 登機門。'],
@@ -105,6 +107,7 @@ const build = (lang) => {
         sentences('機場廣播例句', AIRPORT, lang === 'es' ? 'diríjanse 來自 dirigirse（前往），dirigir → dirigirse。' : undefined),
         sentences('車站廣播例句', STATION, lang === 'es' ? 'el andén＝人站立的「月台」；la vía＝火車行駛的「軌道」。' : '西文分 andén（月台）和 vía（軌道），義文都說 binario。'),
         sentences('誤點與停駛廣播例句', INCIDENTS),
+        sentences('課本聽力 PISTA 16–47（8 段）', MESSAGE_ROWS),
         sentences('廣播常見句型', PATTERNS),
         sentences('常見搭配與短句', PHRASES),
         {

@@ -6,6 +6,7 @@
  */
 
 import { travelDialogues, travelExercises, travelVocab } from './travel-announcements.js';
+import { messageDialogues, messageExercises, messageVocab } from './travel-messages.js';
 
 export const announcementDialogues = {
   es: [
@@ -57,6 +58,7 @@ export const announcementDialogues = {
       ],
     },
     ...travelDialogues.es,
+    ...messageDialogues.es,
   ],
   it: [
     {
@@ -106,11 +108,13 @@ export const announcementDialogues = {
       ],
     },
     ...travelDialogues.it,
+    ...messageDialogues.it,
   ],
 };
 
 export const announcementVocab = {
   ...travelVocab,
+  ...messageVocab,
   'es-an1': [
     ['火車站廣播 En la estación', [
       ['la vía / el andén', '軌道／月台'],
@@ -169,6 +173,7 @@ export const announcementExercises = {
     { id: 'es-an-e5', level: 'A2', type: 'choice', prompt: '「Disculpen las molestias.」的意思是：', options: ['造成不便，敬請見諒。', '請勿越過黃線。', '請上車。'], answer: 0, explain: '誤點、更改時常聽到的道歉句。' },
     { id: 'es-an-e6', level: 'A2', type: 'reorder', words: ['El', 'tren', 'circula', 'con', 'un', 'retraso', 'de', 'quince', 'minutos.'], zh: '列車誤點 15 分鐘。', explain: 'circular con un retraso de…＝誤點……' },
     ...travelExercises.es,
+    ...messageExercises.es,
   ],
   it: [
     { id: 'it-an-e1', level: 'A2', type: 'choice', prompt: '廣播：«Il treno proveniente da Firenze…» 這班車是：', options: ['從佛羅倫斯開來的', '開往佛羅倫斯的', '在佛羅倫斯停駛的'], answer: 0, explain: 'proveniente da＝從……來；per…＝開往……' },
@@ -178,5 +183,6 @@ export const announcementExercises = {
     { id: 'it-an-e5', level: 'A2', type: 'choice', prompt: '「Ultima chiamata per il volo per Taipei」是：', options: ['飛往台北班機的最後登機廣播', '從台北來的班機延誤', '台北班機取消'], answer: 0, explain: 'ultima chiamata＝最後登機廣播。' },
     { id: 'it-an-e6', level: 'A2', type: 'reorder', words: ['Il', 'treno', 'è', 'in', 'partenza', 'dal', 'binario', 'dodici.'], zh: '火車即將從 12 號月台出發。', explain: 'in partenza dal binario…＝即將從……月台出發。' },
     ...travelExercises.it,
+    ...messageExercises.it,
   ],
 };
