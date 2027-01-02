@@ -18,15 +18,15 @@ const CONFIG = {
   es: {
     data: spanish,
     // 講義「西文A1旅遊對話」（塞維亞）＋ 天氣
-    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-an6', 'es-ad3', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2', 'es-sm1', 'es-sm2'],
+    dialogues: ['es-t1', 'es-t2', 'es-t3', 'es-t4', 'es-t5', 'es-t6', 'es-t7', 'es-w1', 'es-p1', 'es-p2', 'es-num1', 'es-num2', 'es-an1', 'es-an2', 'es-an3', 'es-an4', 'es-an5', 'es-ad1', 'es-ad2', 'es-an6', 'es-ad3', 'es-rd1', 'es-rd2', 'es-mz1', 'es-mz2', 'es-sm1', 'es-sm2', 'es-sv1', 'es-sv2', 'es-sv3', 'es-sv4', 'es-pt1', 'es-pt2'],
     readings: ['es-r6', 'es-r7', 'es-r8', 'es-r9', 'es-r10', 'es-r11', 'es-r12', 'es-r-yo', 'es-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v8', 'es-v-num', 'es-v-sm', 'es-v-an'],
+    verbs: ['es-v1', 'es-v2', 'es-v3', 'es-v4', 'es-v5', 'es-v6', 'es-v7', 'es-v8', 'es-v-num', 'es-v-sm', 'es-v-an', 'es-v-tr'],
   },
   it: {
     data: italian,
-    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-an6', 'it-ad3', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2', 'it-sm1', 'it-sm2'],
+    dialogues: ['it-w1', 'it-d7', 'it-d8', 'it-p1', 'it-num1', 'it-num2', 'it-an1', 'it-an2', 'it-an3', 'it-an4', 'it-an5', 'it-ad1', 'it-ad2', 'it-an6', 'it-ad3', 'it-rd1', 'it-rd2', 'it-rd3', 'it-rd4', 'it-mz1', 'it-mz2', 'it-sm1', 'it-sm2', 'it-sv1', 'it-sv2', 'it-sv3', 'it-sv4', 'it-pt1', 'it-pt2'],
     // 對話本身用真人錄音（audio-manifest-recorded.json），這裡只合成問答解答與字彙
     recordedDialogues: ['it-tr1'],
     // 有整段課本原音，但沒有逐句錄音：逐句用合成語音
@@ -34,7 +34,7 @@ const CONFIG = {
     readings: ['it-r7', 'it-r6', 'it-r8', 'it-r9', 'it-r10', 'it-r11', 'it-r12', 'it-r13', 'it-r14', 'it-r-io', 'it-sm-r1'],
     calendar: ['days', 'months', 'seasons', 'weather'],
     numbers: true,
-    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5', 'it-v-sm', 'it-v-an'],
+    verbs: ['it-v1', 'it-v2', 'it-v3', 'it-v4', 'it-v-num', 'it-v5', 'it-v-sm', 'it-v-an', 'it-v-tr'],
   },
 };
 
@@ -53,6 +53,8 @@ const VOICE_FIX = {
     'Va a Sevilla.': 'M',
     'aterrizar': 'M',
     'despegar': 'M',
+    "Cuesta unos quince euros.": 'M',
+    "Se tarda unos cuarenta minutos.": 'M',
   },
   it: {
     'tessera': 'M',
@@ -83,6 +85,7 @@ const VOICE_FIX = {
     'Va a Salamanca.': 'M',
     'Scusi.': 'M',
     'ritirare i bagagli': 'M',
+    "l'oliva": 'M',
     'alle cinque meno un quarto': 'M',
   },
 };

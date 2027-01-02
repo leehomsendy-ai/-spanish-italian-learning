@@ -22,6 +22,7 @@
  *     透過 API 看不到任何檔案，對話與文章依這些書的主題（基礎、旅行）自行撰寫。
  */
 
+import { tripDialogues, tripExercises, tripVerbs } from './trip-dialogues.js';
 import { travelDialogues, travelExercises, verbs } from './spanish-a1-travel.js';
 import { esTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
@@ -739,5 +740,10 @@ spanish.dialogues.push(...supermercadoDialogues);
 spanish.readings.push(supermercadoReading);
 spanish.verbs.push(...supermercadoVerbs);
 spanish.exercises.push(...supermercadoExercises);
+
+// 旅遊建議對話：塞維亞、葡萄牙（見 trip-dialogues.js）
+spanish.dialogues.push(...tripDialogues.es);
+spanish.verbs.push(...tripVerbs.es);
+spanish.exercises.push(...tripExercises.es);
 
 export default spanish;

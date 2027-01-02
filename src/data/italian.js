@@ -10,6 +10,7 @@
  *   - 「Esercizi - Verbi essere, avere, -are prime 3 persone, cibo」→ 題庫 it-e5
  */
 
+import { tripDialogues, tripExercises, tripVerbs } from './trip-dialogues.js';
 import { itTimeDialogues } from './travel-time.js';
 import { weatherDialogues, weatherExercises, weatherReadings } from './weather.js';
 import { itReflexiveReadingA2 } from './reflexive-readings.js';
@@ -611,5 +612,10 @@ italian.dialogues.push(supermercatoDialogue, supermercatoDialogue2);
 italian.readings.push(supermercatoReading);
 italian.verbs.push(...supermercatoVerbs);
 italian.exercises.push(...supermercatoExercises);
+
+// 旅遊建議對話：塞維亞、葡萄牙（見 trip-dialogues.js）
+italian.dialogues.push(...tripDialogues.it);
+italian.verbs.push(...tripVerbs.it);
+italian.exercises.push(...tripExercises.it);
 
 export default italian;
